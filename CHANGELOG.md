@@ -2,6 +2,10 @@
 
 Repo version, as in `.claude-plugin/plugin.json`. Each skill also keeps its own `CHANGELOG.md`.
 
+## 2.1.0
+
+- New skill production-ready 1.0.0: cleans a repo for production, keeps the code as the source of truth, moves decisions to `docs/decisions/`, and asks before major `AGENTS.md` / `CLAUDE.md` changes.
+
 ## 2.0.0
 
 - senior-review 1.1.1 → 2.3.0: four parallel review lanes, one question per finding with a recommendation, and a `spec.md` hand-off. 2.1.0 fixes the gaps a review of 2.0.0 found.
