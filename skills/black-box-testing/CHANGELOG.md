@@ -1,0 +1,13 @@
+# Changelog
+
+## 1.2.0
+
+- Rewrite as short lists. Prettify JSON output, give a match verdict per check, and end with an overall Pass or Fail with a reason. Write checks as numbered points, not tables, for easy copy into Jira.
+
+## 1.1.0
+
+- Add a manual fallback and finish each run by ending screen access and sharing a summary with the evidence.
+
+## 1.0.0
+
+- Verify acceptance points in a browser and deliver a linked report with optional cropped screenshots and red outlines.

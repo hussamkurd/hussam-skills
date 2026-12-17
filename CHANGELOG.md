@@ -2,6 +2,18 @@
 
 Repo version, as in `.claude-plugin/plugin.json`. Each skill also keeps its own `CHANGELOG.md`.
 
+## 2.4.0
+
+- Update black-box-testing to 1.2.0: short lists, prettified JSON, a match verdict per check, and an overall Pass or Fail.
+
+## 2.3.0
+
+- Update black-box-testing to 1.1.0 with manual fallback, browser closeout, and a summary of the run.
+
+## 2.2.0
+
+- Add black-box-testing 1.0.0 for browser verification with linked screenshot evidence.
+
 ## 2.1.0
 
 - New skill production-ready 1.0.0: cleans a repo for production, keeps the code as the source of truth, moves decisions to `docs/decisions/`, and asks before major `AGENTS.md` / `CLAUDE.md` changes.

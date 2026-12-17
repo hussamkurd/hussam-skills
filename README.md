@@ -10,6 +10,7 @@ Each skill is a plain `SKILL.md` folder. It works with Claude Code, Codex, Curso
 |---|---|---|---|
 | [senior-review](skills/senior-review) | Review · Test · Ship | Read-only review of a branch or PR before a production deploy. Maps what the change touches, checks the project's principles (SOLID, KISS, YAGNI, DRY, existing patterns, fail fast, low coupling, behaviour-first tests), proves claims with evidence, and writes the exact change for every finding. | `/senior-review` |
 | [production-ready](skills/production-ready) | Ship | Cleans a repo for production. Removes status and noise comments, debug leftovers and dead code, moves decisions into `docs/decisions/`, trims docs that copy the code, and asks before major `AGENTS.md` / `CLAUDE.md` changes. Tests must pass the same before and after. | `/production-ready` |
+| [black-box-testing](skills/black-box-testing) | Test | Verifies acceptance points in a browser and delivers a linked report with optional cropped screenshots and red outlines. | `/black-box-testing` |
 
 ## Install
 
