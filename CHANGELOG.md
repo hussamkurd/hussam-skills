@@ -2,6 +2,10 @@
 
 Repo version, as in `.claude-plugin/plugin.json`. Each skill also keeps its own `CHANGELOG.md`.
 
+## 2.6.0
+
+- Update lean-code to 1.1.0 with before-and-after measures, behavior checks and evidence for deletion and consolidation.
+
 ## 2.5.2
 
 - Credit Ponytail and Code Simplifier as inspirations for Lean Code. Skill versions are unchanged.
