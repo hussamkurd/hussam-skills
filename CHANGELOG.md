@@ -2,6 +2,10 @@
 
 Repo version, as in `.claude-plugin/plugin.json`. Each skill also keeps its own `CHANGELOG.md`.
 
+## 2.10.2
+
+- Update lean-code to 1.5.2 with a rule for storing secrets safely, and correct the skill comparison with new runs.
+
 ## 2.10.1
 
 - Update lean-code to 1.5.1 with shorter tests that still catch a real break, and a measured comparison with similar skills.

@@ -3,7 +3,7 @@ name: lean-code
 description: Implements features, fixes bugs and simplifies code with the smallest complete change and proof that it works. Use on coding tasks, to reduce nesting, duplication or overengineering, review code for readability and maintainability, explain code, or find and rank technical debt. Levels are light, full (default) and ultra. Use Senior Review for a full PR or release assessment.
 argument-hint: "[light|full|ultra|off] [task]"
 metadata:
-  version: "1.5.1"
+  version: "1.5.2"
 ---
 
 # Lean Code
@@ -48,7 +48,7 @@ Take the first option that fully meets the goal:
 - Small still has to work in real use. For example, retries need a limit and a short pause between tries.
 - If the change grows well beyond the request, stop and find a simpler way.
 
-**Never cut** anything the user asked for, validation where data enters, authorization, error handling, resource cleanup or accessibility.
+**Never cut** anything the user asked for, validation where data enters, authorization, error handling, resource cleanup or accessibility. Store passwords and login or reset tokens as a hash, and other secrets encrypted, never as plain text.
 
 ## Prove it
 

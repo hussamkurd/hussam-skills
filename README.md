@@ -123,7 +123,7 @@ console.log("Both versions passed all 7 cases")
 
 ### Lean Code next to other skills
 
-![Average lines added for the same four tickets. Lean Code 52.5, Ponytail 56, pstack 57.5, Code Simplifier 65.5 and no skill 66. Every run passed the same 12 hidden checks.](skills/lean-code/comparison.svg)
+![Average lines added for the same four tickets, and how many of two runs hashed the reset tokens. Ponytail 56 lines, 1 of 2. pstack 57.5, 0 of 2. Lean Code 58.5, 2 of 2. Code Simplifier 65.5, 0 of 2. No skill 66, 2 of 2. Every run passed the same 12 hidden checks.](skills/lean-code/comparison.svg)
 
 This was a small test with two runs each. [See the full comparison](skills/lean-code/README.md#how-it-compares), including where the other skills are stronger.
 

@@ -62,9 +62,11 @@ Lean Code works on local code and test environments. It acts on production only 
 
 ## How it compares
 
-![Average lines added for the same four tickets. Lean Code 52.5, Ponytail 56, pstack 57.5, Code Simplifier 65.5 and no skill 66. Every run passed the same 12 hidden checks.](comparison.svg)
+![Average lines added for the same four tickets, and how many of two runs hashed the reset tokens. Ponytail 56 lines, 1 of 2. pstack 57.5, 0 of 2. Lean Code 58.5, 2 of 2. Code Simplifier 65.5, 0 of 2. No skill 66, 2 of 2. Every run passed the same 12 hidden checks.](comparison.svg)
 
 Each setup got the same four tickets in a small Python repo: a date bug, a uniqueness rule, a safer import and password reset tokens. Each ran twice with the same model. We put three old bugs back, and the tests from every run caught them.
+
+Lean Code, Ponytail and pstack added about the same number of lines. Lean Code was the only skill that hashed the reset tokens in both runs, which takes about six extra lines.
 
 | | Lean Code | Ponytail | pstack | Code Simplifier | Code Review |
 |---|---|---|---|---|---|
@@ -77,18 +79,18 @@ Each setup got the same four tickets in a small Python repo: a date bug, a uniqu
 | Levels | light, full, ultra | lite, full, ultra | No | No | No |
 | Technical debt list | Yes | Yes, for marked shortcuts | No | No | No |
 | Full pull request review | Use [Senior Review](../senior-review/README.md) | Yes | Yes, several reviewers | No | Yes, several reviewers |
-| Main instructions | 933 words | 592 words | 1,746 words, plus playbooks | 433 words | 1,179 words |
-| Average tokens per run | 49k | 47k | 61k | 47k | Not run |
+| Main instructions | 951 words | 592 words | 1,746 words, plus playbooks | 433 words | 1,179 words |
+| Average tokens per run | 48k | 47k | 61k | 47k | Not run |
 
 **Where the others are stronger**
 
-- **Ponytail** is shorter and publishes a benchmark of 39 tasks. Its tests were as short as ours here.
+- **Ponytail** has shorter instructions, added the fewest lines here and publishes a benchmark of 39 tasks.
 - **pstack** covers much more: parallel agents, design, prototypes and pull requests. We ran it without its subagents, so this test does not show its full strength.
 - **Code Simplifier** is made to polish finished code, so it had no chance to write less from the start.
 - **Code Review** writes no code, so it is only in the table. The column describes Anthropic's plugin.
-- Both runs with no skill, and one with Ponytail, stored reset tokens as a hash. Lean Code stored them as plain text and warned about it.
+- **No skill** also hashed the tokens in both runs, with more code and test lines.
 
-This is a small test, and we used other trial tickets to tune Lean Code before it. Treat the result as a hint, not proof.
+This is a small test. Lean Code 1.5.1 averaged 52.5 lines on these tickets but stored the tokens as plain text. We added a rule for that in 1.5.2 and ran the same tickets again, so its token result is expected. Treat all of this as a hint, not proof.
 
 ## What changes with your request?
 

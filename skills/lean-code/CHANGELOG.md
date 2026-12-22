@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.2
+
+- Store passwords and login or reset tokens as a hash, and other secrets encrypted.
+- Update the comparison with new runs. It now shows token safety next to the line counts.
+
 ## 1.5.1
 
 - Write fewer test lines: group related inputs, test a shared fix once, skip exhaustive combinations and existing helpers, and delete assertions that protect nothing.
