@@ -60,6 +60,36 @@ Tests follow the same rule. It adds the fewest that would catch a real break, us
 
 Lean Code works on local code and test environments. It acts on production only when you name the action and the target. It asks before editing migrations, deploy config, live flags, secrets or scripts that change live data.
 
+## How it compares
+
+![Average lines added for the same four tickets. Lean Code 52.5, Ponytail 56, pstack 57.5, Code Simplifier 65.5 and no skill 66. Every run passed the same 12 hidden checks.](comparison.svg)
+
+Each setup got the same four tickets in a small Python repo: a date bug, a uniqueness rule, a safer import and password reset tokens. Each ran twice with the same model. We put three old bugs back, and the tests from every run caught them.
+
+| | Lean Code | Ponytail | pstack | Code Simplifier | Code Review |
+|---|---|---|---|---|---|
+| Main job | Build, fix, simplify | Build, fix, simplify | Run a whole engineering workflow | Clean up code you just wrote | Find bugs in a pull request |
+| Smallest change first | Yes | Yes | Yes | No, it runs after the code exists | No |
+| Failing test before a bug fix | Yes | Not required | Yes, when the test is cheap | No | No |
+| Rules for keeping tests short | Yes | One small test for new logic | Keep only tests that catch a break | No | No |
+| Before and after check for a refactor | Yes | No | Yes | Asks for the same behavior, gives no check | No |
+| Asks before production changes | Yes, including migrations and secrets | No | Pauses before deploys and data deletion | No | Does not edit code |
+| Levels | light, full, ultra | lite, full, ultra | No | No | No |
+| Technical debt list | Yes | Yes, for marked shortcuts | No | No | No |
+| Full pull request review | Use [Senior Review](../senior-review/README.md) | Yes | Yes, several reviewers | No | Yes, several reviewers |
+| Main instructions | 933 words | 592 words | 1,746 words, plus playbooks | 433 words | 1,179 words |
+| Average tokens per run | 49k | 47k | 61k | 47k | Not run |
+
+**Where the others are stronger**
+
+- **Ponytail** is shorter and publishes a benchmark of 39 tasks. Its tests were as short as ours here.
+- **pstack** covers much more: parallel agents, design, prototypes and pull requests. We ran it without its subagents, so this test does not show its full strength.
+- **Code Simplifier** is made to polish finished code, so it had no chance to write less from the start.
+- **Code Review** writes no code, so it is only in the table. The column describes Anthropic's plugin.
+- Both runs with no skill, and one with Ponytail, stored reset tokens as a hash. Lean Code stored them as plain text and warned about it.
+
+This is a small test, and we used other trial tickets to tune Lean Code before it. Treat the result as a hint, not proof.
+
 ## What changes with your request?
 
 | Ask Lean Code to… | What it does |

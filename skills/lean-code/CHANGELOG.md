@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.1
+
+- Write fewer test lines: group related inputs, test a shared fix once, skip exhaustive combinations and existing helpers, and delete assertions that protect nothing.
+- Add a measured comparison with Ponytail, pstack, Code Simplifier and Code Review to the README.
+- Leave unrelated existing behavior alone when checking inputs near a bug.
+
 ## 1.5.0
 
 - Shorten the main instructions to about 800 words. Refactor and review details move to `refactor.md` and `review.md`, which load only when needed.

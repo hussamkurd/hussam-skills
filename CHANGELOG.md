@@ -2,6 +2,10 @@
 
 Repo version, as in `.claude-plugin/plugin.json`. Each skill also keeps its own `CHANGELOG.md`.
 
+## 2.10.1
+
+- Update lean-code to 1.5.1 with shorter tests that still catch a real break, and a measured comparison with similar skills.
+
 ## 2.10.0
 
 - Update lean-code to 1.5.0: shorter instructions, a session mode with light, full and ultra levels, and the strongest missing rules from Ponytail.

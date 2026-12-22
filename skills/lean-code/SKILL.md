@@ -3,7 +3,7 @@ name: lean-code
 description: Implements features, fixes bugs and simplifies code with the smallest complete change and proof that it works. Use on coding tasks, to reduce nesting, duplication or overengineering, review code for readability and maintainability, explain code, or find and rank technical debt. Levels are light, full (default) and ultra. Use Senior Review for a full PR or release assessment.
 argument-hint: "[light|full|ultra|off] [task]"
 metadata:
-  version: "1.5.0"
+  version: "1.5.1"
 ---
 
 # Lean Code
@@ -52,9 +52,15 @@ Take the first option that fully meets the goal:
 
 ## Prove it
 
-- **Bug**: write one test that fails for the reported reason, then fix it and rerun the same test. Then try the inputs next to the one you fixed: a value that used to be rejected must not now pass and do harm. After two failed fixes on the same assumption, test the assumption itself.
-- **New logic**: one test for each distinct rule or risky boundary, through the interface callers use. Extend an existing test file first. Trivial code needs none.
-- Skip tests for the framework, getters, plain wiring or a rule already tested. Assert outcomes, not mock calls. Never add an abstraction only to make a test possible.
+- **Bug**: write one test that fails for the reported reason, then fix it and rerun the same test. Then try the inputs next to the one you fixed: a value that used to be rejected must not now pass and do harm. Leave other existing behavior alone and mention it. After two failed fixes on the same assumption, test the assumption itself.
+- **New logic**: one short test for each behavior you add, through the interface callers use. Extend an existing test file first. Trivial code needs none.
+- **Test lines are code too.** Write the fewest that fail when the behavior breaks:
+  - Put related inputs in one test. Pick the few that could really fail, not every combination.
+  - Test a shared fix once, through one caller.
+  - Skip normal cases that already worked, helpers that already exist, the framework and plain wiring.
+  - Keep loops, conditions and rebuilt rules out of tests, except a plain loop over inputs.
+  - Before you finish, delete each test or assertion whose removal would let no real bug through.
+- Assert outcomes, not mock calls. Never add an abstraction only to make a test possible.
 - Read your final diff once and remove whatever the goal does not need.
 
 ## Keep production separate

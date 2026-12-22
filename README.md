@@ -121,6 +121,12 @@ console.log("Both versions passed all 7 cases")
 
 </details>
 
+### Lean Code next to other skills
+
+![Average lines added for the same four tickets. Lean Code 52.5, Ponytail 56, pstack 57.5, Code Simplifier 65.5 and no skill 66. Every run passed the same 12 hidden checks.](skills/lean-code/comparison.svg)
+
+This was a small test with two runs each. [See the full comparison](skills/lean-code/README.md#how-it-compares), including where the other skills are stronger.
+
 ### Try Lean Code on your own changes
 
 Use `$lean-code` in Codex or `/lean-code` in Claude Code, followed by a request.
