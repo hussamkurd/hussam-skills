@@ -31,7 +31,7 @@ The original handler buries the write inside two checks. Early returns put the w
 <details>
 <summary>Run the seven checks with Node.js</summary>
 
-Save this example as `check.cjs` and run `node check.cjs`. It compares return values, errors and the sequence of calls for these inputs.
+Save this example as `check.cjs` and run `node check.cjs`. Each version must meet the expected result for every input. If both accidentally skip zero, the check still fails.
 
 ```js
 function before(item, save, log) {
@@ -74,15 +74,37 @@ function run(update, item, fail) {
   }
 }
 
-const cases = [null, {}, { count: null }, { count: 0 }, { count: -1 }, { count: 3 }]
-for (const item of cases) {
-  assert.deepEqual(run(after, item), run(before, item))
+const skipped = { result: null, events: [] }
+const cases = [
+  [null, skipped],
+  [{}, skipped],
+  [{ count: null }, skipped],
+  [{ count: 0 }, { result: 0, events: [["save", 0], ["log", "saved"]] }],
+  [{ count: 3 }, { result: 3, events: [["save", 3], ["log", "saved"]] }],
+  [{ count: -1 }, { error: ["Error", "negative"], events: [] }],
+  [{ count: 1 }, { error: ["Error", "write failed"], events: [["save", 1]] }, true]
+]
+
+for (const [item, expected, fail] of cases) {
+  assert.deepEqual(run(before, item, fail), expected)
+  assert.deepEqual(run(after, item, fail), expected)
 }
-assert.deepEqual(run(after, { count: 1 }, true), run(before, { count: 1 }, true))
-console.log("All 7 cases matched")
+console.log("Both versions passed all 7 cases")
 ```
 
 </details>
+
+### Try Lean Code on your own changes
+
+Use `$lean-code` in Codex or `/lean-code` in Claude Code, followed by a request.
+
+| Task | Example request |
+|---|---|
+| Build | Add a retry limit. Zero means a single attempt. |
+| Fix | A zero count never gets saved. Reproduce it first, then fix it. |
+| Simplify | Flatten this handler and compare the result and write order. |
+| Review | Find redundant checks in my diff without editing. |
+| Explain | Walk me through why a failed save skips the success log. |
 
 ## Install
 
@@ -163,10 +185,11 @@ Check what is installed with `npx skills list -g`.
 
 ## Acknowledgments
 
-[Lean Code](skills/lean-code) draws inspiration from two projects.
+[Lean Code](skills/lean-code) draws inspiration from three projects.
 
 - DietrichGebert’s [Ponytail](https://github.com/DietrichGebert/ponytail) ([MIT](https://github.com/DietrichGebert/ponytail/blob/main/LICENSE)) inspired the focus on small, complete changes and reuse of existing code.
 - Anthropic’s [Code Simplifier](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-simplifier) ([Apache 2.0](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-simplifier/LICENSE)) inspired the emphasis on clearer names and simpler control flow while preserving behavior.
+- Lauren Tan’s [pstack](https://github.com/cursor/plugins/tree/main/pstack) ([MIT](https://github.com/cursor/plugins/blob/main/pstack/LICENSE)) inspired the task-specific workflows, state modeling, test-first bug fixes and explanations of design choices.
 
 ## License
 

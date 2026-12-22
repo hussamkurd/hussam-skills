@@ -1,23 +1,33 @@
 ---
 name: lean-code
-description: Simplifies code with before-and-after evidence and keeps new implementations small and readable. Use for requests to simplify a diff, reduce nesting, remove overengineering, or implement a feature or fix with minimal changes. Supports review-only requests.
+description: Simplifies code with before-and-after evidence, implements small features and fixes bugs with focused regression checks. Also supports read-only review or explanation of a change.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Lean Code
 
 Meet the requested behavior first. Prefer the version a maintainer can understand and debug in one pass. Among equally clear solutions, choose the smallest complete diff.
 
-## Set the boundary
+## Choose the work the user requested
 
-- Use the requested scope. For “simplify this” without a named target, start with the current changes. Leave unrelated work alone. For review-only requests, report concrete improvements without editing.
-- Read local conventions, relevant tests and callers. Identify observable outputs, errors, side effects and their order. Preserve them during cleanup. For a feature or fix, isolate the intended behavior change and update affected callers, fixtures and contracts together.
-- If cleanup exposes a separate bug, flag it separately. If the code is already clear, leave it alone.
+Start with the named scope or the current diff. Read local conventions, relevant callers and tests. Identify the observable outcome, including errors and the order of side effects. Protect unrelated work and the user’s uncommitted edits.
 
-## Establish a baseline
+- **Explain** without editing. Walk one input through the code to its outcome. Explain the constraint behind a surprising choice. Distinguish documented reasons from your interpretation.
+- **Review** without editing. Cite the affected code, a concrete scenario and the smallest useful improvement. Label predicted benefits as estimates. Stop after the findings.
+- **Build** from an observable acceptance case. For complex branching, list valid states and transitions first. If flags can contradict each other, consider one explicit state with the data each case needs. Keep a simple representation when it already works. Apply the same check when refactoring stateful code.
+- **Fix** by tracing a failing input to the first point where actual behavior diverges from the requirement. Follow the regression steps below.
+- **Refactor** against current behavior. Capture a baseline before changing structure. Report unrelated bugs separately. Leave clear code alone.
 
-For a nontrivial refactor, capture the current code before editing, including the user’s uncommitted work. Run focused checks and record existing failures. Choose a measure that reflects the problem, such as maximum nesting in a handler or the number of places a rule must change. Use existing tools or a direct count. Skip numbers for changes like renaming a misleading variable.
+For mixed requests, separate intentional behavior changes from cleanup. Check each independently. Update affected callers, contracts and fixtures together.
+
+## Establish evidence before editing
+
+For a bug with a practical test path, write or reuse a focused regression test first. Assert the expected result through the interface the caller uses. Run it and confirm it fails for the reported reason. A setup error or an unexpected pass means the reproduction needs work. If a permanent test requires disproportionate infrastructure, use a repeatable command or small isolated example. Disclose any missing reproduction.
+
+Trace the cause with observed values. After two unsuccessful fixes based on the same assumption, stop patching. State the assumption and run a check that could disprove it. Remove your own unsupported changes before trying another approach.
+
+For a nontrivial refactor, run focused checks against the current working tree before editing. Record existing failures and capture uncovered behavior with a small check. Choose a measure tied to the problem, such as nesting depth, how many helpers a reader follows, mutable values tracked at once or places a rule must change. Use a direct count or existing tools. Skip metrics for trivial edits.
 
 ## Make one focused pass
 
@@ -30,11 +40,12 @@ For a nontrivial refactor, capture the current code before editing, including th
 
 ## Verify the result
 
-- For cleanup, repeat the same checks on the same inputs. Include a normal case, a relevant boundary and a failure path where applicable. Compare return values, errors, writes and their order. Use isolated fixtures or fakes for external effects. If coverage is thin, capture current behavior with a small test before editing.
-- For a fix, reproduce the failure and verify the intended difference. Cover new nontrivial logic with a focused test or executable assertion. Distinguish expected behavior changes from regressions.
+- Cover new nontrivial logic with a focused test or executable assertion. Check a known requirement independently of the old code. Two versions can agree on the same mistake. For example, assert that saving zero actually writes zero.
+- For a fix, rerun the original failing check unchanged and verify nearby behavior. Keep existing assertions unless the requirement changed. For a feature, exercise the acceptance case through the interface people use.
+- For cleanup, replay the same inputs before and after. Include a normal case, a boundary and a failure where applicable. Compare results, errors, writes and their order. Isolate external effects.
 - Compare the same measure over the same scope, including extracted helpers. Never claim savings against an imagined alternative. A lower count alone cannot justify a change.
 - Review the final diff from the caller’s perspective. Can a maintainer trace the main path or change a rule more easily? Drop your own edits if they hide effects, move complexity elsewhere or add indirection without a concrete benefit. Preserve the user’s edits.
 
 ## Report briefly
 
-Explain what became easier and give the measured change when available. Mention any tempting simplification you deliberately skipped and why. State which checks ran, what passed or failed and what remains uncertain. Limit claims to the cases observed. For review-only work, cite the relevant code and label proposed improvements as predictions. Skip empty sections and routine scorecards.
+Explain the problem, the decision and its effect in plain language. For a fix, name the cause and show what failed before and passed afterward. For cleanup, give any relevant measurement and explain any deliberate exception. Name checks run, remaining failures and limits of the evidence. Omit empty sections.

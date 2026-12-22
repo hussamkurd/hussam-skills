@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+- Choose a workflow for building, fixing, simplifying, reviewing or explaining code.
+- Reproduce bugs with a focused failing check when practical, trace their cause and test repeated assumptions.
+- Check expected outcomes independently, model valid states and assess how much a reader must track.
+- Explain why decisions matter and distinguish evidence from interpretation.
+
 ## 1.1.0
 
 - Measure relevant complexity before and after a refactor and compare results, errors and side effects.
