@@ -90,6 +90,13 @@ git -C hussam-skills pull                           # manual (copy again)
 
 Check what is installed with `npx skills list -g`.
 
+## Acknowledgments
+
+[Lean Code](skills/lean-code) draws inspiration from two projects.
+
+- DietrichGebert’s [Ponytail](https://github.com/DietrichGebert/ponytail) ([MIT](https://github.com/DietrichGebert/ponytail/blob/main/LICENSE)) inspired the focus on small, complete changes and reuse of existing code.
+- Anthropic’s [Code Simplifier](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-simplifier) ([Apache 2.0](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-simplifier/LICENSE)) inspired the emphasis on clearer names and simpler control flow while preserving behavior.
+
 ## License
 
 [MIT](LICENSE)
