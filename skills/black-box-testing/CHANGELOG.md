@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- Add a visual README. Illustrate a browser test, per-check results and an example report.
+
 ## 1.2.0
 
 - Rewrite as short lists. Prettify JSON output, give a match verdict per check, and end with an overall Pass or Fail with a reason. Write checks as numbered points, not tables, for easy copy into Jira.

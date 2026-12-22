@@ -3,7 +3,7 @@ name: black-box-testing
 description: Verify every requested acceptance point through a real browser on staging or local, with optional cropped screenshots, red outlines, and a linked test report.
 license: MIT
 metadata:
-  version: 1.2.0
+  version: 1.2.1
 ---
 
 # Black Box Testing

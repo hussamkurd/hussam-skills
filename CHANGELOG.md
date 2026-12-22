@@ -2,6 +2,10 @@
 
 Repo version, as in `.claude-plugin/plugin.json`. Each skill also keeps its own `CHANGELOG.md`.
 
+## 2.8.1
+
+- Add a visual guide to choosing a skill and illustrated walkthroughs for lean-code 1.3.1, senior-review 2.4.1, black-box-testing 1.2.1 and production-ready 1.0.1. Skill behavior is unchanged.
+
 ## 2.8.0
 
 - Expand senior-review to 2.4.0 with structural, adversarial and downstream checks in one report.

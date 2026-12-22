@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1
+
+- Add a visual README. Explain simplification decisions, behavior checks and the five request types.
+
 ## 1.3.0
 
 - Focus read-only review on clarity, simpler alternatives and applicable engineering principles. Reserve release assessment for Senior Review.

@@ -1,20 +1,76 @@
-# senior-review
+# Senior Review
 
-Use Senior Review for a full PR, branch or explicitly requested local review. Use [Lean Code](../lean-code) for a quick check of readability, simplicity and engineering principles. Each skill works on its own.
+Use Senior Review to answer **“What must change before this ships?”** It reads the change, checks evidence in isolation and produces one report. You decide which fixes belong in a follow-up spec. The review leaves your working files untouched and never posts PR comments or deploys.
 
-## How it works
+> `$senior-review review PR 412, report only. Check whether setting inventory to zero survives a reload.`
 
-1. **Set up.** Pin the comparison and requirement. Work in a separate checkout. By default the review covers commits. Ask explicitly for staged or working-tree changes to review a local snapshot.
-2. **Review.** Four reviewers work in parallel when available. The same checks can run sequentially.
-   - **Risk** traces downstream consumers, silent failures, load, security, partial writes and rollback.
-   - **Design** compares structure, type contracts and scoped project rules with simpler alternatives.
-   - **Scope** checks requirements, comments, documentation and unrelated edits.
-   - **Verify** challenges important assumptions with isolated tests and compares expected outcomes with actual behavior.
-3. **Merge.** Recheck findings against the baseline, combine shared causes and separate confirmed defects from missing evidence. A missing release-critical check holds the recommendation until it is resolved. A report-only request ends here.
-4. **You decide.** A summary grouped by component, then one clear question per finding: what changes, where, what the code does today, and what happens if you skip it. Accept, reject, defer, or change it. Last: ship or hold.
-5. **Spec.** Accepted findings become tasks with a "done when" check. Rejected ones are listed as "do not change", deferred ones as follow-ups. Any implementation skill or agent can run it.
+In Claude Code, use `/senior-review`. For a local clarity or simplification question, use [Lean Code](../lean-code/README.md).
 
-Output goes to `~/.agents/reviews/<repo>/<pr-or-branch>/`, outside the repo: `review.html` (a visual summary to open in a browser), `review.md` and `spec.md`. Your working tree is never touched.
+## 1. Establish what changed
+
+For a PR, the reviewer identifies its base and head, reads the description, linked requirements and relevant discussion, and records the comparison. For a branch, it compares committed changes from the merge base by default. It lists local work it excluded. Ask explicitly for staged changes, working-tree changes or new source files to include those in a local snapshot.
+
+Each changed file is mapped to one or more areas such as database, infrastructure, I/O, API, security, core logic or documentation. Reviewers use the same isolated snapshot. They work in parallel when available and sequentially otherwise.
+
+## 2. Look at the change four ways
+
+![One diff and its requirements feed Risk, Design, Scope and Verify. Their evidence is combined into one report.](lanes.svg)
+
+Imagine a PR that promises to save an inventory count of zero. The examples below illustrate what each reviewer would investigate.
+
+### [Risk](lanes/risk.md) · Who else depends on this?
+
+Trace the input from the request through the database, cache and other consumers. Look for swallowed errors, partial writes, retries, unauthorized access, stale data and costs that grow with real traffic. A correct database value can still appear wrong if the cache treats zero as missing.
+
+The report answers four safety questions.
+
+| Question | Evidence to look for in this example |
+|---|---|
+| Can we roll back? | Would reverting the code restore lost counts, or would records also need repair? |
+| Is there a feature gate? | If the new path is switched off, which writer handles updates? |
+| What must stay true? | Missing counts leave stock alone. Explicit zero must persist. Older clients must still read it. |
+| How far can a failure spread? | Does the bad value affect one item, shared inventory, or every consumer of a stock event? |
+
+### [Design](lanes/design.md) · Does the structure make the rule easy to maintain?
+
+Read the standards that apply to each file and compare them with neighboring code. Check ownership, branching, type constraints, duplicate policies and wrappers. A module growing past 1,000 lines prompts inspection. The reviewer must still show how its responsibilities became harder to follow.
+
+For example, if three handlers now interpret missing counts differently, show the conflicting branches, where the shared rule belongs and which cases a simpler design would preserve.
+
+### [Scope](lanes/scope.md) · Did we deliver what was requested?
+
+Map each requirement to implementation and test evidence. Check configuration, comments, docs and unrelated edits. If the ticket promises both single-item and bulk updates, a working single-item handler covers only part of the requirement. The report distinguishes a proven omission from a path the reviewer could not check.
+
+### [Verify](lanes/verify.md) · Can we demonstrate it?
+
+Run relevant project checks, then challenge the highest-impact assumptions with isolated examples. Check observable results against the requirement. Where possible, replay the same case on the base and the proposed version to identify a regression. An unavailable service or broken test setup leaves a gap in the evidence.
+
+For the inventory case, start at eight, save zero, then read the item again. A successful HTTP response alone cannot establish what was stored.
+
+## 3. Decide what the evidence supports
+
+![A critical defect or unresolved release-critical check leads to Do not ship. Required fixes lead to Ship after changes. No required fixes leads to Ship.](verdict.svg)
+
+The lead reviewer checks proposed findings against the baseline, looks for evidence that disproves them and combines duplicates by cause. Confirmed findings are grouped as **critical**, **code** or **trivial**. Unproven risks go into verification with the missing check. Confidence is reported separately from the verdict.
+
+> **Illustrative finding · Preserve zero in the inventory writer**<br>
+> **Where** — `inventory/update.ts:42`<br>
+> **Observed** — Starting at 8, saving 0 returns success but the next read returns 8.<br>
+> **Cause** — The writer skips every falsy count.<br>
+> **Proposed change** — Skip only absent counts.<br>
+> **Done when** — A read after saving 0 returns 0, and an omitted count leaves 8 unchanged.
+
+## 4. Turn review decisions into work
+
+A report-only request stops after the Markdown and HTML reports. In a full review, you can take the recommendations or decide item by item. You can also amend a proposed fix.
+
+![Accepted findings become tasks with checks. Rejected findings are recorded with reasons. Deferred work goes to follow-ups.](decisions.svg)
+
+The reviewer records whether to ship after fixes or hold, and whether to request an additional Codex gate after implementation. The reports live under `~/.agents/reviews/<repo>/<pr-or-branch>/`.
+
+- **`review.html`** shows the verdict, confidence, component risks, checks and filterable findings.
+- **`review.md`** keeps the evidence and decisions. You can regenerate the HTML from it.
+- **`spec.md`** gives the implementer the agreed tasks and checks after your decisions. A re-review compares those checks with the new head.
 
 ## Install
 

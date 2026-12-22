@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="448" viewBox="0 0 960 448" font-family="Arial, Helvetica, sans-serif">
+<title>How evidence changes the verdict</title>
+<rect x="0" y="0" width="960" height="448" fill="#101b2d" rx="18" stroke="none" stroke-width="2"/>
+<rect x="28" y="25" width="6" height="31" fill="#8fc5ff" rx="3" stroke="none" stroke-width="2"/>
+<text x="50" y="51" font-size="30" text-anchor="start" font-weight="700" fill="#f3f7ff">How evidence changes the verdict</text>
+<rect x="28" y="78" width="284" height="79" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="46" y="125" font-size="22" text-anchor="start" font-weight="700" fill="#ff998e">Do not ship</text>
+<path d="M324 117H365m-8 -7l8 7 -8 7" stroke="#c0cde1" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="385" y="107" font-size="22" text-anchor="start" font-weight="700" fill="#f3f7ff">A critical defect is confirmed.</text>
+<text x="385" y="135" font-size="20" text-anchor="start" font-weight="400" fill="#c0cde1">Example: saving zero silently leaves the old quantity.</text>
+<rect x="28" y="166" width="284" height="79" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="46" y="213" font-size="22" text-anchor="start" font-weight="700" fill="#ffcf80">Do not ship</text>
+<path d="M324 205H365m-8 -7l8 7 -8 7" stroke="#c0cde1" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="385" y="195" font-size="22" text-anchor="start" font-weight="700" fill="#f3f7ff">A release-critical check is still unresolved.</text>
+<text x="385" y="223" font-size="20" text-anchor="start" font-weight="400" fill="#c0cde1">The report names the missing proof and its consequence.</text>
+<rect x="28" y="254" width="284" height="79" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="46" y="301" font-size="22" text-anchor="start" font-weight="700" fill="#8fc5ff">Ship after changes</text>
+<path d="M324 293H365m-8 -7l8 7 -8 7" stroke="#c0cde1" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="385" y="283" font-size="22" text-anchor="start" font-weight="700" fill="#f3f7ff">Required fixes remain, with no critical blocker.</text>
+<text x="385" y="311" font-size="20" text-anchor="start" font-weight="400" fill="#c0cde1">Each fix gets a location and a way to verify it.</text>
+<rect x="28" y="342" width="284" height="79" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="46" y="389" font-size="22" text-anchor="start" font-weight="700" fill="#6de5c2">Ship</text>
+<path d="M324 381H365m-8 -7l8 7 -8 7" stroke="#c0cde1" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="385" y="371" font-size="22" text-anchor="start" font-weight="700" fill="#f3f7ff">No required fixes remain.</text>
+<text x="385" y="399" font-size="20" text-anchor="start" font-weight="400" fill="#c0cde1">The report still lists limitations and optional advice.</text>
+</svg>

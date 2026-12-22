@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.1
+
+- Add a visual README. Illustrate the four review lanes, release verdicts and how review decisions become tasks.
+
 ## 2.4.0
 
 - Combine adversarial testing, downstream impact, structural review and scoped rule checks in the existing four lanes.

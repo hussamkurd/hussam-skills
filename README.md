@@ -1,17 +1,21 @@
 # hussam-skills
 
-Skills that help engineers work like seniors when they **build, review, test, and ship products with AI**, and ship them **with confidence**.
+Choose a skill for the question you need answered. Each visual guide follows the same inventory example. A count of **zero** must be saved, while a missing count leaves stock unchanged.
 
-Each skill is a plain `SKILL.md` folder. It works with Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, and any other agent that reads skills.
+![Choose Lean Code for maintainability, Senior Review for release risk, Black Box Testing for user-visible behavior or Production Ready for repository cleanup.](assets/choose-a-skill.svg)
 
 ## Skills
 
-| Skill | Stage | What it does | Call it with |
-|---|---|---|---|
-| [lean-code](skills/lean-code) | Build · Simplify | Write, fix or simplify code. Ask for a read-only quality review of clarity, duplication and engineering principles. | `/lean-code` |
-| [senior-review](skills/senior-review) | Review · Test · Ship | Review a PR, branch or local diff for correctness, requirements, downstream risk, structure and test gaps. Get an HTML report and a fix spec after decisions. | `/senior-review` |
-| [production-ready](skills/production-ready) | Ship | Cleans a repo for production. Removes status and noise comments, debug leftovers and dead code, moves decisions into `docs/decisions/`, trims docs that copy the code, and asks before major `AGENTS.md` / `CLAUDE.md` changes. Tests must pass the same before and after. | `/production-ready` |
-| [black-box-testing](skills/black-box-testing) | Test | Verifies acceptance points in a browser and delivers a linked report with optional cropped screenshots and red outlines. | `/black-box-testing` |
+Open a visual guide to see how the skill works and try an example prompt.
+
+| Open a guide | What you will see | What changes |
+|---|---|---|
+| [Lean Code](skills/lean-code/README.md) | A handler before and after simplification, the engineering trade-offs and two ways to test the result | Edits code when asked to build, fix or simplify. Review and explanation are read-only. |
+| [Senior Review](skills/senior-review/README.md) | How four review lanes examine the same change, decide what blocks shipping and turn decisions into a spec | Writes reports outside the checkout. Leaves source files alone. |
+| [Black Box Testing](skills/black-box-testing/README.md) | A save that looks successful until reload, plus a sample test report | Performs browser actions on a test target. Can change test data. |
+| [Production Ready](skills/production-ready/README.md) | Which comments stay, which decisions move and how the cleanup is checked | Edits source and documentation locally. Leaves the diff uncommitted. |
+
+Each folder contains a `SKILL.md` for agents and a `README.md` for people. Use the skills independently in Claude Code, Codex or another compatible agent. [Jump to installation](#install).
 
 ## Which review should I use?
 
@@ -118,6 +122,8 @@ Use `$lean-code` in Codex or `/lean-code` in Claude Code, followed by a request.
 
 ## Install
 
+Choose a skill by its command name. The examples below use `lean-code`. Substitute `senior-review`, `black-box-testing` or `production-ready` for the other guides.
+
 ### Install Lean Code
 
 With Node.js and npm installed, run **one** command in your terminal. Each option installs only Lean Code for your user account using the [skills CLI](https://github.com/vercel-labs/skills).
@@ -140,7 +146,7 @@ npx skills add hussamkurd/hussam-skills -g -a claude-code -s lean-code -y
 npx skills add hussamkurd/hussam-skills -g -a claude-code codex -s lean-code -y
 ```
 
-Omit `-g` for a project-only install. To install a different skill, replace `lean-code` with its name from the table above.
+Omit `-g` for a project-only install.
 
 Start a new session in your project and try a read-only review.
 

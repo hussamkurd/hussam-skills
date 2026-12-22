@@ -2,7 +2,7 @@
 name: lean-code
 description: Implements features, fixes bugs and simplifies code with behavioral checks. Use for focused readability, maintainability and engineering principle reviews or explanations. Use Senior Review for a full PR or release assessment.
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Lean Code

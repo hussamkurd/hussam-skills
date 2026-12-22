@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="354" viewBox="0 0 960 354" font-family="Arial, Helvetica, sans-serif">
+<title>How the cleanup is checked</title>
+<rect x="0" y="0" width="960" height="354" fill="#101b2d" rx="18" stroke="none" stroke-width="2"/>
+<rect x="28" y="25" width="6" height="31" fill="#ffcf80" rx="3" stroke="none" stroke-width="2"/>
+<text x="50" y="51" font-size="30" text-anchor="start" font-weight="700" fill="#f3f7ff">How the cleanup is checked</text>
+<rect x="28" y="84" width="274" height="142" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="165" y="124" font-size="24" text-anchor="middle" font-weight="700" fill="#8fc5ff">Before</text>
+<text x="165" y="162" font-size="21" text-anchor="middle" font-weight="400" fill="#f3f7ff">List tracked files</text>
+<text x="165" y="193" font-size="21" text-anchor="middle" font-weight="400" fill="#c0cde1">Record test results</text>
+<path d="M309 156H335m-8 -7l8 7 -8 7" stroke="#c0cde1" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="343" y="84" width="274" height="142" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="480" y="124" font-size="24" text-anchor="middle" font-weight="700" fill="#ffcf80">Clean up</text>
+<text x="480" y="162" font-size="21" text-anchor="middle" font-weight="400" fill="#f3f7ff">Edit code and docs</text>
+<text x="480" y="193" font-size="21" text-anchor="middle" font-weight="400" fill="#c0cde1">Preserve behavior</text>
+<path d="M624 156H650m-8 -7l8 7 -8 7" stroke="#c0cde1" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="658" y="84" width="274" height="142" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="795" y="124" font-size="24" text-anchor="middle" font-weight="700" fill="#6de5c2">After</text>
+<text x="795" y="162" font-size="21" text-anchor="middle" font-weight="400" fill="#f3f7ff">Repeat the checks</text>
+<text x="795" y="193" font-size="21" text-anchor="middle" font-weight="400" fill="#c0cde1">Compare results</text>
+<path d="M795 227V255H480V228m-7 7l7 -7 7 7" stroke="#ff998e" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="480" y="304" font-size="22" text-anchor="middle" font-weight="700" fill="#ff998e">New failure? Fix or undo the responsible edit and rerun the checks.</text>
+</svg>

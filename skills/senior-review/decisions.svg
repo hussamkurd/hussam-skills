@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="332" viewBox="0 0 960 332" font-family="Arial, Helvetica, sans-serif">
+<title>Where a finding goes after your decision</title>
+<rect x="0" y="0" width="960" height="332" fill="#101b2d" rx="18" stroke="none" stroke-width="2"/>
+<rect x="28" y="25" width="6" height="31" fill="#8fc5ff" rx="3" stroke="none" stroke-width="2"/>
+<text x="50" y="51" font-size="30" text-anchor="start" font-weight="700" fill="#f3f7ff">Where a finding goes after your decision</text>
+<text x="172" y="112" font-size="24" text-anchor="middle" font-weight="700" fill="#6de5c2">Accept</text>
+<path d="M172 129v36m-7 -7l7 7 7 -7" stroke="#6de5c2" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="28" y="183" width="288" height="111" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="172" y="226" font-size="22" text-anchor="middle" font-weight="700" fill="#f3f7ff">Implementation task</text>
+<text x="172" y="262" font-size="20" text-anchor="middle" font-weight="400" fill="#c0cde1">Fix + passing check</text>
+<text x="480" y="112" font-size="24" text-anchor="middle" font-weight="700" fill="#ff998e">Reject</text>
+<path d="M480 129v36m-7 -7l7 7 7 -7" stroke="#ff998e" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="336" y="183" width="288" height="111" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="480" y="226" font-size="22" text-anchor="middle" font-weight="700" fill="#f3f7ff">Do not change</text>
+<text x="480" y="262" font-size="20" text-anchor="middle" font-weight="400" fill="#c0cde1">Record the reason</text>
+<text x="788" y="112" font-size="24" text-anchor="middle" font-weight="700" fill="#ffcf80">Defer</text>
+<path d="M788 129v36m-7 -7l7 7 7 -7" stroke="#ffcf80" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="644" y="183" width="288" height="111" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="788" y="226" font-size="22" text-anchor="middle" font-weight="700" fill="#f3f7ff">Follow-up</text>
+<text x="788" y="262" font-size="20" text-anchor="middle" font-weight="400" fill="#c0cde1">Keep for later</text>
+</svg>

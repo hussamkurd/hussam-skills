@@ -4,7 +4,7 @@ description: Read-only review of a PR, branch or local diff. Checks requirements
 disable-model-invocation: true
 license: MIT
 metadata:
-  version: 2.4.0
+  version: 2.4.1
 ---
 
 # Senior Review

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="377" viewBox="0 0 960 377" font-family="Arial, Helvetica, sans-serif">
+<title>Example browser check  /  Save a count of zero</title>
+<rect x="0" y="0" width="960" height="377" fill="#101b2d" rx="18" stroke="none" stroke-width="2"/>
+<rect x="28" y="25" width="6" height="31" fill="#c4adff" rx="3" stroke="none" stroke-width="2"/>
+<text x="50" y="51" font-size="30" text-anchor="start" font-weight="700" fill="#f3f7ff">Example browser check  /  Save a count of zero</text>
+<rect x="28" y="83" width="274" height="198" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="46" y="117" font-size="18" text-anchor="start" font-weight="700" fill="#8fc5ff">01   BASELINE</text>
+<rect x="46" y="137" width="238" height="76" fill="#101b2d" rx="8" stroke="#435d7f" stroke-width="2"/>
+<text x="165" y="192" font-size="48" text-anchor="middle" font-weight="700" fill="#8fc5ff">8</text>
+<text x="165" y="254" font-size="20" text-anchor="middle" font-weight="400" fill="#f3f7ff">Read the current count</text>
+<path d="M310 178H335m-8 -7l8 7 -8 7" stroke="#c0cde1" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="343" y="83" width="274" height="198" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="361" y="117" font-size="18" text-anchor="start" font-weight="700" fill="#c4adff">02   ACTION</text>
+<rect x="361" y="137" width="238" height="76" fill="#101b2d" rx="8" stroke="#435d7f" stroke-width="2"/>
+<text x="480" y="192" font-size="48" text-anchor="middle" font-weight="700" fill="#c4adff">0</text>
+<text x="480" y="254" font-size="20" text-anchor="middle" font-weight="400" fill="#f3f7ff">Enter zero and save</text>
+<path d="M625 178H650m-8 -7l8 7 -8 7" stroke="#c0cde1" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="658" y="83" width="274" height="198" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="676" y="117" font-size="18" text-anchor="start" font-weight="700" fill="#ff998e">03   RELOAD</text>
+<rect x="676" y="137" width="238" height="76" fill="#101b2d" rx="8" stroke="#ff998e" stroke-width="2"/>
+<text x="795" y="192" font-size="48" text-anchor="middle" font-weight="700" fill="#ff998e">8</text>
+<text x="795" y="254" font-size="20" text-anchor="middle" font-weight="400" fill="#f3f7ff">Expected 0, observed 8</text>
+<text x="480" y="336" font-size="22" text-anchor="middle" font-weight="700" fill="#ff998e">Fail   /   The success message appeared, but the old count returned.</text>
+</svg>
