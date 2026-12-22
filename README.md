@@ -23,6 +23,7 @@ Each folder contains a `SKILL.md` for agents and a `README.md` for people. Use t
 |---|---|
 | Can a maintainer follow this code and simplify it safely? | `$lean-code review this handler for readability and duplicated rules` |
 | What could this change break, and is it ready to ship? | `$senior-review review PR 412` |
+| Is this small fix safe? | `$senior-review light` |
 | Can I get the full review without a decision session? | `$senior-review review my staged changes, report only` |
 
 Senior Review includes the code quality checks. Run it once when you want both. In Claude Code, replace `$` with `/`.
@@ -118,6 +119,7 @@ Use `$lean-code` in Codex or `/lean-code` in Claude Code, followed by a request.
 | Fix | A zero count never gets saved. Reproduce it first, then fix it. |
 | Simplify | Flatten this handler and compare the result and write order. |
 | Review | Find redundant checks in my diff without editing. |
+| Find debt | Rank the technical debt in the inventory module. |
 | Explain | Walk me through why a failed save skips the success log. |
 
 ## Install
@@ -207,6 +209,7 @@ These projects inspired the implementation and review workflows.
 - Anthropic’s [Code Simplifier](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-simplifier) ([Apache 2.0](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-simplifier/LICENSE)) inspired the emphasis on clearer names and simpler control flow while preserving behavior.
 - Lauren Tan’s [pstack](https://github.com/cursor/plugins/tree/main/pstack) ([MIT](https://github.com/cursor/plugins/blob/main/pstack/LICENSE)) inspired the task-specific workflows, state modeling, test-first bug fixes and explanations of design choices.
 - Senior Review draws on [pstack](https://github.com/cursor/plugins/tree/main/pstack) for adversarial checks and downstream impact, and [Cursor Team Kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit) for structural review.
+- Matt Pocock’s [skills](https://github.com/mattpocock/skills) ([MIT](https://github.com/mattpocock/skills/blob/main/LICENSE)) inspired the code smell prompts, which come from Martin Fowler’s *Refactoring*, and the use of change history to find debt.
 - Anthropic’s [Code Review](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-review) and [PR Review Toolkit](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pr-review-toolkit) inspired rule validation and focused checks for errors, types, tests and comments.
 
 ## License

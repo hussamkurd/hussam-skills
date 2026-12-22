@@ -44,6 +44,7 @@ When principles pull against each other, KISS and YAGNI win. A SOLID finding nev
 The target is the smallest change that meets the requirement. Look for:
 
 - **Over-built**: abstractions, factories or generics with one caller; options beyond the requirement; layers that only forward a call; checks for states that cannot happen.
+- **Already exists**: this repo, the standard library, the platform or an installed dependency already does it. Name the replacement.
 - **Duplicated**: logic written twice, or copied from code that already exists.
 - **Split up**: one simple idea spread over many small files or helpers. Fold it back together.
 
@@ -53,10 +54,13 @@ For each confirmed issue, write the simpler version as the finding's `Change`: t
 
 Follow a real call from entry to effect. Look for a simpler way to express the same contract.
 
+- Ask which reframing would make a whole branch, mode, flag or layer disappear. Prefer it to a tidier version of the same structure. A refactor that only moves complexity elsewhere is a finding. When the reframing is much larger than the change, recommend Defer.
 - Trace repeated mode checks, feature flags in shared layers, groups of parameters that always travel together and decisions scattered across files. Identify where the rule belongs. Show the branches or indirection an alternative removes.
 - For a growing module, compare responsibilities and size before and after. Crossing 1,000 lines deserves inspection. Require evidence of tangled ownership or unrelated reasons to change before proposing a split. Ignore generated output for this heuristic.
 - Trace construction and updates of changed types. Can callers create contradictory states, bypass validation through casts or mutate fields independently? Check defaults, nullability and serialization. Show an actual invalid value and where it escapes.
 - Check names, nesting, hidden effects and helpers that only relay calls. Keep boundaries that isolate policy, effects or independent rules. For a major redesign, compare the simpler alternative with the local fix and explain the cost of migration.
+
+Use these code smells as prompts for where to look: mysterious name, duplicated code, feature envy, data clumps, primitive obsession, repeated switches, shotgun surgery, divergent change, speculative generality, message chains, middle man, refused bequest. A smell alone is not a finding, and a documented project rule overrides it.
 
 Report concrete maintenance costs with an example of the next change that would be harder. Preserve independent policies even when their implementations look alike.
 

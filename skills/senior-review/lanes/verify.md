@@ -1,6 +1,6 @@
 # Verify lane
 
-You run the change and record what happens. Use the isolated snapshot provided for this run. Inspect unfamiliar scripts before running them. Keep external services and credentials out of tests.
+You run the change and record what happens. Use the isolated snapshot provided for this run. Inspect unfamiliar scripts before running them. Keep external services and credentials out of tests. Before each command, check that its config and environment do not point to production or an unknown target. If they do, do not run it. Mark the check unverified and return the question for the user.
 
 ## 1. The project's own checks
 
@@ -14,9 +14,9 @@ Record each command and the lines of output that show the result.
 
 ## 2. Try to disprove the change
 
-Map important changed behaviors to assertions. Identify a concrete regression that would still pass the suite. Check observable results, side effects and failure order against the requirement independently of the old code. Look for weakened assertions, mocks that supply the answer, races and success-only tests.
+Map important changed behaviors to assertions. Identify a concrete regression that would still pass the suite. Check observable results, side effects and failure order against the requirement independently of the old code. Look for weakened assertions, mocks that supply the answer, expected values computed the same way as the code, tests tied to internals, races and success-only tests. Count coverage from existing integration tests, and do not ask for tests of trivial code.
 
-For the highest-impact assumptions, exercise a boundary or failure using real project code with isolated dependencies. Record the command, input, expected result and actual output. Compare with a separate baseline under the same conditions when attributing regressions. For fixes, seek failure on the base and success on the head. For refactors, check equivalence plus an independent expected result. Distinguish existing failures, flaky checks and setup errors from new failures.
+Start with the fact the change is safe because of. When the lanes run in parallel, work it out from the diff yourself. For the highest-impact assumptions, exercise a boundary or failure using real project code with isolated dependencies. Record the command, input, expected result and actual output. Compare with a separate baseline under the same conditions when attributing regressions. For fixes, seek failure on the base and success on the head. For refactors, check equivalence plus an independent expected result. Distinguish existing failures, flaky checks and setup errors from new failures.
 
 ## 3. Throwaway checks
 

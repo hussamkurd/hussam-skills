@@ -36,6 +36,10 @@ For a different problem the useful measure might be how many functions you have 
 
 The [runnable example](https://github.com/hussamkurd/hussam-skills#lean-code-in-action) checks both versions against seven expected outcomes. One case makes the write fail. The expected sequence contains the attempted write and the error. A success log would fail that check.
 
+## Production
+
+Lean Code works on local code and test environments. It acts on production only when you name the action and the target. It asks before editing migrations, deploy config, live flags, secrets or scripts that change live data.
+
 ## What changes with your request?
 
 | Ask Lean Code to… | What it does |
@@ -43,7 +47,8 @@ The [runnable example](https://github.com/hussamkurd/hussam-skills#lean-code-in-
 | **Build** | Starts with an observable outcome. For complex state, identifies valid combinations before adding branches. |
 | **Fix** | When practical, runs a regression check before editing, confirms the failure, traces the cause and reruns the same check. After two failed fixes based on one assumption, it tests that assumption directly. |
 | **Simplify** | Records a baseline, makes a focused edit and compares results, errors and side effects. Flags unrelated bugs separately. |
-| **Review quality** | Leaves files alone. Identifies a location, maintenance cost, simpler equivalent and check. Can recommend leaving clear code as it is. |
+| **Review quality** | Leaves files alone. Numbers each finding with a location, concrete case, simpler version and check, then gives a quality verdict. Can recommend leaving clear code as it is. |
+| **Find debt** | Leaves files alone. Starts with the code that changes most often, collects `shortcut:` comments and ranks up to ten items by change frequency, harm and effort. |
 | **Explain** | Walks one input through the code and distinguishes documented decisions from interpretation. Leaves files alone. |
 
 The result should explain what became easier, what was verified and where uncertainty remains. For a shipping decision covering the whole change, use [Senior Review](../senior-review/README.md).

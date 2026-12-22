@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.5.0
+
+- Keep production separate. Never connect to it without the user's explicit instruction, list the production elements a change touches, and ask before any check that needs production.
+- Add review depth. Small core-logic changes get a light review without subagents. Name a topic such as tests, errors or security for a focus review, which gives no ship verdict.
+- Check the previous spec before a new review. Stop and ask when half or more of its tasks are still open, and carry open tasks forward.
+- Add a "Critical only" way to decide. Group trivial findings by kind and ask about them in one question.
+- Have a fresh subagent try to disprove each critical finding in a full review.
+- Name the one fact that makes the change safe and how far it was proved.
+- Require a concrete case and plain words in every finding. Leave marked shortcuts and tool-reported problems out of the findings.
+- Extend the lanes with hidden errors in catch blocks, common injection risks, code smells, larger simplifications and tests tied to internals.
+- Show the review depth in `review.html`.
+
 ## 2.4.1
 
 - Add a visual README. Illustrate the four review lanes, release verdicts and how review decisions become tasks.

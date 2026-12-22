@@ -1,6 +1,7 @@
 # Senior Review: <PR title or branch name>
 
 Base: <branch> @ <sha>    Head: <branch> @ <sha>
+Depth: light | full | focus on <topic>. <why>
 Project principles: <from the Design lane>
 <uncommitted files not reviewed: paths   (only when there are any)>
 
@@ -8,7 +9,9 @@ Project principles: <from the Design lane>
 
 <Two to four plain sentences: what the change does, what was asked, why the verdict.>
 
-Verdict: Ship | Ship after changes | Do not ship
+Production elements touched: <list, or none>. Questions for the user: <list, or none>
+
+Verdict: Ship | Ship after changes | Do not ship | Not assessed (focus review only)
 Confidence: High | Medium | Low. <What it rests on. What would raise it.>
 Decision: ship | hold. <n> accepted, <n> rejected, <n> deferred. <user's note>
 Codex gate: no | yes. <user's note, scope or change>
@@ -24,6 +27,7 @@ Codex gate: no | yes. <user's note, scope or change>
 
 | Question | Answer | Evidence |
 |---|---|---|
+| Safe because | <the one fact the change depends on, or `Not safe: ` and the broken assumption> | <claimed, cited, traced or run, with the proof> |
 | Rollback | <exact undo; data loss yes/no> | ... |
 | Feature gate | <flag and default, or none and whether one is needed> | ... |
 | Must not change | <each invariant and how it holds> | ... |
@@ -57,7 +61,7 @@ Staging checks before production: <exact checks, or none needed>
 #### #1 <Title: the change, verb first>
 
 - Where: `path:line`
-- Today: <what the code does now>
+- Today: <the input or situation, and the wrong result it gives>
 - Change:
   ```diff
   - old
@@ -80,7 +84,7 @@ Staging checks before production: <exact checks, or none needed>
 
 #### #3 <Title>
 
-- Where: `path:line`
+- Where: `path:line`, `path:line` <every location of this kind>
 - Change: <one-line diff, or "drop the file from the change">
 - Check: <how to verify the cleanup>
 - Recommendation: Accept

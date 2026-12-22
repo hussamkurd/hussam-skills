@@ -2,6 +2,13 @@
 
 Repo version, as in `.claude-plugin/plugin.json`. Each skill also keeps its own `CHANGELOG.md`.
 
+## 2.9.0
+
+- Update senior-review to 2.5.0 with light, full and focus reviews, a check of the previous spec, critical-only decisions and an attempt to disprove each critical finding.
+- Update lean-code to 1.4.0 with a numbered review format, a technical debt request, shortcut comments and small-step refactoring.
+- Both skills stay away from production unless the user explicitly asks, and raise a question when the work touches it.
+- Credit Matt Pocock's skills for the code smell prompts and the use of change history.
+
 ## 2.8.1
 
 - Add a visual guide to choosing a skill and illustrated walkthroughs for lean-code 1.3.1, senior-review 2.4.1, black-box-testing 1.2.1 and production-ready 1.0.1. Skill behavior is unchanged.

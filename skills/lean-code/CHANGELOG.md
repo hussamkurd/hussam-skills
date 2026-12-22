@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.4.0
+
+- Keep production separate. Act on it only on the user's explicit instruction, and ask before editing production elements such as migrations, deploy config or secrets.
+- Add a review format with numbered findings, a concrete case, a simpler version, a check and a quality verdict. Bugs found on the way share the numbering and count in the verdict.
+- Add a read-only request to find and rank technical debt, starting with the code that changes most often.
+- Mark deliberate shortcuts with their limit and upgrade point.
+- Refactor in small checked steps. Move all callers of a replaced internal API and delete it in the same change.
+- Look for a reframing that removes whole branches or layers. Propose it first when it goes beyond the requested scope.
+- Validate data where it enters. Describe what makes a test useful.
+- Restore trigger words for nesting, duplication and overengineering.
+
 ## 1.3.1
 
 - Add a visual README. Explain simplification decisions, behavior checks and the five request types.

@@ -123,6 +123,7 @@ def parse(md):
     return {
         "title": (title_m.group(1) if title_m else "Senior Review").replace("Senior Review:", "").strip(),
         "base": header_value(preamble, "Base"),
+        "depth": header_value(preamble, "Depth"),
         "principles": header_value(preamble, "Project principles"),
         "uncommitted": header_value(preamble, "uncommitted files not reviewed"),
         "summary": summary_text,
@@ -313,6 +314,8 @@ def hero(r, counts, recs, decided, total):
     if head_m:
         meta[-1] = "<div><span>Base</span> %s</div><div><span>Head</span> %s</div>" % (
             inline(r["base"][:head_m.start()].strip()), inline(head_m.group(1)))
+    if r["depth"]:
+        meta.append("<div><span>Depth</span> %s</div>" % inline(r["depth"]))
     if r["uncommitted"]:
         meta.append('<div class="warn-text"><span>Not reviewed</span> %s</div>' % inline(r["uncommitted"]))
     return """

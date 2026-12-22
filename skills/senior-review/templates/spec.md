@@ -12,6 +12,8 @@ Source: <path to review.md>
 - <The project rules that apply: test command, lint command, error type, logger, etc.>
 - <Anything from the review that every task relies on, said once.>
 
+- Production: do not run, deploy or apply anything on production. Ask the user first, naming the target, the action and how to undo it.
+
 ## Tasks
 
 Do them in order. Each task is independent unless it says otherwise.

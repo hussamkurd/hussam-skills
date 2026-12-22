@@ -12,6 +12,16 @@ For a PR, the reviewer identifies its base and head, reads the description, link
 
 Each changed file is mapped to one or more areas such as database, infrastructure, I/O, API, security, core logic or documentation. Reviewers use the same isolated snapshot. They work in parallel when available and sequentially otherwise.
 
+The size and risk of the change set the depth. You can also choose it yourself.
+
+| Depth | When | What runs |
+|---|---|---|
+| **Light** | About 150 changed lines or fewer, core logic only | One reviewer covers all four views |
+| **Full** | Everything else | Four reviewers, then an attempt to disprove each critical finding |
+| **Focus** | You name a topic, such as tests or errors | Only that topic, without a ship verdict |
+
+If an earlier review left a spec, its tasks are checked first. When half or more are still open, the reviewer asks whether to implement them before reviewing again.
+
 ## 2. Look at the change four ways
 
 ![One diff and its requirements feed Risk, Design, Scope and Verify. Their evidence is combined into one report.](lanes.svg)
@@ -22,7 +32,7 @@ Imagine a PR that promises to save an inventory count of zero. The examples belo
 
 Trace the input from the request through the database, cache and other consumers. Look for swallowed errors, partial writes, retries, unauthorized access, stale data and costs that grow with real traffic. A correct database value can still appear wrong if the cache treats zero as missing.
 
-The report answers four safety questions.
+The report names the one fact that makes the change safe, says how far it was proved, and answers four safety questions.
 
 | Question | Evidence to look for in this example |
 |---|---|
@@ -47,6 +57,8 @@ Run relevant project checks, then challenge the highest-impact assumptions with 
 
 For the inventory case, start at eight, save zero, then read the item again. A successful HTTP response alone cannot establish what was stored.
 
+The review never connects to production unless you name the check and the target. The report lists the production elements a change touches and any question you need to answer.
+
 ## 3. Decide what the evidence supports
 
 ![A critical defect or unresolved release-critical check leads to Do not ship. Required fixes lead to Ship after changes. No required fixes leads to Ship.](verdict.svg)
@@ -62,7 +74,7 @@ The lead reviewer checks proposed findings against the baseline, looks for evide
 
 ## 4. Turn review decisions into work
 
-A report-only request stops after the Markdown and HTML reports. In a full review, you can take the recommendations or decide item by item. You can also amend a proposed fix.
+A report-only request stops after the Markdown and HTML reports. In a full review, you can take all recommendations, handle only the critical findings, or decide item by item. You can also amend a proposed fix.
 
 ![Accepted findings become tasks with checks. Rejected findings are recorded with reasons. Deferred work goes to follow-ups.](decisions.svg)
 
@@ -86,6 +98,9 @@ Call `$senior-review` in Codex or `/senior-review` in Claude Code. Examples for 
 /senior-review            # current branch
 /senior-review 412        # GitHub PR #412
 /senior-review base=main  # force a base branch
+/senior-review light      # one quick pass, no subagents
+/senior-review full       # all four lanes, even for a small change
+/senior-review focus on tests and errors
 /senior-review staged changes, report only
 /senior-review review my working-tree changes, including new source files
 /senior-review html       # rebuild review.html from the last review.md, no new review
