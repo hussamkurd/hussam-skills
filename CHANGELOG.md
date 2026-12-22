@@ -2,6 +2,10 @@
 
 Repo version, as in `.claude-plugin/plugin.json`. Each skill also keeps its own `CHANGELOG.md`.
 
+## 2.6.1
+
+- Show a Lean Code refactor side by side with seven runnable behavior checks. Skill versions are unchanged.
+
 ## 2.6.0
 
 - Update lean-code to 1.1.0 with before-and-after measures, behavior checks and evidence for deletion and consolidation.

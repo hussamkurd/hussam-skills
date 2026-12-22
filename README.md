@@ -13,6 +13,77 @@ Each skill is a plain `SKILL.md` folder. It works with Claude Code, Codex, Curso
 | [production-ready](skills/production-ready) | Ship | Cleans a repo for production. Removes status and noise comments, debug leftovers and dead code, moves decisions into `docs/decisions/`, trims docs that copy the code, and asks before major `AGENTS.md` / `CLAUDE.md` changes. Tests must pass the same before and after. | `/production-ready` |
 | [black-box-testing](skills/black-box-testing) | Test | Verifies acceptance points in a browser and delivers a linked report with optional cropped screenshots and red outlines. | `/black-box-testing` |
 
+## Lean Code in action
+
+> `$lean-code simplify this handler and check that zero still gets saved`
+
+The original handler buries the write inside two checks. Early returns put the write and the log together on the main path. The explicit null check matters because a count of **zero** is valid.
+
+![Before and after JavaScript example. Early returns reduce conditional nesting from three levels to one. Seven cases matched, including the order of saves and logs.](assets/lean-code.svg)
+
+| Input | What both versions do |
+|---|---|
+| Missing item, missing count or null count | Return `null` without writing |
+| Count of `0` or `3` | Save → log success → return the count |
+| Count of `-1` | Reject the count before writing |
+| Write fails for `1` | Attempt the save → throw the error → skip the success log |
+
+<details>
+<summary>Run the seven checks with Node.js</summary>
+
+Save this example as `check.cjs` and run `node check.cjs`. It compares return values, errors and the sequence of calls for these inputs.
+
+```js
+function before(item, save, log) {
+  if (item) {
+    if (item.count != null) {
+      if (item.count < 0)
+        throw Error("negative")
+      save(item.count)
+      log("saved")
+      return item.count
+    }
+  }
+  return null
+}
+
+function after(item, save, log) {
+  if (!item || item.count == null)
+    return null
+  if (item.count < 0)
+    throw Error("negative")
+
+  save(item.count)
+  log("saved")
+  return item.count
+}
+
+const assert = require("node:assert/strict")
+
+function run(update, item, fail) {
+  const events = []
+  function save(count) {
+    events.push(["save", count])
+    if (fail) throw Error("write failed")
+  }
+  try {
+    const result = update(item, save, msg => events.push(["log", msg]))
+    return { result, events }
+  } catch (err) {
+    return { error: [err.name, err.message], events }
+  }
+}
+
+const cases = [null, {}, { count: null }, { count: 0 }, { count: -1 }, { count: 3 }]
+for (const item of cases) {
+  assert.deepEqual(run(after, item), run(before, item))
+}
+assert.deepEqual(run(after, { count: 1 }, true), run(before, { count: 1 }, true))
+console.log("All 7 cases matched")
+```
+
+</details>
+
 ## Install
 
 ### Install Lean Code

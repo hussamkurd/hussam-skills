@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="568" viewBox="0 0 1080 568" font-family="Helvetica, Arial, sans-serif">
+<title>Lean Code example comparing nested checks with early returns</title>
+<rect width="1080" height="568" rx="18" fill="#101b2d"/>
+<path d="M540 28V452 M30 470H1050" stroke="#364760" stroke-width="2"/>
+<text x="32" y="50" font-size="28" font-weight="bold" fill="#ffb891">Before</text>
+<text x="32" y="96" xml:space="preserve" font-family="Menlo, monospace" font-size="21" fill="#edf4ff"><tspan fill="#9bc5ff">function</tspan> update(item, save, log) {</text>
+<text x="32" y="127" xml:space="preserve" font-family="Menlo, monospace" font-size="21" fill="#edf4ff">  <tspan fill="#9bc5ff">if</tspan> (item) {</text>
+<text x="32" y="158" xml:space="preserve" font-family="Menlo, monospace" font-size="21" fill="#edf4ff">    <tspan fill="#9bc5ff">if</tspan> (item.count != <tspan fill="#9bc5ff">null</tspan>) {</text>
+<text x="32" y="189" xml:space="preserve" font-family="Menlo, monospace" font-size="21" fill="#edf4ff">      <tspan fill="#9bc5ff">if</tspan> (item.count &lt; 0)</text>
+<text x="32" y="220" xml:space="preserve" font-family="Menlo, monospace" font-size="21" fill="#edf4ff">        <tspan fill="#9bc5ff">throw</tspan> Error(<tspan fill="#a7e6bf">"negative"</tspan>)</text>
+<text x="32" y="251" xml:space="preserve" font-family="Menlo, monospace" font-size="21" fill="#edf4ff">      save(item.count)</text>
+<text x="32" y="282" xml:space="preserve" font-family="Menlo, monospace" font-size="21" fill="#edf4ff">      log(<tspan fill="#a7e6bf">"saved"</tspan>)</text>
+<text x="32" y="313" xml:space="preserve" font-family="Menlo, monospace" font-size="21" fill="#edf4ff">      <tspan fill="#9bc5ff">return</tspan> item.count</text>
+<text x="32" y="344" xml:space="preserve" font-family="Menlo, monospace" font-size="21" fill="#edf4ff">    }</text>
+<text x="32" y="375" xml:space="preserve" font-family="Menlo, monospace" font-size="21" fill="#edf4ff">  }</text>
+<text x="32" y="406" xml:space="preserve" font-family="Menlo, monospace" font-size="21" fill="#edf4ff">  <tspan fill="#9bc5ff">return</tspan> <tspan fill="#9bc5ff">null</tspan></text>
+<text x="32" y="437" xml:space="preserve" font-family="Menlo, monospace" font-size="21" fill="#edf4ff">}</text>
+<text x="572" y="50" font-size="28" font-weight="bold" fill="#69e6c1">After</text>
+<text x="572" y="96" xml:space="preserve" font-family="Menlo, monospace" font-size="21" fill="#edf4ff"><tspan fill="#9bc5ff">function</tspan> update(item, save, log) {</text>
+<text x="572" y="127" xml:space="preserve" font-family="Menlo, monospace" font-size="21" fill="#edf4ff">  <tspan fill="#9bc5ff">if</tspan> (!item || item.count == <tspan fill="#9bc5ff">null</tspan>)</text>
+<text x="572" y="158" xml:space="preserve" font-family="Menlo, monospace" font-size="21" fill="#edf4ff">    <tspan fill="#9bc5ff">return</tspan> <tspan fill="#9bc5ff">null</tspan></text>
+<text x="572" y="189" xml:space="preserve" font-family="Menlo, monospace" font-size="21" fill="#edf4ff">  <tspan fill="#9bc5ff">if</tspan> (item.count &lt; 0)</text>
+<text x="572" y="220" xml:space="preserve" font-family="Menlo, monospace" font-size="21" fill="#edf4ff">    <tspan fill="#9bc5ff">throw</tspan> Error(<tspan fill="#a7e6bf">"negative"</tspan>)</text>
+<text x="572" y="251" xml:space="preserve" font-family="Menlo, monospace" font-size="21" fill="#edf4ff"></text>
+<text x="572" y="282" xml:space="preserve" font-family="Menlo, monospace" font-size="21" fill="#edf4ff">  save(item.count)</text>
+<text x="572" y="313" xml:space="preserve" font-family="Menlo, monospace" font-size="21" fill="#edf4ff">  log(<tspan fill="#a7e6bf">"saved"</tspan>)</text>
+<text x="572" y="344" xml:space="preserve" font-family="Menlo, monospace" font-size="21" fill="#edf4ff">  <tspan fill="#9bc5ff">return</tspan> item.count</text>
+<text x="572" y="375" xml:space="preserve" font-family="Menlo, monospace" font-size="21" fill="#edf4ff">}</text>
+<text x="32" y="504" font-size="16" letter-spacing="1.5" fill="#abc0da">DEEPEST CONDITION</text><text x="32" y="541" font-size="25" font-weight="bold" fill="#69e6c1">3 levels → 1 level</text>
+<text x="392" y="504" font-size="16" letter-spacing="1.5" fill="#abc0da">BEHAVIOR CHECKS</text><text x="392" y="541" font-size="25" font-weight="bold" fill="#69e6c1">7 of 7 matched</text>
+<text x="752" y="504" font-size="16" letter-spacing="1.5" fill="#abc0da">WRITE ORDER</text><text x="752" y="541" font-size="25" font-weight="bold" fill="#69e6c1">Save, then log</text>
+</svg>
