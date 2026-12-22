@@ -1,0 +1,3 @@
+interface:
+  display_name: "Lean Code"
+  short_description: "Simplify code while preserving behavior"

@@ -2,6 +2,10 @@
 
 Repo version, as in `.claude-plugin/plugin.json`. Each skill also keeps its own `CHANGELOG.md`.
 
+## 2.5.0
+
+- Add lean-code 1.0.0 to simplify code, preserve behavior and verify changes with focused tests.
+
 ## 2.4.0
 
 - Update black-box-testing to 1.2.0: short lists, prettified JSON, a match verdict per check, and an overall Pass or Fail.
