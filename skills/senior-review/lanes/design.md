@@ -4,7 +4,7 @@ You check whether the change is built the way this project builds things, and wh
 
 ## 1. Learn the project's principles
 
-Written rules win. Read `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, architecture docs or ADRs, and lint config. Then look at the modules around the change: classes or plain functions, injected dependencies or direct imports, small modules or broad ones.
+Check root and ancestor instructions for each changed path, including nested overrides and coding standards. Cite the exact rule and its scope for a violation. A sibling directory’s rules do not apply. Keep written obligations separate from inferred patterns. Read `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, architecture docs or ADRs, and lint config. Then look at the modules around the change: classes or plain functions, injected dependencies or direct imports, small modules or broad ones.
 
 Write one line naming what you will check and what does not apply, with the source:
 
@@ -29,7 +29,7 @@ Existing patterns and fail fast apply almost everywhere. A principle the project
 
 Every violation the change adds or makes worse is a code finding with a `file:line` that shows the harm. The principle's name alone is not evidence. Examples of real harm:
 
-- the same block written twice (DRY);
+- one business rule duplicated across paths that must change together (DRY);
 - a fourth job added to a function that already does three (SRP);
 - a flag nobody asked for (YAGNI);
 - a new `fetchWithRetry` next to the existing retrying `httpClient` (existing patterns);
@@ -47,7 +47,18 @@ The target is the smallest change that meets the requirement. Look for:
 - **Duplicated**: logic written twice, or copied from code that already exists.
 - **Split up**: one simple idea spread over many small files or helpers. Fold it back together.
 
-For each, write the simpler version as the finding's `Change`: the fewest lines and files with the same behaviour. When the change moves code between files, list which files fold into which, and add a short before/after sketch of the files and functions.
+For each confirmed issue, write the simpler version as the finding's `Change`: the clearest equivalent with the least unnecessary change. When the change moves code between files, list which files fold into which, and add a short before/after sketch of the files and functions.
+
+## 4. Challenge the structure
+
+Follow a real call from entry to effect. Look for a simpler way to express the same contract.
+
+- Trace repeated mode checks, feature flags in shared layers, groups of parameters that always travel together and decisions scattered across files. Identify where the rule belongs. Show the branches or indirection an alternative removes.
+- For a growing module, compare responsibilities and size before and after. Crossing 1,000 lines deserves inspection. Require evidence of tangled ownership or unrelated reasons to change before proposing a split. Ignore generated output for this heuristic.
+- Trace construction and updates of changed types. Can callers create contradictory states, bypass validation through casts or mutate fields independently? Check defaults, nullability and serialization. Show an actual invalid value and where it escapes.
+- Check names, nesting, hidden effects and helpers that only relay calls. Keep boundaries that isolate policy, effects or independent rules. For a major redesign, compare the simpler alternative with the local fix and explain the cost of migration.
+
+Report concrete maintenance costs with an example of the next change that would be harder. Preserve independent policies even when their implementations look alike.
 
 ## Return
 

@@ -2,6 +2,11 @@
 
 Repo version, as in `.claude-plugin/plugin.json`. Each skill also keeps its own `CHANGELOG.md`.
 
+## 2.8.0
+
+- Expand senior-review to 2.4.0 with structural, adversarial and downstream checks in one report.
+- Focus lean-code 1.3.0 on code quality, readability, simplification and engineering principles during review.
+
 ## 2.7.0
 
 - Update lean-code to 1.2.0 with task-specific workflows, regression checks and guidance on modeling state. The README now tests both versions against explicit expectations.

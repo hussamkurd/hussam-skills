@@ -15,7 +15,17 @@ Check only the components in the map you were given (or only the one you own, if
 - **Security**: authorization on every new path. Input validated. No secret or personal data in code or logs.
 - **Core logic**: correct for the requirement, edge cases handled, errors surfaced.
 
-Every touched code component also needs tests for the new behaviour, and logs or metrics that would show it failing in production. A gap is a code finding.
+Check whether existing tests and observability already cover the changed failure paths. Report a gap only when a specific regression could escape detection.
+
+## Challenge the most important assumption
+
+Identify what must remain true for each high-impact change. Trace an unchanged consumer through the affected boundary, including indirect consumers such as queued jobs, stored values, generated clients, feature switches and older deployed versions. Inspect pinned dependency behavior when it matters. Give Verify a counterexample with input, expected result and observable failure.
+
+- Trace errors through catches, default values, retries, cancellation and cleanup. Check whether an empty result masks an outage, a fallback broadens access, or callers get a success signal after a partial write. Confirm diagnostics are actionable and safe.
+- Consider duplicate delivery, interleaved updates, interrupted writes and stale caches. Check atomicity and whether sequential work is required for ordering or resource limits before recommending concurrency.
+- Ground performance concerns in the expected workload and its source. Show how calls, retained memory or latency grow. Distinguish a measured regression from an estimate.
+
+Include the safety assumption and evidence for cleared risks in the existing safety answers. Send plausible but unconfirmed runtime risks to Verification.
 
 ## The four safety answers
 
@@ -26,7 +36,7 @@ Answer each from the code, config, and deploy setup. For a change with no behavi
 - **Must not change**: existing API responses, stored data, other consumers of the touched tables, queues, or events, users outside the feature. Name each invariant and how you know it holds.
 - **Blast radius**: one request, one user, one tenant, one job, or the whole service. Does it fail open or closed? Does it cascade (retries piling up, a lock held, a queue backing up)?
 
-A missing or weak answer is a finding: critical when the blast radius is wide or there is no safe rollback, code otherwise.
+A demonstrated safety gap is critical when the blast radius is wide or there is no safe rollback. Record missing evidence as unverified and state the check needed.
 
 ## Return
 

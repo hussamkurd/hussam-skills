@@ -8,10 +8,20 @@ Each skill is a plain `SKILL.md` folder. It works with Claude Code, Codex, Curso
 
 | Skill | Stage | What it does | Call it with |
 |---|---|---|---|
-| [lean-code](skills/lean-code) | Build · Review | Simplifies code, compares behavior before and after, and reports what became easier to maintain. Supports review without edits. | `/lean-code` |
-| [senior-review](skills/senior-review) | Review · Test · Ship | Read-only review of a branch or PR before a production deploy. Maps what the change touches, checks the project's principles (SOLID, KISS, YAGNI, DRY, existing patterns, fail fast, low coupling, behaviour-first tests), proves claims with evidence, and writes the exact change for every finding. | `/senior-review` |
+| [lean-code](skills/lean-code) | Build · Simplify | Write, fix or simplify code. Ask for a read-only quality review of clarity, duplication and engineering principles. | `/lean-code` |
+| [senior-review](skills/senior-review) | Review · Test · Ship | Review a PR, branch or local diff for correctness, requirements, downstream risk, structure and test gaps. Get an HTML report and a fix spec after decisions. | `/senior-review` |
 | [production-ready](skills/production-ready) | Ship | Cleans a repo for production. Removes status and noise comments, debug leftovers and dead code, moves decisions into `docs/decisions/`, trims docs that copy the code, and asks before major `AGENTS.md` / `CLAUDE.md` changes. Tests must pass the same before and after. | `/production-ready` |
 | [black-box-testing](skills/black-box-testing) | Test | Verifies acceptance points in a browser and delivers a linked report with optional cropped screenshots and red outlines. | `/black-box-testing` |
+
+## Which review should I use?
+
+| Question | Example in Codex |
+|---|---|
+| Can a maintainer follow this code and simplify it safely? | `$lean-code review this handler for readability and duplicated rules` |
+| What could this change break, and is it ready to ship? | `$senior-review review PR 412` |
+| Can I get the full review without a decision session? | `$senior-review review my staged changes, report only` |
+
+Senior Review includes the code quality checks. Run it once when you want both. In Claude Code, replace `$` with `/`.
 
 ## Lean Code in action
 
@@ -185,11 +195,13 @@ Check what is installed with `npx skills list -g`.
 
 ## Acknowledgments
 
-[Lean Code](skills/lean-code) draws inspiration from three projects.
+These projects inspired the implementation and review workflows.
 
 - DietrichGebert’s [Ponytail](https://github.com/DietrichGebert/ponytail) ([MIT](https://github.com/DietrichGebert/ponytail/blob/main/LICENSE)) inspired the focus on small, complete changes and reuse of existing code.
 - Anthropic’s [Code Simplifier](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-simplifier) ([Apache 2.0](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-simplifier/LICENSE)) inspired the emphasis on clearer names and simpler control flow while preserving behavior.
 - Lauren Tan’s [pstack](https://github.com/cursor/plugins/tree/main/pstack) ([MIT](https://github.com/cursor/plugins/blob/main/pstack/LICENSE)) inspired the task-specific workflows, state modeling, test-first bug fixes and explanations of design choices.
+- Senior Review draws on [pstack](https://github.com/cursor/plugins/tree/main/pstack) for adversarial checks and downstream impact, and [Cursor Team Kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit) for structural review.
+- Anthropic’s [Code Review](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-review) and [PR Review Toolkit](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pr-review-toolkit) inspired rule validation and focused checks for errors, types, tests and comments.
 
 ## License
 

@@ -1,5 +1,5 @@
 interface:
   display_name: "Senior Review"
-  short_description: "Parallel read-only PR review; you decide on each finding, it writes the fix spec"
+  short_description: "Review a PR or diff for regressions, design and release risk"
 policy:
   allow_implicit_invocation: false

@@ -1,16 +1,16 @@
 # senior-review
 
-A read-only agent skill that reviews a branch or pull request the way a senior engineer would before a production deploy. It answers one question: what must change before this is safe and clean to ship? Then it lets you decide on each finding, and turns your decisions into a spec.
+Use Senior Review for a full PR, branch or explicitly requested local review. Use [Lean Code](../lean-code) for a quick check of readability, simplicity and engineering principles. Each skill works on its own.
 
 ## How it works
 
-1. **Set up.** Finds the base branch (the one you name, the PR base, `develop`, or the default branch), the diff, and the requirement (PR description or linked issue). Checks out the head in a separate git worktree.
-2. **Review in parallel.** Four subagents run at once:
-   - Risk: database, infrastructure, I/O, API, security and core logic, plus rollback, feature gate, invariants and blast radius.
-   - Design: the principles the project actually follows (SOLID, KISS, YAGNI, DRY, existing patterns, fail fast, low coupling, behaviour tests), and the smaller version of the change.
-   - Scope: requirement coverage, and what should not ship (ticket keys in code, narration comments, agent files, churn, dead code).
-   - Verify: typecheck, lint, tests, and throwaway checks for migrations, outbound calls and auth.
-3. **Merge.** Checks every critical finding, merges duplicates, and adds a recommendation to each.
+1. **Set up.** Pin the comparison and requirement. Work in a separate checkout. By default the review covers commits. Ask explicitly for staged or working-tree changes to review a local snapshot.
+2. **Review.** Four reviewers work in parallel when available. The same checks can run sequentially.
+   - **Risk** traces downstream consumers, silent failures, load, security, partial writes and rollback.
+   - **Design** compares structure, type contracts and scoped project rules with simpler alternatives.
+   - **Scope** checks requirements, comments, documentation and unrelated edits.
+   - **Verify** challenges important assumptions with isolated tests and compares expected outcomes with actual behavior.
+3. **Merge.** Recheck findings against the baseline, combine shared causes and separate confirmed defects from missing evidence. A missing release-critical check holds the recommendation until it is resolved. A report-only request ends here.
 4. **You decide.** A summary grouped by component, then one clear question per finding: what changes, where, what the code does today, and what happens if you skip it. Accept, reject, defer, or change it. Last: ship or hold.
 5. **Spec.** Accepted findings become tasks with a "done when" check. Rejected ones are listed as "do not change", deferred ones as follow-ups. Any implementation skill or agent can run it.
 
@@ -24,12 +24,14 @@ npx skills add hussamkurd/hussam-skills -g -s senior-review
 
 ## Use
 
-The skill runs only when you call it:
+Call `$senior-review` in Codex or `/senior-review` in Claude Code. Examples for Claude Code follow.
 
 ```
 /senior-review            # current branch
 /senior-review 412        # GitHub PR #412
 /senior-review base=main  # force a base branch
+/senior-review staged changes, report only
+/senior-review review my working-tree changes, including new source files
 /senior-review html       # rebuild review.html from the last review.md, no new review
 ```
 
@@ -39,7 +41,7 @@ You can also render the page yourself from any finished review:
 python3 scripts/render_html.py ~/.agents/reviews/billing-api/pr-412
 ```
 
-Then hand the spec to an implementation pass, for example: "implement `~/.agents/reviews/billing-api/pr-412/spec.md`".
+After decisions, hand the spec to an implementation pass, for example: "implement `~/.agents/reviews/billing-api/pr-412/spec.md`".
 
 ## Files
 

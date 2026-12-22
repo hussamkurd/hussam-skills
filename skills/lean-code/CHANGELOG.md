@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+
+- Focus read-only review on clarity, simpler alternatives and applicable engineering principles. Reserve release assessment for Senior Review.
+
 ## 1.2.0
 
 - Choose a workflow for building, fixing, simplifying, reviewing or explaining code.

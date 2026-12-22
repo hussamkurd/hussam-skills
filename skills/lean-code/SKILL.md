@@ -1,8 +1,8 @@
 ---
 name: lean-code
-description: Simplifies code with before-and-after evidence, implements small features and fixes bugs with focused regression checks. Also supports read-only review or explanation of a change.
+description: Implements features, fixes bugs and simplifies code with behavioral checks. Use for focused readability, maintainability and engineering principle reviews or explanations. Use Senior Review for a full PR or release assessment.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Lean Code
@@ -14,7 +14,8 @@ Meet the requested behavior first. Prefer the version a maintainer can understan
 Start with the named scope or the current diff. Read local conventions, relevant callers and tests. Identify the observable outcome, including errors and the order of side effects. Protect unrelated work and the user’s uncommitted edits.
 
 - **Explain** without editing. Walk one input through the code to its outcome. Explain the constraint behind a surprising choice. Distinguish documented reasons from your interpretation.
-- **Review** without editing. Cite the affected code, a concrete scenario and the smallest useful improvement. Label predicted benefits as estimates. Stop after the findings.
+- **Review code quality** without editing. Follow the main path from the caller. Check whether names reveal intent, responsibilities belong together, state and branches are easy to follow, and abstractions remove real duplication. Apply local conventions and relevant principles such as KISS, DRY, YAGNI, cohesion and low coupling. Ask what a maintainer must understand or change twice. For each material issue, cite the location, explain the cost and suggest a simpler equivalent with a behavior check. Skip cosmetic preferences. Say when no change would help.
+  - Stop there for a quality review. Mention a concrete bug you encounter separately. Leave full requirements, cross-system risk, adversarial checks and shipping decisions to Senior Review. If explicitly asked for both, use one Senior Review with these quality checks in Design.
 - **Build** from an observable acceptance case. For complex branching, list valid states and transitions first. If flags can contradict each other, consider one explicit state with the data each case needs. Keep a simple representation when it already works. Apply the same check when refactoring stateful code.
 - **Fix** by tracing a failing input to the first point where actual behavior diverges from the requirement. Follow the regression steps below.
 - **Refactor** against current behavior. Capture a baseline before changing structure. Report unrelated bugs separately. Leave clear code alone.

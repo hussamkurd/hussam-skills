@@ -32,6 +32,7 @@ Codex gate: no | yes. <user's note, scope or change>
 ## Requirement coverage
 
 - covered: <point> (`file:line`)
+- partial: <point> (what remains unverified)
 - gap: <point> → #<n>
 
 <or: no requirement found. The change appears to ...>
@@ -40,7 +41,7 @@ Codex gate: no | yes. <user's note, scope or change>
 
 | Check | Result | Evidence |
 |---|---|---|
-| <command> | pass / fail / unverified | <output lines or screenshot path> |
+| <command> | pass / fail / unverified | <expected and observed result, or missing evidence and next check> |
 
 Staging checks before production: <exact checks, or none needed>
 
@@ -63,7 +64,7 @@ Staging checks before production: <exact checks, or none needed>
   + new
   ```
 - Why: <the failure it prevents>
-- Evidence: <output, quote, or screenshot path; or unverified + the check that settles it>
+- Evidence: <observed vs expected result, applicable rule or code evidence>
 - Check: <command, test or grep that passes once the change is in>
 - If skipped: <what happens>
 - Recommendation: Accept | Reject | Defer. <one reason>
@@ -81,6 +82,7 @@ Staging checks before production: <exact checks, or none needed>
 
 - Where: `path:line`
 - Change: <one-line diff, or "drop the file from the change">
+- Check: <how to verify the cleanup>
 - Recommendation: Accept
 - Decision:
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.0
+
+- Combine adversarial testing, downstream impact, structural review and scoped rule checks in the existing four lanes.
+- Check error propagation, type contracts, comments and test effectiveness. Separate confirmed regressions from missing evidence.
+- Support explicit local snapshots and report-only requests.
+
 ## 2.3.0
 
 - Every review writes `review.html`, a visual summary, with `scripts/render_html.py`: verdict, confidence meter, finding counts, component cards, safety answers, filterable finding cards with coloured diffs, requirement checklist and verification bar. Light and dark, one self-contained file.
