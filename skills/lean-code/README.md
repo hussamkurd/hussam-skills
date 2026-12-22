@@ -6,6 +6,18 @@ Use Lean Code when you want a change that another engineer can understand and ve
 
 In Claude Code, use `/lean-code`. [Install the skill](https://github.com/hussamkurd/hussam-skills#install) · [Read the instructions](SKILL.md)
 
+## Choose a level
+
+Lean Code stays on for the whole session once you call it. Switch at any time, or stop it with `/lean-code off`.
+
+| Level | What it does | Use it when |
+|---|---|---|
+| `/lean-code light` | Builds what you asked and names a smaller option in one line | You already decided on the design |
+| `/lean-code` (full) | Finds the smallest complete change and proves it works | Everyday work |
+| `/lean-code ultra` | Also questions each part of the request before building | The request feels too big |
+
+Safety, production and proof rules apply at every level.
+
 ## What counts as simpler?
 
 Suppose a stock update arrives with `count: 0`. A missing count means “leave it alone.” Zero means “sold out.” A shorter check like `if (!count)` would silently discard a real update.
@@ -55,7 +67,7 @@ Lean Code works on local code and test environments. It acts on production only 
 | **Build** | Starts with an observable outcome. For complex state, identifies valid combinations before adding branches. |
 | **Fix** | When practical, runs a regression check before editing, confirms the failure, traces the cause and reruns the same check. After two failed fixes based on one assumption, it tests that assumption directly. |
 | **Simplify** | Records a baseline, makes a focused edit and compares results, errors and side effects. Flags unrelated bugs separately. |
-| **Review quality** | Leaves files alone. Numbers each finding with a location, concrete case, simpler version and check, then gives a quality verdict. Can recommend leaving clear code as it is. |
+| **Review quality** | Leaves files alone. Numbers each finding with a location, concrete case, simpler version, check and cost of skipping it, then gives a quality verdict. Can recommend leaving clear code as it is. |
 | **Find debt** | Leaves files alone. Starts with the code that changes most often, collects `shortcut:` comments and ranks up to ten items by change frequency, harm and effort. |
 | **Explain** | Walks one input through the code and distinguishes documented decisions from interpretation. Leaves files alone. |
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.5.0
+
+- Shorten the main instructions to about 800 words. Refactor and review details move to `refactor.md` and `review.md`, which load only when needed.
+- Stay active for the whole session, until `/lean-code off`.
+- Add three levels: light builds and names a smaller option, full is the default, and ultra questions the request before building.
+- Take the strongest missing rules from Ponytail: list every place a change must reach, never add a dependency for a few lines, keep values in the form received, prefer the option that is correct on edge cases, and split by job instead of line count.
+- After a bug fix, check nearby inputs for new harm. Small code must still work in real use, for example retries with a pause.
+- Build the smallest version of a vague request and name what was left out.
+- Quality findings say what happens if they are skipped, and the verdict counts removable lines.
+
 ## 1.4.0
 
 - Keep production separate. Act on it only on the user's explicit instruction, and ask before editing production elements such as migrations, deploy config or secrets.

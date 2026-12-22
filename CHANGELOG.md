@@ -2,6 +2,10 @@
 
 Repo version, as in `.claude-plugin/plugin.json`. Each skill also keeps its own `CHANGELOG.md`.
 
+## 2.10.0
+
+- Update lean-code to 1.5.0: shorter instructions, a session mode with light, full and ultra levels, and the strongest missing rules from Ponytail.
+
 ## 2.9.0
 
 - Update senior-review to 2.5.0 with light, full and focus reviews, a check of the previous spec, critical-only decisions and an attempt to disprove each critical finding.
