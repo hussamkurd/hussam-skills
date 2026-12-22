@@ -6,6 +6,8 @@ Use Senior Review to answer **“What must change before this ships?”** It rea
 
 In Claude Code, use `/senior-review`. For a local clarity or simplification question, use [Lean Code](../lean-code/README.md).
 
+![Risk asks whether the change could break production, Design whether it follows the principles, Scope whether it is what was asked for, and Verify whether it works. Together they produce one report.](lanes.svg)
+
 ## 1. Establish what changed
 
 For a PR, the reviewer identifies its base and head, reads the description, linked requirements and relevant discussion, and records the comparison. For a branch, it compares committed changes from the merge base by default. It lists local work it excluded. Ask explicitly for staged changes, working-tree changes or new source files to include those in a local snapshot.
@@ -24,11 +26,11 @@ If an earlier review left a spec, its tasks are checked first. When half or more
 
 ## 2. Look at the change four ways
 
-![One diff and its requirements feed Risk, Design, Scope and Verify. Their evidence is combined into one report.](lanes.svg)
-
 Imagine a PR that promises to save an inventory count of zero. The examples below illustrate what each reviewer would investigate.
 
-### [Risk](lanes/risk.md) · Who else depends on this?
+### [Risk](lanes/risk.md) · Could it break production?
+
+![Senior Review checks the database, infrastructure, I/O, API contract, security and core logic a change touches. It then answers four safety questions: rollback, feature gate, what must not change and blast radius. Production is never touched by default.](infrastructure.svg)
 
 Trace the input from the request through the database, cache and other consumers. Look for swallowed errors, partial writes, retries, unauthorized access, stale data and costs that grow with real traffic. A correct database value can still appear wrong if the cache treats zero as missing.
 
@@ -41,17 +43,21 @@ The report names the one fact that makes the change safe, says how far it was pr
 | What must stay true? | Missing counts leave stock alone. Explicit zero must persist. Older clients must still read it. |
 | How far can a failure spread? | Does the bad value affect one item, shared inventory, or every consumer of a stock event? |
 
-### [Design](lanes/design.md) · Does the structure make the rule easy to maintain?
+### [Design](lanes/design.md) · Does it follow the principles?
+
+![Eight principles with an example of what each flags: SOLID, KISS, YAGNI, DRY, existing patterns, fail fast, low coupling and behaviour tests.](principles.svg)
+
+It first learns which principles your project uses. One the project does not use is never a finding.
 
 Read the standards that apply to each file and compare them with neighboring code. Check ownership, branching, type constraints, duplicate policies and wrappers. A module growing past 1,000 lines prompts inspection. The reviewer must still show how its responsibilities became harder to follow.
 
 For example, if three handlers now interpret missing counts differently, show the conflicting branches, where the shared rule belongs and which cases a simpler design would preserve.
 
-### [Scope](lanes/scope.md) · Did we deliver what was requested?
+### [Scope](lanes/scope.md) · Is it what was asked for?
 
 Map each requirement to implementation and test evidence. Check configuration, comments, docs and unrelated edits. If the ticket promises both single-item and bulk updates, a working single-item handler covers only part of the requirement. The report distinguishes a proven omission from a path the reviewer could not check.
 
-### [Verify](lanes/verify.md) · Can we demonstrate it?
+### [Verify](lanes/verify.md) · Does it really work?
 
 Run relevant project checks, then challenge the highest-impact assumptions with isolated examples. Check observable results against the requirement. Where possible, replay the same case on the base and the proposed version to identify a regression. An unavailable service or broken test setup leaves a gap in the evidence.
 

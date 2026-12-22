@@ -3,6 +3,9 @@
 ## 1.4.0
 
 - Keep production separate. Act on it only on the user's explicit instruction, and ask before editing production elements such as migrations, deploy config or secrets.
+- Add a check against overengineering before writing code: change nothing, delete, reuse, then write the shortest clear code.
+- Limit tests to the fewest that would catch a real break. Quality reviews also flag overengineering and tests that protect no behavior.
+- Add a visual of how it keeps changes and tests small.
 - Add a review format with numbered findings, a concrete case, a simpler version, a check and a quality verdict. Bugs found on the way share the numbering and count in the verdict.
 - Add a read-only request to find and rank technical debt, starting with the code that changes most often.
 - Mark deliberate shortcuts with their limit and upgrade point.

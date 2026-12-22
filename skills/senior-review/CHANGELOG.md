@@ -2,6 +2,7 @@
 
 ## 2.5.0
 
+- Add visuals for the principles it checks and the infrastructure a change touches, and redraw the four-lane overview.
 - Keep production separate. Never connect to it without the user's explicit instruction, list the production elements a change touches, and ask before any check that needs production.
 - Add review depth. Small core-logic changes get a light review without subagents. Name a topic such as tests, errors or security for a focus review, which gives no ship verdict.
 - Check the previous spec before a new review. Stop and ask when half or more of its tasks are still open, and carry open tasks forward.

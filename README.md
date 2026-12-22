@@ -28,6 +28,18 @@ Each folder contains a `SKILL.md` for agents and a `README.md` for people. Use t
 
 Senior Review includes the code quality checks. Run it once when you want both. In Claude Code, replace `$` with `/`.
 
+## Senior Review at a glance
+
+> `$senior-review review PR 412`
+
+![Risk asks whether the change could break production, Design whether it follows the principles, Scope whether it is what was asked for, and Verify whether it works. Together they produce one report.](skills/senior-review/lanes.svg)
+
+It works out which parts of your system the change touches, and checks each one.
+
+![Senior Review checks the database, infrastructure, I/O, API contract, security and core logic a change touches. It then answers four safety questions: rollback, feature gate, what must not change and blast radius. Production is never touched by default.](skills/senior-review/infrastructure.svg)
+
+It also checks the design against [eight principles](skills/senior-review/README.md#design--does-it-follow-the-principles).
+
 ## Lean Code in action
 
 > `$lean-code simplify this handler and check that zero still gets saved`

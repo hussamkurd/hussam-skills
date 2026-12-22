@@ -1,28 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" font-family="Arial, Helvetica, sans-serif">
-<title>Four paths through one proposed change</title>
+<title>Senior Review checks a change in four ways</title>
 <rect x="0" y="0" width="960" height="480" fill="#101b2d" rx="18" stroke="none" stroke-width="2"/>
 <rect x="28" y="25" width="6" height="31" fill="#8fc5ff" rx="3" stroke="none" stroke-width="2"/>
-<text x="50" y="51" font-size="30" text-anchor="start" font-weight="700" fill="#f3f7ff">Four paths through one proposed change</text>
-<path d="M186 269H216V124H248M710 124H742V269H775" stroke="#435d7f" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="248" y="84" width="462" height="80" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
-<text x="266" y="114" font-size="21" text-anchor="start" font-weight="700" fill="#ff998e">Risk</text>
-<text x="266" y="144" font-size="21" text-anchor="start" font-weight="400" fill="#f3f7ff">Where could zero be lost downstream?</text>
-<path d="M186 269H216V219H248M710 219H742V269H775" stroke="#435d7f" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="248" y="179" width="462" height="80" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
-<text x="266" y="209" font-size="21" text-anchor="start" font-weight="700" fill="#8fc5ff">Design</text>
-<text x="266" y="239" font-size="21" text-anchor="start" font-weight="400" fill="#f3f7ff">Who owns the count validation rule?</text>
-<path d="M186 269H216V314H248M710 314H742V269H775" stroke="#435d7f" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="248" y="274" width="462" height="80" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
-<text x="266" y="304" font-size="21" text-anchor="start" font-weight="700" fill="#ffcf80">Scope</text>
-<text x="266" y="334" font-size="21" text-anchor="start" font-weight="400" fill="#f3f7ff">Does the change cover every requirement?</text>
-<path d="M186 269H216V409H248M710 409H742V269H775" stroke="#435d7f" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="248" y="369" width="462" height="80" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
-<text x="266" y="399" font-size="21" text-anchor="start" font-weight="700" fill="#6de5c2">Verify</text>
-<text x="266" y="429" font-size="21" text-anchor="start" font-weight="400" fill="#f3f7ff">Can we reproduce the wrong result?</text>
-<rect x="24" y="216" width="161" height="106" fill="#101b2d" rx="12" stroke="#8fc5ff" stroke-width="2"/>
-<text x="104" y="257" font-size="23" text-anchor="middle" font-weight="700" fill="#8fc5ff">Input</text>
-<text x="104" y="292" font-size="21" text-anchor="middle" font-weight="400" fill="#f3f7ff">Diff + spec</text>
-<rect x="775" y="216" width="161" height="106" fill="#101b2d" rx="12" stroke="#8fc5ff" stroke-width="2"/>
-<text x="855" y="257" font-size="23" text-anchor="middle" font-weight="700" fill="#8fc5ff">Output</text>
-<text x="855" y="292" font-size="21" text-anchor="middle" font-weight="400" fill="#f3f7ff">One report</text>
+<text x="50" y="51" font-size="30" text-anchor="start" font-weight="700" fill="#f3f7ff">Senior Review checks a change in four ways</text>
+<path d="M176 269H200V124H224M736 124H760V269H784" stroke="#435d7f" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="224" y="84" width="512" height="80" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="242" y="116" font-size="22" text-anchor="start" font-weight="700" fill="#ff998e">Risk</text>
+<text x="330" y="116" font-size="21" text-anchor="start" font-weight="700" fill="#f3f7ff">Could it break production?</text>
+<text x="242" y="146" font-size="19" text-anchor="start" font-weight="400" fill="#c0cde1">Database, infrastructure, APIs, security, rollback</text>
+<path d="M176 269H200V219H224M736 219H760V269H784" stroke="#435d7f" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="224" y="179" width="512" height="80" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="242" y="211" font-size="22" text-anchor="start" font-weight="700" fill="#8fc5ff">Design</text>
+<text x="330" y="211" font-size="21" text-anchor="start" font-weight="700" fill="#f3f7ff">Does it follow the principles?</text>
+<text x="242" y="241" font-size="19" text-anchor="start" font-weight="400" fill="#c0cde1">SOLID, KISS, YAGNI, DRY, existing patterns</text>
+<path d="M176 269H200V314H224M736 314H760V269H784" stroke="#435d7f" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="224" y="274" width="512" height="80" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="242" y="306" font-size="22" text-anchor="start" font-weight="700" fill="#ffcf80">Scope</text>
+<text x="330" y="306" font-size="21" text-anchor="start" font-weight="700" fill="#f3f7ff">Is it what was asked for?</text>
+<text x="242" y="336" font-size="19" text-anchor="start" font-weight="400" fill="#c0cde1">Every requirement, and nothing extra</text>
+<path d="M176 269H200V409H224M736 409H760V269H784" stroke="#435d7f" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="224" y="369" width="512" height="80" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="242" y="401" font-size="22" text-anchor="start" font-weight="700" fill="#6de5c2">Verify</text>
+<text x="330" y="401" font-size="21" text-anchor="start" font-weight="700" fill="#f3f7ff">Does it really work?</text>
+<text x="242" y="431" font-size="19" text-anchor="start" font-weight="400" fill="#c0cde1">Runs tests and tries to break it, in isolation</text>
+<rect x="24" y="216" width="152" height="106" fill="#101b2d" rx="12" stroke="#8fc5ff" stroke-width="2"/>
+<text x="100" y="257" font-size="21" text-anchor="middle" font-weight="700" fill="#8fc5ff">Your change</text>
+<text x="100" y="292" font-size="19" text-anchor="middle" font-weight="400" fill="#f3f7ff">Diff + ticket</text>
+<rect x="784" y="216" width="152" height="106" fill="#101b2d" rx="12" stroke="#8fc5ff" stroke-width="2"/>
+<text x="860" y="257" font-size="21" text-anchor="middle" font-weight="700" fill="#8fc5ff">One report</text>
+<text x="860" y="292" font-size="19" text-anchor="middle" font-weight="400" fill="#f3f7ff">Ship or not</text>
 </svg>

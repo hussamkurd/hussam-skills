@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="624" viewBox="0 0 960 624" font-family="Arial, Helvetica, sans-serif">
+<title>The principles it checks</title>
+<rect x="0" y="0" width="960" height="624" fill="#101b2d" rx="18" stroke="none" stroke-width="2"/>
+<rect x="28" y="25" width="6" height="31" fill="#8fc5ff" rx="3" stroke="none" stroke-width="2"/>
+<text x="50" y="51" font-size="30" text-anchor="start" font-weight="700" fill="#f3f7ff">The principles it checks</text>
+<rect x="28" y="80" width="444" height="110" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<rect x="28" y="96" width="5" height="78" fill="#8fc5ff" rx="2" stroke="none" stroke-width="2"/>
+<text x="50" y="114" font-size="22" text-anchor="start" font-weight="700" fill="#8fc5ff">SOLID</text>
+<text x="50" y="144" font-size="20" text-anchor="start" font-weight="400" fill="#f3f7ff">Does each unit have one job?</text>
+<text x="50" y="172" font-size="18" text-anchor="start" font-weight="400" fill="#ffcf80">Flags: a 4th job in one function</text>
+<rect x="488" y="80" width="444" height="110" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<rect x="488" y="96" width="5" height="78" fill="#8fc5ff" rx="2" stroke="none" stroke-width="2"/>
+<text x="510" y="114" font-size="22" text-anchor="start" font-weight="700" fill="#8fc5ff">KISS</text>
+<text x="510" y="144" font-size="20" text-anchor="start" font-weight="400" fill="#f3f7ff">Is this the simplest code that works?</text>
+<text x="510" y="172" font-size="18" text-anchor="start" font-weight="400" fill="#ffcf80">Flags: layers that only forward a call</text>
+<rect x="28" y="202" width="444" height="110" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<rect x="28" y="218" width="5" height="78" fill="#8fc5ff" rx="2" stroke="none" stroke-width="2"/>
+<text x="50" y="236" font-size="22" text-anchor="start" font-weight="700" fill="#8fc5ff">YAGNI</text>
+<text x="50" y="266" font-size="20" text-anchor="start" font-weight="400" fill="#f3f7ff">Did anyone ask for this?</text>
+<text x="50" y="294" font-size="18" text-anchor="start" font-weight="400" fill="#ffcf80">Flags: an option nobody requested</text>
+<rect x="488" y="202" width="444" height="110" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<rect x="488" y="218" width="5" height="78" fill="#8fc5ff" rx="2" stroke="none" stroke-width="2"/>
+<text x="510" y="236" font-size="22" text-anchor="start" font-weight="700" fill="#8fc5ff">DRY</text>
+<text x="510" y="266" font-size="20" text-anchor="start" font-weight="400" fill="#f3f7ff">Does each rule live in one place?</text>
+<text x="510" y="294" font-size="18" text-anchor="start" font-weight="400" fill="#ffcf80">Flags: one rule copied into two paths</text>
+<rect x="28" y="324" width="444" height="110" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<rect x="28" y="340" width="5" height="78" fill="#8fc5ff" rx="2" stroke="none" stroke-width="2"/>
+<text x="50" y="358" font-size="22" text-anchor="start" font-weight="700" fill="#8fc5ff">Existing patterns</text>
+<text x="50" y="388" font-size="20" text-anchor="start" font-weight="400" fill="#f3f7ff">Does it reuse what the project has?</text>
+<text x="50" y="416" font-size="18" text-anchor="start" font-weight="400" fill="#ffcf80">Flags: a second HTTP client</text>
+<rect x="488" y="324" width="444" height="110" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<rect x="488" y="340" width="5" height="78" fill="#8fc5ff" rx="2" stroke="none" stroke-width="2"/>
+<text x="510" y="358" font-size="22" text-anchor="start" font-weight="700" fill="#8fc5ff">Fail fast</text>
+<text x="510" y="388" font-size="20" text-anchor="start" font-weight="400" fill="#f3f7ff">Do errors show up early and clearly?</text>
+<text x="510" y="416" font-size="18" text-anchor="start" font-weight="400" fill="#ffcf80">Flags: a catch that hides a failure</text>
+<rect x="28" y="446" width="444" height="110" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<rect x="28" y="462" width="5" height="78" fill="#8fc5ff" rx="2" stroke="none" stroke-width="2"/>
+<text x="50" y="480" font-size="22" text-anchor="start" font-weight="700" fill="#8fc5ff">Low coupling</text>
+<text x="50" y="510" font-size="20" text-anchor="start" font-weight="400" fill="#f3f7ff">Does it know only its neighbours?</text>
+<text x="50" y="538" font-size="18" text-anchor="start" font-weight="400" fill="#ffcf80">Flags: order.customer.account.settings</text>
+<rect x="488" y="446" width="444" height="110" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<rect x="488" y="462" width="5" height="78" fill="#8fc5ff" rx="2" stroke="none" stroke-width="2"/>
+<text x="510" y="480" font-size="22" text-anchor="start" font-weight="700" fill="#8fc5ff">Behaviour tests</text>
+<text x="510" y="510" font-size="20" text-anchor="start" font-weight="400" fill="#f3f7ff">Do tests fail when the feature breaks?</text>
+<text x="510" y="538" font-size="18" text-anchor="start" font-weight="400" fill="#ffcf80">Flags: a test that only checks a mock</text>
+<text x="480" y="598" font-size="18" text-anchor="middle" font-weight="700" fill="#6de5c2">No finding without a file, a line and real harm. When principles conflict, KISS and YAGNI win.</text>
+</svg>

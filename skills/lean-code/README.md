@@ -36,6 +36,14 @@ For a different problem the useful measure might be how many functions you have 
 
 The [runnable example](https://github.com/hussamkurd/hussam-skills#lean-code-in-action) checks both versions against seven expected outcomes. One case makes the write fail. The expected sequence contains the attempted write and the error. A success log would fail that check.
 
+## How it avoids overengineering
+
+![Lean Code takes the first step that meets the goal: change nothing, delete or simplify, reuse, then write the shortest clear code. It adds only tests that catch a real break.](minimal.svg)
+
+Before writing code, Lean Code takes the first option that meets the goal: change nothing, delete, reuse, then write the shortest clear code. It adds an option, layer, file or dependency only when the current request needs it.
+
+Tests follow the same rule. It adds the fewest that would catch a real break, usually one for a bug fix, and none for trivial code. Validation, security and error handling stay.
+
 ## Production
 
 Lean Code works on local code and test environments. It acts on production only when you name the action and the target. It asks before editing migrations, deploy config, live flags, secrets or scripts that change live data.

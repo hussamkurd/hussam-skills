@@ -5,8 +5,9 @@ Repo version, as in `.claude-plugin/plugin.json`. Each skill also keeps its own 
 ## 2.9.0
 
 - Update senior-review to 2.5.0 with light, full and focus reviews, a check of the previous spec, critical-only decisions and an attempt to disprove each critical finding.
-- Update lean-code to 1.4.0 with a numbered review format, a technical debt request, shortcut comments and small-step refactoring.
+- Update lean-code to 1.4.0 with explicit limits on overengineering and unneeded tests, a numbered review format, a technical debt request, shortcut comments and small-step refactoring.
 - Both skills stay away from production unless the user explicitly asks, and raise a question when the work touches it.
+- Add visuals for the Senior Review principles and infrastructure checks, and for how Lean Code avoids overengineering.
 - Credit Matt Pocock's skills for the code smell prompts and the use of change history.
 
 ## 2.8.1

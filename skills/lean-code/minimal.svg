@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="Arial, Helvetica, sans-serif">
+<title>How Lean Code keeps a change small</title>
+<rect x="0" y="0" width="960" height="620" fill="#101b2d" rx="18" stroke="none" stroke-width="2"/>
+<rect x="28" y="25" width="6" height="31" fill="#6de5c2" rx="3" stroke="none" stroke-width="2"/>
+<text x="50" y="51" font-size="30" text-anchor="start" font-weight="700" fill="#f3f7ff">How Lean Code keeps a change small</text>
+<text x="50" y="86" font-size="19" text-anchor="start" font-weight="400" fill="#c0cde1">Take the first step that fully meets the goal, then stop.</text>
+<rect x="28" y="106" width="904" height="68" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="58" y="150" font-size="28" text-anchor="middle" font-weight="700" fill="#6de5c2">1</text>
+<text x="88" y="135" font-size="21" text-anchor="start" font-weight="700" fill="#6de5c2">Change nothing</text>
+<text x="88" y="161" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">It already works, or the need is a guess.</text>
+<rect x="64" y="186" width="868" height="68" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="94" y="230" font-size="28" text-anchor="middle" font-weight="700" fill="#8fc5ff">2</text>
+<text x="124" y="215" font-size="21" text-anchor="start" font-weight="700" fill="#8fc5ff">Delete or simplify</text>
+<text x="124" y="241" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">Less code can solve it.</text>
+<rect x="100" y="266" width="832" height="68" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="130" y="310" font-size="28" text-anchor="middle" font-weight="700" fill="#c4adff">3</text>
+<text x="160" y="295" font-size="21" text-anchor="start" font-weight="700" fill="#c4adff">Reuse</text>
+<text x="160" y="321" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">Project code, then standard library, then installed packages.</text>
+<rect x="136" y="346" width="796" height="68" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="166" y="390" font-size="28" text-anchor="middle" font-weight="700" fill="#ffcf80">4</text>
+<text x="196" y="375" font-size="21" text-anchor="start" font-weight="700" fill="#ffcf80">Write the shortest clear code</text>
+<text x="196" y="401" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">Put it where that behavior already lives.</text>
+<rect x="28" y="442" width="444" height="118" fill="#101b2d" rx="12" stroke="#6de5c2" stroke-width="2"/>
+<text x="50" y="475" font-size="21" text-anchor="start" font-weight="700" fill="#6de5c2">Tests it adds</text>
+<text x="50" y="507" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">One for a bug fix</text>
+<text x="50" y="537" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">One for each separate rule or risky edge</text>
+<rect x="488" y="442" width="444" height="118" fill="#101b2d" rx="12" stroke="#ff998e" stroke-width="2"/>
+<text x="510" y="475" font-size="21" text-anchor="start" font-weight="700" fill="#ff998e">Tests it skips</text>
+<text x="510" y="507" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">Trivial code, getters, simple wiring</text>
+<text x="510" y="537" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">Tests that only check a mock was called</text>
+<text x="480" y="594" font-size="20" text-anchor="middle" font-weight="700" fill="#ffcf80">Validation, security and error handling always stay.</text>
+</svg>
