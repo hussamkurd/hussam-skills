@@ -15,37 +15,61 @@ Each skill is a plain `SKILL.md` folder. It works with Claude Code, Codex, Curso
 
 ## Install
 
-### Any agent (recommended)
+### Install Lean Code
 
-Uses the open [`skills`](https://github.com/vercel-labs/skills) CLI. Needs Node.js.
+With Node.js and npm installed, run **one** command in your terminal. Each option installs only Lean Code for your user account using the [skills CLI](https://github.com/vercel-labs/skills).
+
+**Codex**
 
 ```sh
-# all skills, pick your agents in a menu
-npx skills add hussamkurd/hussam-skills -g
-
-# one skill, straight into Claude Code and Codex
-npx skills add hussamkurd/hussam-skills -g -a claude-code codex -s senior-review -y
+npx skills add hussamkurd/hussam-skills -g -a codex -s lean-code -y
 ```
 
-Drop `-g` to install into the current project instead of your user folder. Other agent names: `cursor`, `gemini-cli`, `github-copilot`, `opencode`, `windsurf`; use `-a '*'` for all.
+**Claude Code**
 
-### Claude Code plugin
+```sh
+npx skills add hussamkurd/hussam-skills -g -a claude-code -s lean-code -y
+```
 
-Inside Claude Code:
+**Both**
+
+```sh
+npx skills add hussamkurd/hussam-skills -g -a claude-code codex -s lean-code -y
+```
+
+Omit `-g` for a project-only install. To install a different skill, replace `lean-code` with its name from the table above.
+
+Start a new session in your project and try a read-only review.
+
+| Tool | Prompt |
+|---|---|
+| Codex | `$lean-code review my diff without editing` |
+| Claude Code | `/lean-code review my diff without editing` |
+
+### Choose skills and agents interactively
+
+```sh
+npx skills add hussamkurd/hussam-skills -g
+```
+
+### Install the full Claude Code plugin
+
+Choose this option if you want the whole collection in Claude Code. Skip the standalone Claude Code install above to avoid duplicate skills. Run these commands inside Claude Code.
 
 ```
 /plugin marketplace add hussamkurd/hussam-skills
 /plugin install hussam-skills@hussam-skills
 ```
 
-Skills from the plugin are called with the plugin prefix, for example `/hussam-skills:senior-review`.
+Use the plugin prefix when calling a skill, for example `/hussam-skills:lean-code review my diff without editing`.
 
-### Manual
+### Copy Lean Code manually for both tools
 
 ```sh
 git clone https://github.com/hussamkurd/hussam-skills.git
-cp -R hussam-skills/skills/senior-review ~/.claude/skills/   # Claude Code
-cp -R hussam-skills/skills/senior-review ~/.agents/skills/   # Codex
+mkdir -p ~/.claude/skills ~/.agents/skills
+cp -R hussam-skills/skills/lean-code ~/.claude/skills/   # Claude Code
+cp -R hussam-skills/skills/lean-code ~/.agents/skills/   # Codex
 ```
 
 ## Update
@@ -60,9 +84,9 @@ git -C hussam-skills pull                           # manual (copy again)
 
 | Installed with | Remove with |
 |---|---|
-| skills CLI | `npx skills remove senior-review -g` (all agents), or add `-a codex` for one agent |
+| skills CLI | `npx skills remove lean-code -g` (all agents), or add `-a codex` for one agent |
 | Claude Code plugin | `/plugin uninstall hussam-skills@hussam-skills`, then `/plugin marketplace remove hussam-skills` |
-| Manual copy | `rm -rf ~/.claude/skills/senior-review ~/.agents/skills/senior-review` |
+| Manual copy | `rm -rf ~/.claude/skills/lean-code ~/.agents/skills/lean-code` |
 
 Check what is installed with `npx skills list -g`.
 

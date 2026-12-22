@@ -2,6 +2,10 @@
 
 Repo version, as in `.claude-plugin/plugin.json`. Each skill also keeps its own `CHANGELOG.md`.
 
+## 2.5.1
+
+- Clarify how to install and run Lean Code in Codex and Claude Code. Skill versions are unchanged.
+
 ## 2.5.0
 
 - Add lean-code 1.0.0 to simplify code, preserve behavior and verify changes with focused tests.
