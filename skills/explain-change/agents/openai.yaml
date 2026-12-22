@@ -1,0 +1,3 @@
+interface:
+  display_name: "Explain change"
+  short_description: "Show what changed in a short, visual way with the exact code"

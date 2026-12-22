@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="448" viewBox="0 0 960 448" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="536" viewBox="0 0 960 536" font-family="Arial, Helvetica, sans-serif">
 <title>Which question are you asking?</title>
-<rect x="0" y="0" width="960" height="448" fill="#101b2d" rx="18" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="960" height="536" fill="#101b2d" rx="18" stroke="none" stroke-width="2"/>
 <rect x="28" y="25" width="6" height="31" fill="#6de5c2" rx="3" stroke="none" stroke-width="2"/>
 <text x="50" y="51" font-size="30" text-anchor="start" font-weight="700" fill="#f3f7ff">Which question are you asking?</text>
 <rect x="28" y="78" width="284" height="79" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
@@ -23,4 +23,9 @@
 <path d="M324 381H365m-8 -7l8 7 -8 7" stroke="#c0cde1" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="385" y="371" font-size="22" text-anchor="start" font-weight="700" fill="#f3f7ff">What can we safely clean up?</text>
 <text x="385" y="399" font-size="20" text-anchor="start" font-weight="400" fill="#c0cde1">Get a local cleanup diff and a check summary.</text>
+<rect x="28" y="430" width="284" height="79" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="46" y="477" font-size="22" text-anchor="start" font-weight="700" fill="#ff998e">Explain Change</text>
+<path d="M324 469H365m-8 -7l8 7 -8 7" stroke="#c0cde1" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="385" y="459" font-size="22" text-anchor="start" font-weight="700" fill="#f3f7ff">What changed, in simple words?</text>
+<text x="385" y="487" font-size="20" text-anchor="start" font-weight="400" fill="#c0cde1">Get a picture, the exact code and one next step.</text>
 </svg>

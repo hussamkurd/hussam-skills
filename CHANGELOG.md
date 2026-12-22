@@ -2,6 +2,11 @@
 
 Repo version, as in `.claude-plugin/plugin.json`. Each skill also keeps its own `CHANGELOG.md`.
 
+## 2.11.0
+
+- New skill: explain-change 1.0.0. It explains a commit, branch or PR with one line, a before/after picture, the exact code and one next step.
+- Show how the skills work together in the README, and add Explain Change to the skill chooser.
+
 ## 2.10.2
 
 - Update lean-code to 1.5.2 with a rule for storing secrets safely, and correct the skill comparison with new runs.

@@ -2,7 +2,7 @@
 
 Choose a skill for the question you need answered. Each visual guide follows the same inventory example. A count of **zero** must be saved, while a missing count leaves stock unchanged.
 
-![Choose Lean Code for maintainability, Senior Review for release risk, Black Box Testing for user-visible behavior or Production Ready for repository cleanup.](assets/choose-a-skill.svg)
+![Choose Lean Code for maintainability, Senior Review for release risk, Black Box Testing for user-visible behavior, Production Ready for repository cleanup or Explain Change to understand what changed.](assets/choose-a-skill.svg)
 
 ## Skills
 
@@ -14,8 +14,25 @@ Open a visual guide to see how the skill works and try an example prompt.
 | [Senior Review](skills/senior-review/README.md) | How four review lanes examine the same change, decide what blocks shipping and turn decisions into a spec | Writes reports outside the checkout. Leaves source files alone. |
 | [Black Box Testing](skills/black-box-testing/README.md) | A save that looks successful until reload, plus a sample test report | Performs browser actions on a test target. Can change test data. |
 | [Production Ready](skills/production-ready/README.md) | Which comments stay, which decisions move and how the cleanup is checked | Edits source and documentation locally. Leaves the diff uncommitted. |
+| [Explain Change](skills/explain-change/README.md) | How a change becomes one line, one picture, the exact code and one next step | Reads the repository only. Saves a page outside the checkout for larger changes. |
 
 Each folder contains a `SKILL.md` for agents and a `README.md` for people. Use the skills independently in Claude Code, Codex or another compatible agent. [Jump to installation](#install).
+
+## How they work together
+
+Each skill works alone. For a larger change, this is a good order.
+
+![Build with Lean Code, understand the result with Explain Change, look for risk with Senior Review, test what users see with Black Box Testing, then tidy code and docs with Production Ready.](assets/workflow.svg)
+
+| Step | Example in Codex |
+|---|---|
+| Build | `$lean-code a zero count never gets saved. Reproduce it first, then fix it` |
+| Explain | `$explain-change` |
+| Review | `$senior-review review this branch, report only` |
+| Test | `$black-box-testing check that zero survives a reload on staging` |
+| Clean up | `$production-ready clean up the inventory package and its docs` |
+
+Explain Change describes a change. Senior Review judges it. If the cleanup ships in the same PR, do it before the review.
 
 ## Which review should I use?
 
@@ -39,6 +56,14 @@ It works out which parts of your system the change touches, and checks each one.
 ![Senior Review checks the database, infrastructure, I/O, API contract, security and core logic a change touches. It then answers four safety questions: rollback, feature gate, what must not change and blast radius. Production is never touched by default.](skills/senior-review/infrastructure.svg)
 
 It also checks the design against [eight principles](skills/senior-review/README.md#design--does-it-follow-the-principles).
+
+## Explain Change at a glance
+
+> `$explain-change PR 412`
+
+![An example answer. The first line says a stock count of zero is now saved. A before and now picture, the changed lines, a check, the test result and one next step follow.](skills/explain-change/answer.svg)
+
+It is shaped for readers with ADHD and helps anyone short on time. [See the guide](skills/explain-change/README.md).
 
 ## Lean Code in action
 
@@ -142,7 +167,7 @@ Use `$lean-code` in Codex or `/lean-code` in Claude Code, followed by a request.
 
 ## Install
 
-Choose a skill by its command name. The examples below use `lean-code`. Substitute `senior-review`, `black-box-testing` or `production-ready` for the other guides.
+Choose a skill by its command name. The examples below use `lean-code`. Substitute `senior-review`, `black-box-testing`, `production-ready` or `explain-change` for the other guides.
 
 ### Install Lean Code
 
@@ -229,6 +254,7 @@ These projects inspired the implementation and review workflows.
 - Senior Review draws on [pstack](https://github.com/cursor/plugins/tree/main/pstack) for adversarial checks and downstream impact, and [Cursor Team Kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit) for structural review.
 - Matt Pocock’s [skills](https://github.com/mattpocock/skills) ([MIT](https://github.com/mattpocock/skills/blob/main/LICENSE)) inspired the code smell prompts, which come from Martin Fowler’s *Refactoring*, and the use of change history to find debt.
 - Anthropic’s [Code Review](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-review) and [PR Review Toolkit](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pr-review-toolkit) inspired rule validation and focused checks for errors, types, tests and comments.
+- Explain Change combines ideas from four projects: Julius Brussee’s [caveman](https://github.com/JuliusBrussee/caveman) ([Apache 2.0](https://github.com/JuliusBrussee/caveman/blob/main/LICENSE)) for terse answers that keep every fact, [i-have-adhd](https://github.com/ayghri/i-have-adhd) ([MIT](https://github.com/ayghri/i-have-adhd/blob/main/LICENSE)) for ADHD-friendly structure, HumanLayer’s [show-me](https://github.com/humanlayer/skills) ([MIT](https://github.com/humanlayer/skills/blob/main/LICENSE)) for small text diagrams, and Nico Bailon’s [visual-explainer](https://github.com/nicobailon/visual-explainer) ([MIT](https://github.com/nicobailon/visual-explainer/blob/main/LICENSE)) for visual diff pages.
 
 ## License
 

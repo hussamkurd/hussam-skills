@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="230" viewBox="0 0 960 230" font-family="Arial, Helvetica, sans-serif">
+<title>One change, from first edit to handoff</title>
+<rect x="0" y="0" width="960" height="230" fill="#101b2d" rx="18" stroke="none" stroke-width="2"/>
+<rect x="28" y="25" width="6" height="31" fill="#6de5c2" rx="3" stroke="none" stroke-width="2"/>
+<text x="50" y="51" font-size="30" text-anchor="start" font-weight="700" fill="#f3f7ff">One change, from first edit to handoff</text>
+<rect x="28" y="84" width="168" height="118" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="112" y="116" font-size="19" text-anchor="middle" font-weight="400" fill="#c0cde1">Build</text>
+<text x="112" y="148" font-size="17" text-anchor="middle" font-weight="700" fill="#6de5c2">Lean Code</text>
+<text x="112" y="180" font-size="16" text-anchor="middle" font-weight="400" fill="#f3f7ff">Smallest change</text>
+<path d="M199 143h9m-5 -5l5 5 -5 5" stroke="#c0cde1" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="212" y="84" width="168" height="118" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="296" y="116" font-size="19" text-anchor="middle" font-weight="400" fill="#c0cde1">Explain</text>
+<text x="296" y="148" font-size="17" text-anchor="middle" font-weight="700" fill="#ff998e">Explain Change</text>
+<text x="296" y="180" font-size="16" text-anchor="middle" font-weight="400" fill="#f3f7ff">What is different</text>
+<path d="M383 143h9m-5 -5l5 5 -5 5" stroke="#c0cde1" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="396" y="84" width="168" height="118" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="480" y="116" font-size="19" text-anchor="middle" font-weight="400" fill="#c0cde1">Review</text>
+<text x="480" y="148" font-size="17" text-anchor="middle" font-weight="700" fill="#8fc5ff">Senior Review</text>
+<text x="480" y="180" font-size="16" text-anchor="middle" font-weight="400" fill="#f3f7ff">What could break</text>
+<path d="M567 143h9m-5 -5l5 5 -5 5" stroke="#c0cde1" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="580" y="84" width="168" height="118" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="664" y="116" font-size="19" text-anchor="middle" font-weight="400" fill="#c0cde1">Test</text>
+<text x="664" y="148" font-size="17" text-anchor="middle" font-weight="700" fill="#c4adff">Black Box Testing</text>
+<text x="664" y="180" font-size="16" text-anchor="middle" font-weight="400" fill="#f3f7ff">What users see</text>
+<path d="M751 143h9m-5 -5l5 5 -5 5" stroke="#c0cde1" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="764" y="84" width="168" height="118" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
+<text x="848" y="116" font-size="19" text-anchor="middle" font-weight="400" fill="#c0cde1">Clean up</text>
+<text x="848" y="148" font-size="17" text-anchor="middle" font-weight="700" fill="#ffcf80">Production Ready</text>
+<text x="848" y="180" font-size="16" text-anchor="middle" font-weight="400" fill="#f3f7ff">Code and docs</text>
+</svg>

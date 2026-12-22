@@ -1,0 +1,5 @@
+# Changelog
+
+## 1.0.0
+
+- First version: a fixed, short explanation with a before/after picture, exact code from git and one next step, plus a self-contained page for larger changes.
