@@ -18,6 +18,8 @@ Map important changed behaviors to assertions. Identify a concrete regression th
 
 Start with the fact the change is safe because of. When the lanes run in parallel, work it out from the diff yourself. For the highest-impact assumptions, exercise a boundary or failure using real project code with isolated dependencies. Record the command, input, expected result and actual output. Compare with a separate baseline under the same conditions when attributing regressions. For fixes, seek failure on the base and success on the head. For refactors, check equivalence plus an independent expected result. Distinguish existing failures, flaky checks and setup errors from new failures.
 
+For intermittent failures, reduce the input or event sequence, compare with a passing run and vary one condition at a time. Identify the first divergent state before assigning a cause. For performance claims, compare equivalent workloads on base and head, recording input size and the relevant metric. Label estimates and unknowns.
+
 ## 3. Throwaway checks
 
 When existing tests miss a path, use the smallest safe local check. Examples include these environments.
@@ -26,6 +28,7 @@ When existing tests miss a path, use the smallest safe local check. Examples inc
 |---|---|
 | New or changed migration | A temporary database (`docker run postgres:…` or a SQLite file). Run the migrations up and down, and the new queries on realistic data volume. |
 | New outbound call (HTTP, queue, cache, storage) | Run the code against a local stub. Make the stub slow, then failing, and watch the timeout and retries. |
+| Retried job or concurrent write | Replay after a successful write with a lost acknowledgment, or interleave two writers. Verify the final stored state and count externally visible effects. |
 | New or changed auth check | Call the new path as a user who must be refused, and as one who must be allowed. |
 
 Drive a browser for UI checks only when the user asked for it. Save screenshots in the review folder.

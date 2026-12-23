@@ -16,7 +16,7 @@ Open a visual guide to see how the skill works and try an example prompt.
 | [Production Ready](skills/production-ready/README.md) | Which comments stay, which decisions move and how the cleanup is checked | Edits source and documentation locally. Leaves the diff uncommitted. |
 | [Explain Change](skills/explain-change/README.md) | How a change becomes one line, one picture, the exact code and one next step | Reads the repository only. Saves a page outside the checkout for larger changes. |
 
-Each folder contains a `SKILL.md` for agents and a `README.md` for people. Use the skills independently in Claude Code, Codex or another compatible agent. [Jump to installation](#install).
+Each folder contains a `SKILL.md` for agents and a `README.md` for people. Use the skills independently in Claude Code, Codex or another compatible agent. [Jump to installation](#install) · [Engineering references](#engineering-references)
 
 ## How they work together
 
@@ -150,7 +150,7 @@ console.log("Both versions passed all 7 cases")
 
 ![Average lines added for the same four tickets, and how many of two runs hashed the reset tokens. Ponytail 56 lines, 1 of 2. pstack 57.5, 0 of 2. Lean Code 58.5, 2 of 2. Code Simplifier 65.5, 0 of 2. No skill 66, 2 of 2. Every run passed the same 12 hidden checks.](skills/lean-code/comparison.svg)
 
-This was a small test with two runs each. [See the full comparison](skills/lean-code/README.md#how-it-compares), including where the other skills are stronger.
+This comparison used Lean Code 1.5.2 and two runs per setup. [See the full comparison](skills/lean-code/README.md#how-it-compares), including where the other skills are stronger.
 
 ### Try Lean Code on your own changes
 
@@ -243,6 +243,52 @@ git -C hussam-skills pull                           # manual (copy again)
 | Manual copy | `rm -rf ~/.claude/skills/lean-code ~/.agents/skills/lean-code` |
 
 Check what is installed with `npx skills list -g`.
+
+## Engineering references
+
+[Lean Code](skills/lean-code/README.md) uses these ideas to choose an implementation. [Senior Review](skills/senior-review/README.md) asks for evidence that a proposed change makes the code safer or easier to maintain. The questions below show how the skills apply each book.
+
+For example, *Clean Code* encourages small functions, while *A Philosophy of Software Design* emphasizes how much complexity an interface hides. In the inventory handler, keep the distinction between zero and a missing count easy to see. Extract the save operation if doing so lets callers stop managing transaction details.
+
+### Writing and changing code
+
+| Book | Authors | Practical question |
+|---|---|---|
+| *The Pragmatic Programmer* | Andrew Hunt and David Thomas | If the stock rule changes, how many places must change together? |
+| *Clean Code* | Robert C. Martin | Do the names and control flow make the main path easy to follow? |
+| *A Philosophy of Software Design* | John Ousterhout | Which details can the module hide from its callers? |
+| *Code Complete* | Steve McConnell | Are boundary values, defaults and error paths explicit? |
+| *Design Patterns* | Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides | What actual variation would this pattern simplify? |
+| *Refactoring* | Martin Fowler | Can we improve the structure in small steps and verify behavior after each one? |
+| *Working Effectively with Legacy Code* | Michael Feathers | What existing behavior should we capture before changing untested code? |
+| *Why Programs Fail* | Andreas Zeller | Where does the smallest failing case first diverge from a passing one? |
+
+### Algorithms and program structure
+
+| Book | Authors | Practical question |
+|---|---|---|
+| *Introduction to Algorithms* | Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest and Clifford Stein | How do time and memory grow with the input? |
+| *The Art of Computer Programming, Vol. 1 — Fundamental Algorithms* | Donald E. Knuth | What stays true at each step, and why does the algorithm terminate? |
+| *The C Programming Language* | Brian W. Kernighan and Dennis M. Ritchie | Who owns each resource and releases it on failure? |
+| *Structure and Interpretation of Computer Programs* | Harold Abelson and Gerald Jay Sussman with Julie Sussman | Can the data representation change without changing the operations callers use? |
+
+### Architecture and data
+
+| Book | Authors | Practical question |
+|---|---|---|
+| *Designing Data-Intensive Applications* | Martin Kleppmann | What happens if a write succeeds but the caller times out and retries? |
+| *Database Internals* | Alex Petrov | How does the index affect reads and writes under the expected workload? |
+| *Software Architecture: The Hard Parts* | Neal Ford, Mark Richards, Pramod Sadalage and Zhamak Dehghani | Which components must change, deploy or recover together? |
+| *Building Microservices* | Sam Newman | Does independent deployment justify a network boundary and its failure modes? |
+
+### Delivery and teamwork
+
+| Book | Authors | Practical question |
+|---|---|---|
+| *The Mythical Man-Month* | Frederick P. Brooks Jr. | Which work can proceed independently, and where will coordination slow it down? |
+| *Staff Engineer* | Will Larson | Can another engineer act on the decision and verify the outcome? |
+| *Extreme Ownership* | Jocko Willink and Leif Babin | Who will resolve the risk and confirm the fix? |
+| *Peopleware* | Tom DeMarco and Timothy Lister | Can the team review this change without unnecessary context switching? |
 
 ## Acknowledgments
 

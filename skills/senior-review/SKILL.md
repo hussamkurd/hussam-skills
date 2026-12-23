@@ -4,7 +4,7 @@ description: Read-only review of a PR, branch or local diff. Checks requirements
 disable-model-invocation: true
 license: MIT
 metadata:
-  version: 2.5.0
+  version: 2.6.0
 ---
 
 # Senior Review
@@ -23,6 +23,10 @@ Use this workflow for a full change review, including requests for adversarial r
   - Only the lead reviewer asks and runs an approved production check. The lanes never do.
 - **Review folder.** Everything goes in `~/.agents/reviews/<repo>/<pr-or-branch>/` (for example `~/.agents/reviews/billing-api/pr-412/`, or `.../billing-api/feature-ABC-12-export/` for branch `feature/ABC-12-export`): `review.md`, `spec.md`, screenshots, and the worktree. It is outside the repo.
 - **Findings.** Every finding follows [finding.md](finding.md), and every claim follows its evidence rule.
+
+## Judge competing designs
+
+Protect safety, data integrity and required behavior first, including reliability and performance targets. Then compare how much a maintainer must know and change for a realistic next edit. Prefer the simplest design that preserves those guarantees. Smaller diffs and fewer lines break ties. Apply this standard when merging recommendations from different lanes. Keep the fix proportional to the demonstrated harm and describe the failure without blaming the author.
 
 ## 1. Set up
 

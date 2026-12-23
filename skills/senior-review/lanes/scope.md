@@ -17,7 +17,7 @@ The shipped change carries code, config, tests, and the docs that describe the c
 Consider these for removal only when unrelated to the requirement and unsupported by local policy. Exclude intentional deliverables, required references and useful tooling. Confirm apparent dead code against exports, configuration, dynamic use and external contracts first.
 
 - **Ticket references in code**: ticket keys (`ABC-123`), ticket links, or "added for ticket X" in comments, TODOs, test names or identifiers. The ticket belongs in the branch, commit, and PR. The comment becomes a plain *why*, or goes.
-- **Narration comments**: comments that repeat the code, tell the change history, or talk to a reviewer. Keep only comments that explain a non-obvious *why*.
+- **Narration comments**: comments that repeat the code, tell the change history, or talk to a reviewer. Keep useful intent, interface contracts, invariants, units, failure semantics and trade-offs.
 - **New agent and working files**: a `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.codex/`, plan, spec, handoff, note, scratch script or memory file that the change adds. Flag it only if it is incidental working material. Edits to an agent file the base branch already has are team docs, not a finding.
 - **Churn**: renames, moves, reformatting, reordering, or unrelated refactors riding along. They go back out.
 - **Dead weight**: unreachable code, unused parameters, imports or dependencies, debug output (`console.log`, `print`), commented-out code.

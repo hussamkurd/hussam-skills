@@ -6,6 +6,8 @@ Use Lean Code when you want a change that another engineer can understand and ve
 
 In Claude Code, use `/lean-code`. [Install the skill](https://github.com/hussamkurd/hussam-skills#install) · [Read the instructions](SKILL.md)
 
+[Engineering references for Lean Code and Senior Review](../../README.md#engineering-references)
+
 ## Choose a level
 
 Lean Code stays on for the whole session once you call it. Switch at any time, or stop it with `/lean-code off`.
@@ -64,7 +66,7 @@ Lean Code works on local code and test environments. It acts on production only 
 
 ![Average lines added for the same four tickets, and how many of two runs hashed the reset tokens. Ponytail 56 lines, 1 of 2. pstack 57.5, 0 of 2. Lean Code 58.5, 2 of 2. Code Simplifier 65.5, 0 of 2. No skill 66, 2 of 2. Every run passed the same 12 hidden checks.](comparison.svg)
 
-Each setup got the same four tickets in a small Python repo: a date bug, a uniqueness rule, a safer import and password reset tokens. Each ran twice with the same model. We put three old bugs back, and the tests from every run caught them.
+We tested Lean Code 1.5.2. The results and instruction lengths below describe the versions tested. Each setup got the same four tickets in a small Python repo: a date bug, a uniqueness rule, a safer import and password reset tokens. Each ran twice with the same model. We put three old bugs back, and the tests from every run caught them.
 
 Lean Code, Ponytail and pstack added about the same number of lines. Lean Code was the only skill that hashed the reset tokens in both runs, which takes about six extra lines.
 

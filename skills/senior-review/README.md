@@ -6,6 +6,8 @@ Use Senior Review to answer **“What must change before this ships?”** It rea
 
 In Claude Code, use `/senior-review`. For a local clarity or simplification question, use [Lean Code](../lean-code/README.md).
 
+[Engineering references for Lean Code and Senior Review](../../README.md#engineering-references)
+
 ![Risk asks whether the change could break production, Design whether it follows the principles, Scope whether it is what was asked for, and Verify whether it works. Together they produce one report.](lanes.svg)
 
 ## 1. Establish what changed

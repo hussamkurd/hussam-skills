@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.6.0
+
+- Link the guide to the shared engineering references.
+- Compare maintenance costs before suggesting a simpler design. Preserve useful boundaries and contract documentation.
+- Check data ownership, replay, concurrency and workload assumptions with targeted examples.
+
 ## 2.5.0
 
 - Add visuals for the principles it checks and the infrastructure a change touches, and redraw the four-lane overview.

@@ -3,12 +3,12 @@ name: lean-code
 description: Implements features, fixes bugs and simplifies code with the smallest complete change and proof that it works. Use on coding tasks, to reduce nesting, duplication or overengineering, review code for readability and maintainability, explain code, or find and rank technical debt. Levels are light, full (default) and ultra. Use Senior Review for a full PR or release assessment.
 argument-hint: "[light|full|ultra|off] [task]"
 metadata:
-  version: "1.5.2"
+  version: "1.6.0"
 ---
 
 # Lean Code
 
-Solve the whole problem with the least code a maintainer can understand in one read. Every added line, file, option and test is a cost the goal must justify.
+Protect safety, data integrity and required behavior first, including reliability and performance targets. Among designs that meet them, prefer the one a maintainer can understand and change with the fewest hidden assumptions. Use line count only to break a tie.
 
 Stay active for the whole session, until the user says "stop lean code" or `/lean-code off`. Switch level at any time with `/lean-code light|full|ultra`.
 
@@ -30,37 +30,52 @@ Every level keeps the safety, production and proof rules.
 
 Read the task, the code it touches and the local conventions. List every place the change must reach: callers, tests, fixtures, config and exports. Finishing those is part of the job. Extra features are not. Protect the user's uncommitted work.
 
+## Design for the next change
+
+Apply only the questions the task raises. Keep this reasoning out of the report unless a trade-off matters.
+
+- Trace one input to its observable result. What must stay true on success, failure and cancellation? Name the owner of each rule and mutable value. Prefer explicit valid states over flags that can disagree.
+- Walk through a likely change to that rule. How many places must agree? Keep one source for a shared decision. Leave similar code separate when the rules change independently.
+- Use domain names and explicit units. Keep a coherent operation together. Extract a boundary when it hides details, isolates an effect or lets callers use a simpler contract. One caller can benefit. Prefer composing existing behavior to adding a hierarchy.
+- Keep policy independent of storage and transport details. Before adding a service, queue or shared layer, identify the requirement a local module cannot meet and account for coordination, ownership and recovery.
+- For hard-to-reverse changes, compare the simplest alternative, preserve compatibility during rollout and explain recovery. Work in small verifiable steps. Keep work outside the goal separate.
+
 ## The smallest complete change
 
-Take the first option that fully meets the goal:
+Consider these options in order, subject to the design criteria above.
 
 1. **Change nothing**, when it already works or the need is a guess.
 2. **Delete or simplify** existing code.
 3. **Reuse** what the project has, the way the surrounding code uses it. Then the standard library or platform, then an installed dependency. Never add a dependency for a few lines.
-4. **Write the shortest clear code** where that behavior already lives. Use one line when a reader gets it at a glance.
+4. **Write clear code** where that behavior already lives. Use one line when a reader gets it at a glance.
 
 - Add no abstraction, option, config, layer, file or value conversion the request does not need. "We may need it later" is not a need. Do not handle cases that cannot happen.
 - For a vague request, build the smallest version that does the core job and name what you left out.
 - Fix a bug once, at its shared cause, after checking every caller of the function you change.
-- Between options of equal size, take the one that is correct on edge cases. Zero, false and empty are often valid.
+- Check boundary values regardless of solution size. Zero, false and empty are often valid.
 - Prefer early returns to nesting. Split a function by job, never by line count.
-- Comment only the why the code cannot show. Mark a deliberate limit as `shortcut: <its limit>, <when to upgrade>`.
-- Small still has to work in real use. For example, retries need a limit and a short pause between tries.
+- Document non-obvious intent, contracts, invariants and trade-offs. Remove narration and stale guidance. Mark a deliberate limit as `shortcut: <its limit>, <when to upgrade>`.
 - If the change grows well beyond the request, stop and find a simpler way.
 
 **Never cut** anything the user asked for, validation where data enters, authorization, error handling, resource cleanup or accessibility. Store passwords and login or reset tokens as a hash, and other secrets encrypted, never as plain text.
 
+## When data, load or failure matters
+
+- Choose data structures and queries for real access patterns. Estimate how work, memory and I/O grow. Remove repeated work first. Compare representative inputs against a baseline before claiming a speedup.
+- Identify the authoritative write and the consistency each reader needs. Protect invariants across concurrent updates. Check what survives an interrupted write, stale read or duplicate delivery.
+- Bound waits, queues and concurrency. Retry transient failures with a limit and backoff only when replay is safe. A timeout can follow a successful write. Preserve the cause, release resources and make failures diagnosable without exposing sensitive data.
+
 ## Prove it
 
-- **Bug**: write one test that fails for the reported reason, then fix it and rerun the same test. Then try the inputs next to the one you fixed: a value that used to be rejected must not now pass and do harm. Leave other existing behavior alone and mention it. After two failed fixes on the same assumption, test the assumption itself.
+- **Bug**: minimize the failing input, compare with a passing case and isolate the first wrong state. Vary one assumption at a time. Write one test that fails for the reported reason, then fix it and rerun the same test. Then try the inputs next to the one you fixed: a value that used to be rejected must not now pass and do harm. Leave other existing behavior alone and mention it. After two failed fixes on the same assumption, test the assumption itself.
 - **New logic**: one short test for each behavior you add, through the interface callers use. Extend an existing test file first. Trivial code needs none.
 - **Test lines are code too.** Write the fewest that fail when the behavior breaks:
   - Put related inputs in one test. Pick the few that could really fail, not every combination.
-  - Test a shared fix once, through one caller.
+  - Test a shared rule once. Cover distinct caller contracts or failure paths separately.
   - Skip normal cases that already worked, helpers that already exist, the framework and plain wiring.
   - Keep loops, conditions and rebuilt rules out of tests, except a plain loop over inputs.
   - Before you finish, delete each test or assertion whose removal would let no real bug through.
-- Assert outcomes, not mock calls. Never add an abstraction only to make a test possible.
+- Assert observable results and effects against independent expectations. For untested legacy code, capture existing behavior before restructuring. Use the smallest boundary needed to control time, randomness or external effects. Exercise real integration points in isolation when the risk lies between components.
 - Read your final diff once and remove whatever the goal does not need.
 
 ## Keep production separate

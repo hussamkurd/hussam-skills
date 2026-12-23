@@ -8,8 +8,10 @@ Follow the main path from the caller. Look for:
 
 - unclear names, mixed responsibilities, deep nesting and state that is hard to follow
 - one rule that must be changed in several places
-- overengineering: unused options, wrappers that only forward, abstractions with one use, code the project or standard library already has
+- overengineering: unused options, wrappers that only forward, layers that expose the same complexity to their callers, code the project or standard library already has
 - tests that protect no behavior, and risky logic with no test
+
+Walk through one likely change and compare the places a maintainer must understand or edit before and after the proposed fix. Preserve boundaries that hide complexity or isolate effects, even for one caller. Keep independent policies separate. Check that the simpler version preserves contracts, failure behavior and required performance.
 
 Apply the project's own conventions. Skip taste. Say when no change would help. Report any concrete bug you see, but leave requirements, cross-system risk and shipping decisions to Senior Review. If the user wants both, run one Senior Review.
 

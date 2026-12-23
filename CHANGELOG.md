@@ -2,6 +2,11 @@
 
 Repo version, as in `.claude-plugin/plugin.json`. Each skill also keeps its own `CHANGELOG.md`.
 
+## 2.12.0
+
+- Add 20 book references and practical questions to the README, linked from both skill guides.
+- Lean Code 1.6.0 and Senior Review 2.6.0 now use the same criteria for simplicity, safe changes and evidence of quality.
+
 ## 2.11.0
 
 - New skill: explain-change 1.0.0. It explains a commit, branch or PR with one line, a before/after picture, the exact code and one next step.

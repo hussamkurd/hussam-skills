@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0
+
+- Link the guide to the shared engineering references.
+- Choose the design that makes the next change easier. Protect contracts, isolate effects and measure performance claims.
+- Trace failures to their cause and check risky boundaries, including retries and concurrent updates.
+
 ## 1.5.2
 
 - Store passwords and login or reset tokens as a hash, and other secrets encrypted.
