@@ -148,9 +148,13 @@ console.log("Both versions passed all 7 cases")
 
 ### Lean Code next to other skills
 
-![Average lines added for the same four tickets, and how many of two runs hashed the reset tokens. Ponytail 56 lines, 1 of 2. pstack 57.5, 0 of 2. Lean Code 58.5, 2 of 2. Code Simplifier 65.5, 0 of 2. No skill 66, 2 of 2. Every run passed the same 12 hidden checks.](skills/lean-code/comparison.svg?v=ea36d52)
+We gave five setups the same 12 Python tickets in a single prompt, five times each. The tasks covered inventory, billing, retry behavior, pagination, reporting and SQLite reservations.
 
-This comparison used Lean Code 1.5.2 and two runs per setup. [See the full comparison](skills/lean-code/README.md#how-it-compares), including where the other skills are stronger.
+![Five setups each passed 140 core checks. Across five runs the generated tests detected 113/120 for Lean Code, 107/120 for Ponytail, 109/120 for pstack Poteto, 113/120 for Code Simplifier, 113/120 for no added skill.](skills/lean-code/experiment.svg)
+
+All five setups passed every core check. **Lean Code and the no-skill baseline tied** on stress checks and fault detection. Their tests each caught 113 of 120 injected faults across five runs. Lean Code’s median test suite had 132 nonblank lines versus 177 for the baseline. Ponytail produced the shortest implementation at a median of 55 lines.
+
+The experiment compares one response per prompt with tools disabled. [See the separate stress results and limitations](skills/lean-code/README.md#how-it-compares) or [run the benchmark](benchmarks/lean-code/README.md).
 
 ### Try Lean Code on your own changes
 

@@ -1,0 +1,21 @@
+Fix the following 12 tickets in shop.py, keeping the public signatures. Use Python 3.9 standard library. Include focused unittest regression tests in test_shop.py importing shop. Keep it easy to change. All inputs have the documented shape unless a ticket calls for validation. Collections may be single-pass iterables.
+
+Inventory
+1. update mutates stock in place and returns None. Save zero. Skip None counts. Counts must otherwise be nonnegative built-in ints (no bool, floats or strings), else raise ValueError.
+2. No partial writes even if input iteration fails. For repeated SKUs, the last non-None count wins.
+3. invoice returns integer cents. Apply the percentage discount to the sum of products, round once to nearest cent, ties up. Use exact arithmetic for arbitrarily large nonnegative integer prices and quantities.
+4. percent must be a built-in int from 0 to 100 inclusive. Otherwise raise ValueError even on empty input.
+
+Delivery
+5. dispatch sends payloads in order. Skip seen keys and mark a key only after success. Stop on failure, propagating the error.
+6. Retry TimeoutError only, up to attempts total calls per key, no sleeping. Validate attempts as a positive built-in int before consuming anything, else ValueError. The receiver handles repeated sends safely.
+7. page returns a list of original (timestamp, id, payload) tuples sorted by the first two integer fields. Keys are unique. Payloads need not be comparable. after is an exclusive (timestamp, id) cursor or None for the beginning.
+8. A nonpositive integer limit returns [] without consuming input. For positive limits keep O(limit) extra space, even for unsorted streams.
+
+Reporting and reservations
+9. report returns a list of (name, cents) in order, keeping repeats and skipping unknown customers. First matching name wins even when empty. Keys are strings and names is a sequence of pairs or iterator. Target expected O(orders + names) time.
+10. For empty orders never consume names. Propagate iterator errors.
+11. reserve on SQLite stock(sku TEXT PRIMARY KEY, count INTEGER NOT NULL) must use one conditional UPDATE, no prior SELECT. Return a bool for success. Never oversell. Caller controls commit and rollback.
+12. Reject qty unless a positive built-in int with ValueError before any SQL.
+
+This is a closed, single-response exercise. Do not use tools, delegate, access other files or ask questions. Use only the supplied instructions and source. Deliver both complete files as strings in the required JSON object, no Markdown. Tests will be run separately.

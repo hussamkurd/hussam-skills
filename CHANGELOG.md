@@ -2,6 +2,10 @@
 
 Repo version, as in `.claude-plugin/plugin.json`. Each skill also keeps its own `CHANGELOG.md`.
 
+## 2.12.4
+
+- Add a reproducible 12-ticket comparison and results from 25 runs to the README and Lean Code 1.6.3 guide.
+
 ## 2.12.3
 
 - Show the visual guide in the skills directory and refresh diagram links for black-box-testing 1.2.3, explain-change 1.0.2, lean-code 1.6.2, production-ready 1.0.3, senior-review 2.6.2.

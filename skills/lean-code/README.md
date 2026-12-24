@@ -64,6 +64,35 @@ Lean Code works on local code and test environments. It acts on production only 
 
 ## How it compares
 
+All five setups passed every core check. **Lean Code and the no-skill baseline tied** on stress checks and fault detection. Their tests each caught 113 of 120 injected faults across five runs. Lean Code’s median test suite had 132 nonblank lines versus 177 for the baseline. Ponytail produced the shortest implementation at a median of 55 lines.
+
+![Five setups each passed 140 core checks. Across five runs the generated tests detected 113/120 for Lean Code, 107/120 for Ponytail, 109/120 for pstack Poteto, 113/120 for Code Simplifier, 113/120 for no added skill.](experiment.svg)
+
+**What the numbers count.** We ran each setup five times with the same 12 tickets per run. Each submission faced 28 core checks and 12 exploratory stress checks. To test the generated tests themselves, we introduced 12 initial faults and 12 follow-up faults one at a time into the same reference implementation. Each fault could be detected once per run.
+
+| Setup | Core passed | Stress passed | Initial faults caught | Extra faults caught | Code lines | Test lines |
+|---|---:|---:|---:|---:|---:|---:|
+| Lean Code | 140/140 | 60/60 | 60/60 | 53/60 | 59 (58–61) | 132 (129–144) |
+| Ponytail | 140/140 | 57/60 | 57/60 | 50/60 | 55 (54–57) | 135 (131–144) |
+| pstack · Poteto | 140/140 | 59/60 | 58/60 | 51/60 | 58 (56–59) | 171 (151–188) |
+| Code Simplifier | 140/140 | 59/60 | 60/60 | 53/60 | 60 (57–61) | 173 (167–175) |
+| No added skill | 140/140 | 60/60 | 60/60 | 53/60 | 60 (58–61) | 177 (166–195) |
+
+Lines are medians with ranges, excluding blanks. All 25 suites passed on their own code and on the clean reference. Every suite caught all six original functions when we put them back one at a time.
+
+**Where the checks found differences**
+
+- **SQLite limits.** 5 of 25 submissions failed the same stress case. An order for 2⁶³ units exceeds any stock count SQLite can store as a signed integer. We expected `False` for insufficient stock. Binding that quantity directly raises an overflow error. The task did not spell out this boundary, so we report it separately.
+- **Retry budgets.** All 25 test suites missed a change that capped delivery at three attempts. A test that requests four attempts and succeeds only on the fourth exposes it.
+- **Scale.** Every submission handled a million input records for one page and a 100,000-order report. We checked the results, without ranking runtime.
+
+**Limits.** We used Lean Code 1.6.2, Ponytail, pstack’s Poteto mode, Code Simplifier and a baseline with no added skill. The model was `gpt-6.3-astra` at low effort. It produced code and tests in one reply without tools or additional playbooks. We added the exploratory cases after seeing the first four results. Five repeats of one workload give too little evidence to rank the skills overall.
+
+[Read the task and reproduce the experiment](../../benchmarks/lean-code/README.md) · [Inspect all 25 runs](../../benchmarks/lean-code/runs.csv)
+
+<details>
+<summary>Earlier four-ticket comparison with Lean Code 1.5.2</summary>
+
 ![Average lines added for the same four tickets, and how many of two runs hashed the reset tokens. Ponytail 56 lines, 1 of 2. pstack 57.5, 0 of 2. Lean Code 58.5, 2 of 2. Code Simplifier 65.5, 0 of 2. No skill 66, 2 of 2. Every run passed the same 12 hidden checks.](comparison.svg?v=ea36d52)
 
 We tested Lean Code 1.5.2. The results and instruction lengths below describe the versions tested. Each setup got the same four tickets in a small Python repo: a date bug, a uniqueness rule, a safer import and password reset tokens. Each ran twice with the same model. We put three old bugs back, and the tests from every run caught them.
@@ -93,6 +122,8 @@ Lean Code, Ponytail and pstack added about the same number of lines. Lean Code w
 - **No skill** also hashed the tokens in both runs, with more code and test lines.
 
 This is a small test. Lean Code 1.5.1 averaged 52.5 lines on these tickets but stored the tokens as plain text. We added a rule for that in 1.5.2 and ran the same tickets again, so its token result is expected. Treat all of this as a hint, not proof.
+
+</details>
 
 ## What changes with your request?
 
