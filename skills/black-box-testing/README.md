@@ -8,7 +8,7 @@ In Claude Code, use `/black-box-testing`. Replace the example URL with your test
 
 ## Follow one change from action to evidence
 
-![Illustrated browser example. The original count is 8. The tester enters 0 and saves. After reload the page shows 8, so persistence fails.](browser.svg?v=ea36d52)
+![Illustrated browser example. The original count is 8. The tester enters 0 and saves. After reload the page shows 8, so persistence fails.](browser.svg?v=d62d321e)
 
 A success banner and a saved value are two separate promises. In this illustrated failure, checking the banner alone would miss the problem.
 
@@ -20,7 +20,7 @@ A success banner and a saved value are two separate promises. In this illustrate
 
 ## How to read the report
 
-![Pass means the expected behavior was observed. Fail means a mismatch was observed. Blocked means the tester could not complete the check.](results.svg?v=ea36d52)
+![Pass means the expected behavior was observed. Fail means a mismatch was observed. Blocked means the tester could not complete the check.](results.svg?v=b5c25014)
 
 A blocked check records the missing prerequisite. If the tester needs your help, it asks and resumes after the step is complete.
 

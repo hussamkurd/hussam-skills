@@ -8,7 +8,7 @@ In Claude Code, use `/production-ready`. [Install](https://github.com/hussamkurd
 
 ## What stays, moves or goes?
 
-![Keep an important constraint, remove stale status or debug noise, move lasting decisions into records and ask about consequential changes.](sort.svg?v=ea36d52)
+![Keep an important constraint, remove stale status or debug noise, move lasting decisions into records and ask about consequential changes.](sort.svg?v=151af7dc)
 
 The skill reads every in-scope source file. It distinguishes a comment that explains a constraint from one that repeats the next line. It also looks for unused imports, variables and functions, commented-out code and debugging leftovers. It keeps operational logging and current, actionable TODOs.
 
@@ -41,7 +41,7 @@ For example, a record about storing absolute counts would explain the original p
 
 ## How the cleanup is verified
 
-![Record baseline checks, edit in scope and rerun the same checks. A new failure sends the responsible edit back for correction or reversal.](checks.svg?v=ea36d52)
+![Record baseline checks, edit in scope and rerun the same checks. A new failure sends the responsible edit back for correction or reversal.](checks.svg?v=aed24a6a)
 
 1. Identify tracked files and the project’s test, lint and type-check commands. Skip generated files, vendored code, lockfiles and migration history.
 2. Record existing failures before editing. After cleanup, run the same commands and investigate any new failure.

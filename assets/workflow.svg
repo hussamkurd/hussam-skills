@@ -1,57 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="310" viewBox="0 0 960 310" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="286" viewBox="0 0 1000 286" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
 <title>One change, from first edit to handoff</title>
-<defs>
-<linearGradient id="sky" x2=".8" y2="1"><stop offset="0.00" stop-color="#171d3c"/><stop offset="0.50" stop-color="#090e20"/><stop offset="1.00" stop-color="#111631"/></linearGradient>
-<radialGradient id="glow" cx="92%" cy="0%" r="70%"><stop stop-color="#0acaa6" stop-opacity=".32"/><stop offset="1" stop-color="#151535" stop-opacity="0"/></radialGradient>
-<pattern id="grid" width="36" height="20" patternUnits="userSpaceOnUse"><path d="M0 0L36 20M36 0L0 20" stroke="#c5eaff" stroke-opacity=".105" stroke-width=".8"/></pattern>
-<linearGradient id="title" x2="0" y2="1"><stop offset="0.00" stop-color="#62ffda"/><stop offset="0.50" stop-color="#0acaa6"/><stop offset="1.00" stop-color="#83ceff"/></linearGradient>
-<linearGradient id="panel0" x2="1" y2="0.65"><stop offset="0.00" stop-color="#104247"/><stop offset="0.50" stop-color="#1b233e"/><stop offset="1.00" stop-color="#11172d"/></linearGradient>
-<linearGradient id="rim0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#62ffda"/><stop offset="0.50" stop-color="#566589"/><stop offset="1.00" stop-color="#2a3554"/></linearGradient>
-<linearGradient id="gem0" x1="0.15" y1="-0.1" x2="0.65" y2="1.15"><stop offset="0.00" stop-color="#ffffff"/><stop offset="0.33" stop-color="#62ffda"/><stop offset="0.67" stop-color="#0acaa6"/><stop offset="1.00" stop-color="#006466"/></linearGradient>
-<linearGradient id="side0" x2="1" y2="0"><stop offset="0.00" stop-color="#0acaa6"/><stop offset="0.33" stop-color="#006466"/><stop offset="0.67" stop-color="#0acaa6"/><stop offset="1.00" stop-color="#006466"/></linearGradient>
-<linearGradient id="panel4" x2="1" y2="0.65"><stop offset="0.00" stop-color="#4d243d"/><stop offset="0.50" stop-color="#1b233e"/><stop offset="1.00" stop-color="#11172d"/></linearGradient>
-<linearGradient id="rim4" x2="0.55" y2="1"><stop offset="0.00" stop-color="#ff9d9e"/><stop offset="0.50" stop-color="#566589"/><stop offset="1.00" stop-color="#2a3554"/></linearGradient>
-<linearGradient id="gem4" x1="0.15" y1="-0.1" x2="0.65" y2="1.15"><stop offset="0.00" stop-color="#ffffff"/><stop offset="0.33" stop-color="#ff9d9e"/><stop offset="0.67" stop-color="#ff536f"/><stop offset="1.00" stop-color="#a31651"/></linearGradient>
-<linearGradient id="side4" x2="1" y2="0"><stop offset="0.00" stop-color="#ff536f"/><stop offset="0.33" stop-color="#a31651"/><stop offset="0.67" stop-color="#ff536f"/><stop offset="1.00" stop-color="#a31651"/></linearGradient>
-<linearGradient id="panel1" x2="1" y2="0.65"><stop offset="0.00" stop-color="#183765"/><stop offset="0.50" stop-color="#1b233e"/><stop offset="1.00" stop-color="#11172d"/></linearGradient>
-<linearGradient id="rim1" x2="0.55" y2="1"><stop offset="0.00" stop-color="#83ceff"/><stop offset="0.50" stop-color="#566589"/><stop offset="1.00" stop-color="#2a3554"/></linearGradient>
-<linearGradient id="gem1" x1="0.15" y1="-0.1" x2="0.65" y2="1.15"><stop offset="0.00" stop-color="#ffffff"/><stop offset="0.33" stop-color="#83ceff"/><stop offset="0.67" stop-color="#268aff"/><stop offset="1.00" stop-color="#183baf"/></linearGradient>
-<linearGradient id="side1" x2="1" y2="0"><stop offset="0.00" stop-color="#268aff"/><stop offset="0.33" stop-color="#183baf"/><stop offset="0.67" stop-color="#268aff"/><stop offset="1.00" stop-color="#183baf"/></linearGradient>
-<linearGradient id="panel2" x2="1" y2="0.65"><stop offset="0.00" stop-color="#37285b"/><stop offset="0.50" stop-color="#1b233e"/><stop offset="1.00" stop-color="#11172d"/></linearGradient>
-<linearGradient id="rim2" x2="0.55" y2="1"><stop offset="0.00" stop-color="#d4afff"/><stop offset="0.50" stop-color="#566589"/><stop offset="1.00" stop-color="#2a3554"/></linearGradient>
-<linearGradient id="gem2" x1="0.15" y1="-0.1" x2="0.65" y2="1.15"><stop offset="0.00" stop-color="#ffffff"/><stop offset="0.33" stop-color="#d4afff"/><stop offset="0.67" stop-color="#a364ff"/><stop offset="1.00" stop-color="#5321b8"/></linearGradient>
-<linearGradient id="side2" x2="1" y2="0"><stop offset="0.00" stop-color="#a364ff"/><stop offset="0.33" stop-color="#5321b8"/><stop offset="0.67" stop-color="#a364ff"/><stop offset="1.00" stop-color="#5321b8"/></linearGradient>
-<linearGradient id="panel3" x2="1" y2="0.65"><stop offset="0.00" stop-color="#493328"/><stop offset="0.50" stop-color="#1b233e"/><stop offset="1.00" stop-color="#11172d"/></linearGradient>
-<linearGradient id="rim3" x2="0.55" y2="1"><stop offset="0.00" stop-color="#ffda78"/><stop offset="0.50" stop-color="#566589"/><stop offset="1.00" stop-color="#2a3554"/></linearGradient>
-<linearGradient id="gem3" x1="0.15" y1="-0.1" x2="0.65" y2="1.15"><stop offset="0.00" stop-color="#ffffff"/><stop offset="0.33" stop-color="#ffda78"/><stop offset="0.67" stop-color="#ff9b19"/><stop offset="1.00" stop-color="#ab4006"/></linearGradient>
-<linearGradient id="side3" x2="1" y2="0"><stop offset="0.00" stop-color="#ff9b19"/><stop offset="0.33" stop-color="#ab4006"/><stop offset="0.67" stop-color="#ff9b19"/><stop offset="1.00" stop-color="#ab4006"/></linearGradient>
-</defs>
-<rect x="0" y="0" width="960" height="310" rx="21" fill="url(#sky)" /><rect x="0" y="0" width="960" height="310" rx="21" fill="url(#glow)" /><rect x="677" y="0" width="283" height="70" rx="20" fill="url(#grid)" />
-<path d="M829 24l20 14 -20 14" stroke="#62ffda" fill="none" stroke-width="8" stroke-linejoin="round"/><path d="M858 24l20 14 -20 14" stroke="#83ceff" fill="none" stroke-width="8" stroke-linejoin="round"/><path d="M887 24l20 14 -20 14" stroke="#d4afff" fill="none" stroke-width="8" stroke-linejoin="round"/>
-<rect x="28" y="25" width="6" height="31" fill="url(#title)" rx="3" stroke="none" stroke-width="2"/>
-<text x="50" y="51" font-size="30" text-anchor="start" font-weight="700" fill="#f3f7ff">One change, from first edit to handoff</text>
-<rect x="28" y="89" width="168" height="198" rx="14" fill="#03071b" opacity=".85"/><rect x="28" y="87" width="168" height="198" rx="14" fill="#006466" opacity=".72"/><rect x="28" y="84" width="168" height="198" rx="14" fill="url(#panel0)" stroke="url(#rim0)" stroke-width="1.3"/><g transform="translate(112 132) scale(1.24) rotate(-10) skewX(5)"><rect x="-24" y="-17" width="48" height="48" rx="13" fill="#030821" opacity=".6"/><rect x="-24" y="-20" width="48" height="48" rx="13" fill="url(#side0)" /><rect x="-24" y="-25" width="48" height="48" rx="13" fill="url(#gem0)" stroke="#62ffda" stroke-width="1.3"/><path d="M-21 -10Q-21 -22 -10 -22H11" fill="none" stroke="white" stroke-opacity=".65" stroke-width="1.6"/><path d="M-8 -7L-16 0 -8 7 M8 -7L16 0 8 7 M3 -12L-3 12" fill="none" stroke="#101630" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/></g>
-<text x="112" y="196" font-size="19" text-anchor="middle" font-weight="400" fill="#d7e1fa">Build</text>
-<text x="112" y="228" font-size="17" text-anchor="middle" font-weight="700" fill="#62ffda">Lean Code</text>
-<text x="112" y="260" font-size="16" text-anchor="middle" font-weight="400" fill="#f3f7ff">Smallest change</text>
-<path d="M199 190h9m-5 -5l5 5 -5 5" stroke="#d7e1fa" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="212" y="89" width="168" height="198" rx="14" fill="#03071b" opacity=".85"/><rect x="212" y="87" width="168" height="198" rx="14" fill="#a31651" opacity=".72"/><rect x="212" y="84" width="168" height="198" rx="14" fill="url(#panel4)" stroke="url(#rim4)" stroke-width="1.3"/><g transform="translate(296 132) scale(1.24) rotate(-10) skewX(5)"><rect x="-24" y="-17" width="48" height="48" rx="13" fill="#030821" opacity=".6"/><rect x="-24" y="-20" width="48" height="48" rx="13" fill="url(#side4)" /><rect x="-24" y="-25" width="48" height="48" rx="13" fill="url(#gem4)" stroke="#ff9d9e" stroke-width="1.3"/><path d="M-21 -10Q-21 -22 -10 -22H11" fill="none" stroke="white" stroke-opacity=".65" stroke-width="1.6"/><path d="M-14 -7H-2M-8 -13V-1 M2 7H14 M12 -12L-12 12" fill="none" stroke="#101630" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/></g>
-<text x="296" y="196" font-size="19" text-anchor="middle" font-weight="400" fill="#d7e1fa">Explain</text>
-<text x="296" y="228" font-size="17" text-anchor="middle" font-weight="700" fill="#ff9d9e">Explain Change</text>
-<text x="296" y="260" font-size="16" text-anchor="middle" font-weight="400" fill="#f3f7ff">What is different</text>
-<path d="M383 190h9m-5 -5l5 5 -5 5" stroke="#d7e1fa" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="396" y="89" width="168" height="198" rx="14" fill="#03071b" opacity=".85"/><rect x="396" y="87" width="168" height="198" rx="14" fill="#183baf" opacity=".72"/><rect x="396" y="84" width="168" height="198" rx="14" fill="url(#panel1)" stroke="url(#rim1)" stroke-width="1.3"/><g transform="translate(480 132) scale(1.24) rotate(-10) skewX(5)"><rect x="-24" y="-17" width="48" height="48" rx="13" fill="#030821" opacity=".6"/><rect x="-24" y="-20" width="48" height="48" rx="13" fill="url(#side1)" /><rect x="-24" y="-25" width="48" height="48" rx="13" fill="url(#gem1)" stroke="#83ceff" stroke-width="1.3"/><path d="M-21 -10Q-21 -22 -10 -22H11" fill="none" stroke="white" stroke-opacity=".65" stroke-width="1.6"/><path d="M0 -15L13 -10V0Q12 10 0 16Q-12 10 -13 0V-10Z M-6 0L-1 5 7 -4" fill="none" stroke="#101630" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/></g>
-<text x="480" y="196" font-size="19" text-anchor="middle" font-weight="400" fill="#d7e1fa">Review</text>
-<text x="480" y="228" font-size="17" text-anchor="middle" font-weight="700" fill="#83ceff">Senior Review</text>
-<text x="480" y="260" font-size="16" text-anchor="middle" font-weight="400" fill="#f3f7ff">What could break</text>
-<path d="M567 190h9m-5 -5l5 5 -5 5" stroke="#d7e1fa" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="580" y="89" width="168" height="198" rx="14" fill="#03071b" opacity=".85"/><rect x="580" y="87" width="168" height="198" rx="14" fill="#5321b8" opacity=".72"/><rect x="580" y="84" width="168" height="198" rx="14" fill="url(#panel2)" stroke="url(#rim2)" stroke-width="1.3"/><g transform="translate(664 132) scale(1.24) rotate(-10) skewX(5)"><rect x="-24" y="-17" width="48" height="48" rx="13" fill="#030821" opacity=".6"/><rect x="-24" y="-20" width="48" height="48" rx="13" fill="url(#side2)" /><rect x="-24" y="-25" width="48" height="48" rx="13" fill="url(#gem2)" stroke="#d4afff" stroke-width="1.3"/><path d="M-21 -10Q-21 -22 -10 -22H11" fill="none" stroke="white" stroke-opacity=".65" stroke-width="1.6"/><path d="M-14 -11H14V11H-14Z M-14 -5H14 M-5 2L-1 6 6 -1" fill="none" stroke="#101630" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/></g>
-<text x="664" y="196" font-size="19" text-anchor="middle" font-weight="400" fill="#d7e1fa">Test</text>
-<text x="664" y="228" font-size="17" text-anchor="middle" font-weight="700" fill="#d4afff">Black Box Testing</text>
-<text x="664" y="260" font-size="16" text-anchor="middle" font-weight="400" fill="#f3f7ff">What users see</text>
-<path d="M751 190h9m-5 -5l5 5 -5 5" stroke="#d7e1fa" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="764" y="89" width="168" height="198" rx="14" fill="#03071b" opacity=".85"/><rect x="764" y="87" width="168" height="198" rx="14" fill="#ab4006" opacity=".72"/><rect x="764" y="84" width="168" height="198" rx="14" fill="url(#panel3)" stroke="url(#rim3)" stroke-width="1.3"/><g transform="translate(848 132) scale(1.24) rotate(-10) skewX(5)"><rect x="-24" y="-17" width="48" height="48" rx="13" fill="#030821" opacity=".6"/><rect x="-24" y="-20" width="48" height="48" rx="13" fill="url(#side3)" /><rect x="-24" y="-25" width="48" height="48" rx="13" fill="url(#gem3)" stroke="#ffda78" stroke-width="1.3"/><path d="M-21 -10Q-21 -22 -10 -22H11" fill="none" stroke="white" stroke-opacity=".65" stroke-width="1.6"/><path d="M-4 -12Q-3 0 9 2Q-3 4 -4 16Q-6 4 -17 2Q-6 0 -4 -12Z M10 -15V-5 M5 -10H15" fill="none" stroke="#101630" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/></g>
-<text x="848" y="196" font-size="19" text-anchor="middle" font-weight="400" fill="#d7e1fa">Clean up</text>
-<text x="848" y="228" font-size="17" text-anchor="middle" font-weight="700" fill="#ffda78">Production Ready</text>
-<text x="848" y="260" font-size="16" text-anchor="middle" font-weight="400" fill="#f3f7ff">Code and docs</text>
+<rect x="0" y="0" width="1000" height="286" rx="16" fill="#101927"/>
+<style>.compact{display:none}@media(max-width:540px){.compact{display:inline}.wide{display:none}}</style>
+<g class="wide">
+<text x="34" y="54" font-size="33" fill="#f2f6fc" font-weight="700" text-anchor="start">One change, from first edit to handoff</text>
+<path d="M155 124L253 124" fill="none" stroke="#586b83" stroke-width="2"/>
+<path d="M244 116l9 8-9 8" stroke="#90a2ba" fill="none" stroke-width="2.5"/>
+<path d="M13 11 5 20l8 9m14-18 8 9-8 9M24 6l-8 28" transform="translate(75.5 91.5) scale(1.625)" stroke="#65dec1" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="108" y="185" font-size="20" fill="#bccbdc" font-weight="400" text-anchor="middle">Build</text>
+<text x="108" y="218" font-size="20" fill="#65dec1" font-weight="700" text-anchor="middle">Lean Code</text>
+<text x="108" y="250" font-size="18" fill="#f2f6fc" font-weight="400" text-anchor="middle">Smallest change</text>
+<path d="M351 124L449 124" fill="none" stroke="#586b83" stroke-width="2"/>
+<path d="M440 116l9 8-9 8" stroke="#90a2ba" fill="none" stroke-width="2.5"/>
+<path d="M31 17v-6l-6-6H10Q7 5 7 8v24q0 3 3 3h18q3 0 3-3V17ZM23 5v8h8M13 16h6M13 26h11M18.5 20.5v11" transform="translate(271.5 91.5) scale(1.625)" stroke="#ff9695" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="304" y="185" font-size="20" fill="#bccbdc" font-weight="400" text-anchor="middle">Explain</text>
+<text x="304" y="218" font-size="20" fill="#ff9695" font-weight="700" text-anchor="middle">Explain Change</text>
+<text x="304" y="250" font-size="18" fill="#f2f6fc" font-weight="400" text-anchor="middle">What is different</text>
+<path d="M547 124L645 124" fill="none" stroke="#586b83" stroke-width="2"/>
+<path d="M636 116l9 8-9 8" stroke="#90a2ba" fill="none" stroke-width="2.5"/>
+<path d="M24 32H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v5M12 12h10M12 18h5M12 24h3M32 24a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6" transform="translate(467.5 91.5) scale(1.625)" stroke="#89bfff" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="500" y="185" font-size="20" fill="#bccbdc" font-weight="400" text-anchor="middle">Review</text>
+<text x="500" y="218" font-size="20" fill="#89bfff" font-weight="700" text-anchor="middle">Senior Review</text>
+<text x="500" y="250" font-size="18" fill="#f2f6fc" font-weight="400" text-anchor="middle">What could break</text>
+<path d="M743 124L841 124" fill="none" stroke="#586b83" stroke-width="2"/>
+<path d="M832 116l9 8-9 8" stroke="#90a2ba" fill="none" stroke-width="2.5"/>
+<path d="M34 19V9q0-3-3-3H8Q5 6 5 9v20q0 3 3 3h10M5 14h29M10 10h.2M15 10h.2M22 20l4 15 3-6 6-3Z M30 29l5 6" transform="translate(663.5 91.5) scale(1.625)" stroke="#c1adff" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="696" y="185" font-size="20" fill="#bccbdc" font-weight="400" text-anchor="middle">Test</text>
+<text x="696" y="218" font-size="20" fill="#c1adff" font-weight="700" text-anchor="middle">Black Box Testing</text>
+<text x="696" y="250" font-size="18" fill="#f2f6fc" font-weight="400" text-anchor="middle">What users see</text>
+<path d="M6 12 20 5l14 7-14 7Z M6 12v16l14 7V19M34 12v7M13 8.5l14 7v5M25 29l4 4 7-9" transform="translate(859.5 91.5) scale(1.625)" stroke="#f4c27a" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="892" y="185" font-size="20" fill="#bccbdc" font-weight="400" text-anchor="middle">Clean up</text>
+<text x="892" y="218" font-size="20" fill="#f4c27a" font-weight="700" text-anchor="middle">Production Ready</text>
+<text x="892" y="250" font-size="18" fill="#f2f6fc" font-weight="400" text-anchor="middle">Code and docs</text>
+</g>
+<g class="compact">
+<text x="32" y="57" font-size="42" fill="#f2f6fc" font-weight="700" text-anchor="start">One change, from first edit to handoff</text>
+<path d="M165 131L244 131" fill="none" stroke="#72859a" stroke-width="4"/>
+<path d="M13 11 5 20l8 9m14-18 8 9-8 9M24 6l-8 28" transform="translate(64 87) scale(2.2)" stroke="#65dec1" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="108" y="210" font-size="32" fill="#f2f6fc" font-weight="600" text-anchor="middle">Lean</text>
+<text x="108" y="248" font-size="32" fill="#f2f6fc" font-weight="600" text-anchor="middle">Code</text>
+<path d="M361 131L440 131" fill="none" stroke="#72859a" stroke-width="4"/>
+<path d="M31 17v-6l-6-6H10Q7 5 7 8v24q0 3 3 3h18q3 0 3-3V17ZM23 5v8h8M13 16h6M13 26h11M18.5 20.5v11" transform="translate(260 87) scale(2.2)" stroke="#ff9695" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="304" y="210" font-size="32" fill="#f2f6fc" font-weight="600" text-anchor="middle">Explain</text>
+<text x="304" y="248" font-size="32" fill="#f2f6fc" font-weight="600" text-anchor="middle">Change</text>
+<path d="M557 131L636 131" fill="none" stroke="#72859a" stroke-width="4"/>
+<path d="M24 32H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v5M12 12h10M12 18h5M12 24h3M32 24a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6" transform="translate(456 87) scale(2.2)" stroke="#89bfff" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="500" y="210" font-size="32" fill="#f2f6fc" font-weight="600" text-anchor="middle">Senior</text>
+<text x="500" y="248" font-size="32" fill="#f2f6fc" font-weight="600" text-anchor="middle">Review</text>
+<path d="M753 131L832 131" fill="none" stroke="#72859a" stroke-width="4"/>
+<path d="M34 19V9q0-3-3-3H8Q5 6 5 9v20q0 3 3 3h10M5 14h29M10 10h.2M15 10h.2M22 20l4 15 3-6 6-3Z M30 29l5 6" transform="translate(652 87) scale(2.2)" stroke="#c1adff" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="696" y="210" font-size="32" fill="#f2f6fc" font-weight="600" text-anchor="middle">Black</text>
+<text x="696" y="248" font-size="32" fill="#f2f6fc" font-weight="600" text-anchor="middle">Box Testing</text>
+<path d="M6 12 20 5l14 7-14 7Z M6 12v16l14 7V19M34 12v7M13 8.5l14 7v5M25 29l4 4 7-9" transform="translate(848 87) scale(2.2)" stroke="#f4c27a" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="892" y="210" font-size="32" fill="#f2f6fc" font-weight="600" text-anchor="middle">Production</text>
+<text x="892" y="248" font-size="32" fill="#f2f6fc" font-weight="600" text-anchor="middle">Ready</text>
+</g>
 </svg>

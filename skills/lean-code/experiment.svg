@@ -1,53 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="485" viewBox="0 0 960 485" font-family="Arial,Helvetica,sans-serif">
-<title>How often did each implementation pass, and how many faults did its tests catch?</title>
-<defs>
-<linearGradient id="bg" x2="1" y2=".7"><stop stop-color="#14344a"/><stop offset=".5" stop-color="#141934"/><stop offset="1" stop-color="#080f22"/></linearGradient>
-<linearGradient id="line" x2="0" y2="1"><stop stop-color="#293957"/><stop offset="1" stop-color="#18233e"/></linearGradient>
-<linearGradient id="top" x2="0" y2="1"><stop stop-color="#7affde"/><stop offset="1" stop-color="#13af9b"/></linearGradient>
-</defs>
-<rect width="960" height="485" rx="20" fill="url(#bg)"/>
-<g transform="translate(884 16) rotate(-10 22 22)">
-<rect y="5" width="48" height="48" rx="13" fill="#006466"/>
-<rect width="48" height="48" rx="13" fill="url(#top)" stroke="#acffed"/>
-<path d="M13 32V23M24 32V12M35 32V18" stroke="#0e2134" stroke-width="6" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="572" viewBox="0 0 960 572" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
+<title>Test suite size and fault detection across five runs</title>
+<rect x="0" y="0" width="960" height="572" rx="16" fill="#101927"/>
+<style>.compact{display:none}@media(max-width:540px){.compact{display:inline}.wide{display:none}}</style>
+<g class="wide">
+<text x="36" y="54" font-size="35" fill="#f2f6fc" font-weight="700" text-anchor="start">Test suite size and fault detection</text>
+<text x="36" y="94" font-size="24" fill="#bccbdc" font-weight="400" text-anchor="start">12 Python tickets per run. All five setups passed every core check.</text>
+<text x="36" y="157" font-size="23" fill="#f2f6fc" font-weight="600" text-anchor="start">Setup</text>
+<text x="292" y="157" font-size="23" fill="#f2f6fc" font-weight="600" text-anchor="start">Nonblank test lines</text>
+<text x="698" y="157" font-size="22" fill="#f2f6fc" font-weight="600" text-anchor="middle">Median</text>
+<text x="853" y="157" font-size="22" fill="#f2f6fc" font-weight="600" text-anchor="middle">Faults caught</text>
+<path d="M292 181L292 479" fill="none" stroke="#344359" stroke-width="1.5"/>
+<text x="292" y="508" font-size="20" fill="#bccbdc" font-weight="400" text-anchor="middle">120</text>
+<path d="M373 181L373 479" fill="none" stroke="#344359" stroke-width="1.5"/>
+<text x="373" y="508" font-size="20" fill="#bccbdc" font-weight="400" text-anchor="middle">140</text>
+<path d="M454 181L454 479" fill="none" stroke="#344359" stroke-width="1.5"/>
+<text x="454" y="508" font-size="20" fill="#bccbdc" font-weight="400" text-anchor="middle">160</text>
+<path d="M535 181L535 479" fill="none" stroke="#344359" stroke-width="1.5"/>
+<text x="535" y="508" font-size="20" fill="#bccbdc" font-weight="400" text-anchor="middle">180</text>
+<path d="M616 181L616 479" fill="none" stroke="#344359" stroke-width="1.5"/>
+<text x="616" y="508" font-size="20" fill="#bccbdc" font-weight="400" text-anchor="middle">200</text>
+<path d="M35 181L925 181" fill="none" stroke="#344359" stroke-width="1.5"/>
+<text x="36" y="219" font-size="24" fill="#65dec1" font-weight="600" text-anchor="start">Lean Code</text>
+<path d="M328.45 211L389.2 211" fill="none" stroke="#65dec1" stroke-width="3"/>
+<text x="698" y="219" font-size="25" fill="#f2f6fc" font-weight="600" text-anchor="middle">132</text>
+<text x="853" y="219" font-size="24" fill="#f2f6fc" font-weight="500" text-anchor="middle">113 / 120</text>
+<path d="M328.45 204L328.45 218" fill="none" stroke="#65dec1" stroke-width="3"/>
+<path d="M389.2 204L389.2 218" fill="none" stroke="#65dec1" stroke-width="3"/>
+<circle cx="340.6" cy="211" r="6" stroke="#101927" stroke-width="2.5" fill="#65dec1"/>
+<path d="M35 241L925 241" fill="none" stroke="#344359" stroke-width="1.5"/>
+<text x="36" y="279" font-size="24" fill="#f2f6fc" font-weight="600" text-anchor="start">Ponytail</text>
+<path d="M336.55 271L389.2 271" fill="none" stroke="#89bfff" stroke-width="3"/>
+<text x="698" y="279" font-size="25" fill="#f2f6fc" font-weight="600" text-anchor="middle">135</text>
+<text x="853" y="279" font-size="24" fill="#f2f6fc" font-weight="500" text-anchor="middle">107 / 120</text>
+<path d="M336.55 264L336.55 278" fill="none" stroke="#89bfff" stroke-width="3"/>
+<path d="M389.2 264L389.2 278" fill="none" stroke="#89bfff" stroke-width="3"/>
+<circle cx="352.75" cy="271" r="6" stroke="#101927" stroke-width="2.5" fill="#89bfff"/>
+<path d="M35 301L925 301" fill="none" stroke="#344359" stroke-width="1.5"/>
+<text x="36" y="339" font-size="24" fill="#f2f6fc" font-weight="600" text-anchor="start">pstack · Poteto</text>
+<path d="M417.55 331L567.4 331" fill="none" stroke="#89bfff" stroke-width="3"/>
+<text x="698" y="339" font-size="25" fill="#f2f6fc" font-weight="600" text-anchor="middle">171</text>
+<text x="853" y="339" font-size="24" fill="#f2f6fc" font-weight="500" text-anchor="middle">109 / 120</text>
+<path d="M417.55 324L417.55 338" fill="none" stroke="#89bfff" stroke-width="3"/>
+<path d="M567.4 324L567.4 338" fill="none" stroke="#89bfff" stroke-width="3"/>
+<circle cx="498.54999999999995" cy="331" r="6" stroke="#101927" stroke-width="2.5" fill="#89bfff"/>
+<path d="M35 361L925 361" fill="none" stroke="#344359" stroke-width="1.5"/>
+<text x="36" y="399" font-size="24" fill="#f2f6fc" font-weight="600" text-anchor="start">Code Simplifier</text>
+<path d="M482.35 391L514.75 391" fill="none" stroke="#89bfff" stroke-width="3"/>
+<text x="698" y="399" font-size="25" fill="#f2f6fc" font-weight="600" text-anchor="middle">173</text>
+<text x="853" y="399" font-size="24" fill="#f2f6fc" font-weight="500" text-anchor="middle">113 / 120</text>
+<path d="M482.35 384L482.35 398" fill="none" stroke="#89bfff" stroke-width="3"/>
+<path d="M514.75 384L514.75 398" fill="none" stroke="#89bfff" stroke-width="3"/>
+<circle cx="506.65" cy="391" r="6" stroke="#101927" stroke-width="2.5" fill="#89bfff"/>
+<path d="M35 421L925 421" fill="none" stroke="#344359" stroke-width="1.5"/>
+<text x="36" y="459" font-size="24" fill="#f2f6fc" font-weight="600" text-anchor="start">No added skill</text>
+<path d="M478.29999999999995 451L595.75 451" fill="none" stroke="#89bfff" stroke-width="3"/>
+<text x="698" y="459" font-size="25" fill="#f2f6fc" font-weight="600" text-anchor="middle">177</text>
+<text x="853" y="459" font-size="24" fill="#f2f6fc" font-weight="500" text-anchor="middle">113 / 120</text>
+<path d="M478.29999999999995 444L478.29999999999995 458" fill="none" stroke="#89bfff" stroke-width="3"/>
+<path d="M595.75 444L595.75 458" fill="none" stroke="#89bfff" stroke-width="3"/>
+<circle cx="522.85" cy="451" r="6" stroke="#101927" stroke-width="2.5" fill="#89bfff"/>
+<path d="M35 481L925 481" fill="none" stroke="#344359" stroke-width="1.5"/>
+<text x="36" y="549" font-size="23" fill="#bccbdc" font-weight="400" text-anchor="start">Each line shows the range across five runs. Dots mark the medians.</text>
 </g>
-<text x="32" y="45" text-anchor="start" font-size="31" font-weight="700" fill="#ffffff">Lean Code next to other skills</text>
-<text x="32" y="78" text-anchor="start" font-size="20" font-weight="400" fill="#b7d1ed">12 tickets together  /  5 runs per setup  /  Python and SQLite</text>
-<text x="319" y="124" text-anchor="middle" font-size="19" font-weight="700" fill="#c3d5f0">Core checks</text>
-<text x="487" y="124" text-anchor="middle" font-size="19" font-weight="700" fill="#c3d5f0">Stress checks</text>
-<text x="675" y="124" text-anchor="middle" font-size="19" font-weight="700" fill="#c3d5f0">Faults caught</text>
-<text x="855" y="124" text-anchor="middle" font-size="19" font-weight="700" fill="#c3d5f0">Code lines</text>
-<text x="40" y="124" text-anchor="start" font-size="19" font-weight="700" fill="#c3d5f0">Instructions</text>
-<rect x="22" y="142" width="916" height="46" rx="11" fill="#050919"/><rect x="22" y="139" width="916" height="46" rx="11" fill="url(#line)" stroke="#41537b"/><rect x="22" y="145" width="5" height="34" rx="2" fill="#65ffdc"/>
-<text x="40" y="169" text-anchor="start" font-size="20" font-weight="700" fill="#65ffdc">Lean Code</text>
-<text x="319" y="169" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f6ff">140 / 140</text>
-<text x="487" y="169" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f6ff">60 / 60</text>
-<text x="675" y="169" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f6ff">113 / 120</text>
-<text x="855" y="169" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f6ff">59 (58–61)</text>
-<rect x="22" y="196" width="916" height="46" rx="11" fill="#050919"/><rect x="22" y="193" width="916" height="46" rx="11" fill="url(#line)" stroke="#41537b"/><rect x="22" y="199" width="5" height="34" rx="2" fill="#8cd3ff"/>
-<text x="40" y="223" text-anchor="start" font-size="20" font-weight="700" fill="#8cd3ff">Ponytail</text>
-<text x="319" y="223" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f6ff">140 / 140</text>
-<text x="487" y="223" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f6ff">57 / 60</text>
-<text x="675" y="223" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f6ff">107 / 120</text>
-<text x="855" y="223" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f6ff">55 (54–57)</text>
-<rect x="22" y="250" width="916" height="46" rx="11" fill="#050919"/><rect x="22" y="247" width="916" height="46" rx="11" fill="url(#line)" stroke="#41537b"/><rect x="22" y="253" width="5" height="34" rx="2" fill="#d6bfff"/>
-<text x="40" y="277" text-anchor="start" font-size="20" font-weight="700" fill="#d6bfff">pstack · Poteto</text>
-<text x="319" y="277" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f6ff">140 / 140</text>
-<text x="487" y="277" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f6ff">59 / 60</text>
-<text x="675" y="277" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f6ff">109 / 120</text>
-<text x="855" y="277" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f6ff">58 (56–59)</text>
-<rect x="22" y="304" width="916" height="46" rx="11" fill="#050919"/><rect x="22" y="301" width="916" height="46" rx="11" fill="url(#line)" stroke="#41537b"/><rect x="22" y="307" width="5" height="34" rx="2" fill="#ffda85"/>
-<text x="40" y="331" text-anchor="start" font-size="20" font-weight="700" fill="#ffda85">Code Simplifier</text>
-<text x="319" y="331" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f6ff">140 / 140</text>
-<text x="487" y="331" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f6ff">59 / 60</text>
-<text x="675" y="331" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f6ff">113 / 120</text>
-<text x="855" y="331" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f6ff">60 (57–61)</text>
-<rect x="22" y="358" width="916" height="46" rx="11" fill="#050919"/><rect x="22" y="355" width="916" height="46" rx="11" fill="url(#line)" stroke="#41537b"/><rect x="22" y="361" width="5" height="34" rx="2" fill="#ffacae"/>
-<text x="40" y="385" text-anchor="start" font-size="20" font-weight="700" fill="#ffacae">No added skill</text>
-<text x="319" y="385" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f6ff">140 / 140</text>
-<text x="487" y="385" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f6ff">60 / 60</text>
-<text x="675" y="385" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f6ff">113 / 120</text>
-<text x="855" y="385" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f6ff">60 (58–61)</text>
-<text x="32" y="438" text-anchor="start" font-size="18" font-weight="400" fill="#c4d5ef">Faults caught combines 12 initial and 12 exploratory faults per run.</text>
-<text x="32" y="464" text-anchor="start" font-size="18" font-weight="400" fill="#c4d5ef">Code lines show the median and range, excluding blank lines and tests.</text>
+<g class="compact">
+<text x="30" y="56" font-size="42" fill="#f2f6fc" font-weight="700" text-anchor="start">Test suite size and fault detection</text>
+<text x="30" y="119" font-size="30" fill="#bccbdc" font-weight="600" text-anchor="start">Setup</text>
+<text x="596" y="119" font-size="30" fill="#bccbdc" font-weight="600" text-anchor="end">Test lines</text>
+<text x="925" y="119" font-size="30" fill="#bccbdc" font-weight="600" text-anchor="end">Faults caught</text>
+<path d="M30 140L925 140" fill="none" stroke="#344359" stroke-width="1.5"/>
+<text x="30" y="187" font-size="35" fill="#65dec1" font-weight="600" text-anchor="start">Lean Code</text>
+<text x="596" y="187" font-size="36" fill="#f2f6fc" font-weight="600" text-anchor="end">132</text>
+<text x="925" y="187" font-size="36" fill="#f2f6fc" font-weight="600" text-anchor="end">113 / 120</text>
+<path d="M30 210L925 210" fill="none" stroke="#344359" stroke-width="1.5"/>
+<text x="30" y="257" font-size="35" fill="#f2f6fc" font-weight="600" text-anchor="start">Ponytail</text>
+<text x="596" y="257" font-size="36" fill="#f2f6fc" font-weight="600" text-anchor="end">135</text>
+<text x="925" y="257" font-size="36" fill="#f2f6fc" font-weight="600" text-anchor="end">107 / 120</text>
+<path d="M30 280L925 280" fill="none" stroke="#344359" stroke-width="1.5"/>
+<text x="30" y="327" font-size="35" fill="#f2f6fc" font-weight="600" text-anchor="start">pstack · Poteto</text>
+<text x="596" y="327" font-size="36" fill="#f2f6fc" font-weight="600" text-anchor="end">171</text>
+<text x="925" y="327" font-size="36" fill="#f2f6fc" font-weight="600" text-anchor="end">109 / 120</text>
+<path d="M30 350L925 350" fill="none" stroke="#344359" stroke-width="1.5"/>
+<text x="30" y="397" font-size="35" fill="#f2f6fc" font-weight="600" text-anchor="start">Code Simplifier</text>
+<text x="596" y="397" font-size="36" fill="#f2f6fc" font-weight="600" text-anchor="end">173</text>
+<text x="925" y="397" font-size="36" fill="#f2f6fc" font-weight="600" text-anchor="end">113 / 120</text>
+<path d="M30 420L925 420" fill="none" stroke="#344359" stroke-width="1.5"/>
+<text x="30" y="467" font-size="35" fill="#f2f6fc" font-weight="600" text-anchor="start">No added skill</text>
+<text x="596" y="467" font-size="36" fill="#f2f6fc" font-weight="600" text-anchor="end">177</text>
+<text x="925" y="467" font-size="36" fill="#f2f6fc" font-weight="600" text-anchor="end">113 / 120</text>
+<text x="30" y="538" font-size="31" fill="#bccbdc" font-weight="400" text-anchor="start">Median test lines and total faults caught in five runs.</text>
+</g>
 </svg>

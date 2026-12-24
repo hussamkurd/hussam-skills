@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.4
+
+- Update the guide diagrams with consistent line icons and clearer labels.
+
 ## 1.6.3
 
 - Compare the 1.6.2 instructions across larger workloads and regression tests. Keep the earlier four-ticket comparison separate.

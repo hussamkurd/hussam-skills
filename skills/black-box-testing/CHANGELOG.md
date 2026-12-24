@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.4
+
+- Update the guide diagrams with consistent line icons and clearer labels.
+
 ## 1.2.3
 
 - Refresh diagram links so readers see the redesigned visuals.

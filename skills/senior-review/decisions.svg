@@ -1,36 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="332" viewBox="0 0 960 332" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="332" viewBox="0 0 960 332" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
 <title>Where a finding goes after your decision</title>
-<defs>
-<linearGradient id="sky" x2=".8" y2="1"><stop offset="0.00" stop-color="#171d3c"/><stop offset="0.50" stop-color="#090e20"/><stop offset="1.00" stop-color="#111631"/></linearGradient>
-<radialGradient id="glow" cx="92%" cy="0%" r="70%"><stop stop-color="#268aff" stop-opacity=".32"/><stop offset="1" stop-color="#151535" stop-opacity="0"/></radialGradient>
-<pattern id="grid" width="36" height="20" patternUnits="userSpaceOnUse"><path d="M0 0L36 20M36 0L0 20" stroke="#c5eaff" stroke-opacity=".105" stroke-width=".8"/></pattern>
-<linearGradient id="gem1" x1="0.15" y1="-0.1" x2="0.65" y2="1.15"><stop offset="0.00" stop-color="#ffffff"/><stop offset="0.33" stop-color="#83ceff"/><stop offset="0.67" stop-color="#268aff"/><stop offset="1.00" stop-color="#183baf"/></linearGradient>
-<linearGradient id="side1" x2="1" y2="0"><stop offset="0.00" stop-color="#268aff"/><stop offset="0.33" stop-color="#183baf"/><stop offset="0.67" stop-color="#268aff"/><stop offset="1.00" stop-color="#183baf"/></linearGradient>
-<linearGradient id="title" x2="0" y2="1"><stop offset="0.00" stop-color="#83ceff"/><stop offset="0.50" stop-color="#268aff"/><stop offset="1.00" stop-color="#d4afff"/></linearGradient>
-<linearGradient id="panel0" x2="1" y2="0.65"><stop offset="0.00" stop-color="#104247"/><stop offset="0.50" stop-color="#1b233e"/><stop offset="1.00" stop-color="#11172d"/></linearGradient>
-<linearGradient id="rim0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#62ffda"/><stop offset="0.50" stop-color="#566589"/><stop offset="1.00" stop-color="#2a3554"/></linearGradient>
-<linearGradient id="panel4" x2="1" y2="0.65"><stop offset="0.00" stop-color="#4d243d"/><stop offset="0.50" stop-color="#1b233e"/><stop offset="1.00" stop-color="#11172d"/></linearGradient>
-<linearGradient id="rim4" x2="0.55" y2="1"><stop offset="0.00" stop-color="#ff9d9e"/><stop offset="0.50" stop-color="#566589"/><stop offset="1.00" stop-color="#2a3554"/></linearGradient>
-<linearGradient id="panel3" x2="1" y2="0.65"><stop offset="0.00" stop-color="#493328"/><stop offset="0.50" stop-color="#1b233e"/><stop offset="1.00" stop-color="#11172d"/></linearGradient>
-<linearGradient id="rim3" x2="0.55" y2="1"><stop offset="0.00" stop-color="#ffda78"/><stop offset="0.50" stop-color="#566589"/><stop offset="1.00" stop-color="#2a3554"/></linearGradient>
-</defs>
-<rect x="0" y="0" width="960" height="332" rx="21" fill="url(#sky)" /><rect x="0" y="0" width="960" height="332" rx="21" fill="url(#glow)" /><rect x="677" y="0" width="283" height="70" rx="20" fill="url(#grid)" />
-<g transform="translate(902 38) scale(0.93) rotate(-10) skewX(5)"><rect x="-24" y="-17" width="48" height="48" rx="13" fill="#030821" opacity=".6"/><rect x="-24" y="-20" width="48" height="48" rx="13" fill="url(#side1)" /><rect x="-24" y="-25" width="48" height="48" rx="13" fill="url(#gem1)" stroke="#83ceff" stroke-width="1.3"/><path d="M-21 -10Q-21 -22 -10 -22H11" fill="none" stroke="white" stroke-opacity=".65" stroke-width="1.6"/><path d="M0 -15L13 -10V0Q12 10 0 16Q-12 10 -13 0V-10Z M-6 0L-1 5 7 -4" fill="none" stroke="#101630" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/></g>
-<rect x="28" y="25" width="6" height="31" fill="url(#title)" rx="3" stroke="none" stroke-width="2"/>
-<text x="50" y="51" font-size="30" text-anchor="start" font-weight="700" fill="#f3f7ff">Where a finding goes after your decision</text>
-<text x="172" y="112" font-size="24" text-anchor="middle" font-weight="700" fill="#62ffda">Accept</text>
-<path d="M172 129v36m-7 -7l7 7 7 -7" stroke="#62ffda" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="28" y="188" width="288" height="111" rx="14" fill="#03071b" opacity=".85"/><rect x="28" y="186" width="288" height="111" rx="14" fill="#006466" opacity=".72"/><rect x="28" y="183" width="288" height="111" rx="14" fill="url(#panel0)" stroke="url(#rim0)" stroke-width="1.3"/>
-<text x="172" y="226" font-size="22" text-anchor="middle" font-weight="700" fill="#f3f7ff">Implementation task</text>
-<text x="172" y="262" font-size="20" text-anchor="middle" font-weight="400" fill="#d7e1fa">Fix + passing check</text>
-<text x="480" y="112" font-size="24" text-anchor="middle" font-weight="700" fill="#ff9d9e">Reject</text>
-<path d="M480 129v36m-7 -7l7 7 7 -7" stroke="#ff9d9e" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="336" y="188" width="288" height="111" rx="14" fill="#03071b" opacity=".85"/><rect x="336" y="186" width="288" height="111" rx="14" fill="#a31651" opacity=".72"/><rect x="336" y="183" width="288" height="111" rx="14" fill="url(#panel4)" stroke="url(#rim4)" stroke-width="1.3"/>
-<text x="480" y="226" font-size="22" text-anchor="middle" font-weight="700" fill="#f3f7ff">Do not change</text>
-<text x="480" y="262" font-size="20" text-anchor="middle" font-weight="400" fill="#d7e1fa">Record the reason</text>
-<text x="788" y="112" font-size="24" text-anchor="middle" font-weight="700" fill="#ffda78">Defer</text>
-<path d="M788 129v36m-7 -7l7 7 7 -7" stroke="#ffda78" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="644" y="188" width="288" height="111" rx="14" fill="#03071b" opacity=".85"/><rect x="644" y="186" width="288" height="111" rx="14" fill="#ab4006" opacity=".72"/><rect x="644" y="183" width="288" height="111" rx="14" fill="url(#panel3)" stroke="url(#rim3)" stroke-width="1.3"/>
-<text x="788" y="226" font-size="22" text-anchor="middle" font-weight="700" fill="#f3f7ff">Follow-up</text>
-<text x="788" y="262" font-size="20" text-anchor="middle" font-weight="400" fill="#d7e1fa">Keep for later</text>
+<rect x="0" y="0" width="960" height="332" rx="16" fill="#101927"/>
+<text x="30" y="52" font-size="31" fill="#f2f6fc" font-weight="700" text-anchor="start">Where a finding goes after your decision</text>
+<text x="172" y="112" font-size="24" text-anchor="middle" font-weight="700" fill="#65dec1">Accept</text>
+<path d="M172 129v36m-7 -7l7 7 7 -7" stroke="#65dec1" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="28" y="183" width="288" height="111" rx="12" fill="#1b293d"/>
+<text x="172" y="226" font-size="22" text-anchor="middle" font-weight="700" fill="#f2f6fc">Implementation task</text>
+<text x="172" y="262" font-size="20" text-anchor="middle" font-weight="400" fill="#bccbdc">Fix + passing check</text>
+<text x="480" y="112" font-size="24" text-anchor="middle" font-weight="700" fill="#ff9695">Reject</text>
+<path d="M480 129v36m-7 -7l7 7 7 -7" stroke="#ff9695" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="336" y="183" width="288" height="111" rx="12" fill="#1b293d"/>
+<text x="480" y="226" font-size="22" text-anchor="middle" font-weight="700" fill="#f2f6fc">Do not change</text>
+<text x="480" y="262" font-size="20" text-anchor="middle" font-weight="400" fill="#bccbdc">Record the reason</text>
+<text x="788" y="112" font-size="24" text-anchor="middle" font-weight="700" fill="#f4c27a">Defer</text>
+<path d="M788 129v36m-7 -7l7 7 7 -7" stroke="#f4c27a" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="644" y="183" width="288" height="111" rx="12" fill="#1b293d"/>
+<text x="788" y="226" font-size="22" text-anchor="middle" font-weight="700" fill="#f2f6fc">Follow-up</text>
+<text x="788" y="262" font-size="20" text-anchor="middle" font-weight="400" fill="#bccbdc">Keep for later</text>
 </svg>

@@ -2,6 +2,10 @@
 
 Repo version, as in `.claude-plugin/plugin.json`. Each skill also keeps its own `CHANGELOG.md`.
 
+## 2.12.5
+
+- Refine the diagrams and plot the five-run benchmark ranges. Updated black-box-testing 1.2.4, explain-change 1.0.3, lean-code 1.6.4, production-ready 1.0.4, senior-review 2.6.3.
+
 ## 2.12.4
 
 - Add a reproducible 12-ticket comparison and results from 25 runs to the README and Lean Code 1.6.3 guide.
