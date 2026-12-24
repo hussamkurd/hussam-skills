@@ -24,7 +24,7 @@ Safety, production and proof rules apply at every level.
 
 Suppose a stock update arrives with `count: 0`. A missing count means “leave it alone.” Zero means “sold out.” A shorter check like `if (!count)` would silently discard a real update.
 
-![Four decisions about early returns, merging rules, preserving boundaries and removing unused options.](choices.svg)
+![Four decisions about early returns, merging rules, preserving boundaries and removing unused options.](choices.svg?v=ea36d52)
 
 Lean Code reads nearby code, callers and tests before choosing a change. These are the questions behind the engineering principles.
 
@@ -38,7 +38,7 @@ Lean Code reads nearby code, callers and tests before choosing a change. These a
 
 ## What the edit looks like
 
-![JavaScript before and after. Early returns reduce maximum conditional nesting from three levels to one while keeping the save before the success log.](https://raw.githubusercontent.com/hussamkurd/hussam-skills/main/assets/lean-code.svg)
+![JavaScript before and after. Early returns reduce maximum conditional nesting from three levels to one while keeping the save before the success log.](https://raw.githubusercontent.com/hussamkurd/hussam-skills/main/assets/lean-code.svg?v=ea36d52)
 
 For this example, the deepest condition moves from **three levels to one**. Both versions still check for missing and negative values. A maintainer can now see the order of the write, log and return at the same indentation.
 
@@ -46,13 +46,13 @@ For a different problem the useful measure might be how many functions you have 
 
 ## How it checks the result
 
-![Equivalence compares old and new results. Correctness independently checks that zero is saved, success is logged and zero is returned.](proof.svg)
+![Equivalence compares old and new results. Correctness independently checks that zero is saved, success is logged and zero is returned.](proof.svg?v=ea36d52)
 
 The [runnable example](https://github.com/hussamkurd/hussam-skills#lean-code-in-action) checks both versions against seven expected outcomes. One case makes the write fail. The expected sequence contains the attempted write and the error. A success log would fail that check.
 
 ## How it avoids overengineering
 
-![Lean Code takes the first step that meets the goal: change nothing, delete or simplify, reuse, then write clear code. It adds only tests that catch a real break.](minimal.svg)
+![Lean Code takes the first step that meets the goal: change nothing, delete or simplify, reuse, then write clear code. It adds only tests that catch a real break.](minimal.svg?v=ea36d52)
 
 Before writing code, Lean Code takes the first option that meets the goal: change nothing, delete, reuse, then write clear code. It adds an option, layer, file or dependency only when the current request needs it.
 
@@ -64,7 +64,7 @@ Lean Code works on local code and test environments. It acts on production only 
 
 ## How it compares
 
-![Average lines added for the same four tickets, and how many of two runs hashed the reset tokens. Ponytail 56 lines, 1 of 2. pstack 57.5, 0 of 2. Lean Code 58.5, 2 of 2. Code Simplifier 65.5, 0 of 2. No skill 66, 2 of 2. Every run passed the same 12 hidden checks.](comparison.svg)
+![Average lines added for the same four tickets, and how many of two runs hashed the reset tokens. Ponytail 56 lines, 1 of 2. pstack 57.5, 0 of 2. Lean Code 58.5, 2 of 2. Code Simplifier 65.5, 0 of 2. No skill 66, 2 of 2. Every run passed the same 12 hidden checks.](comparison.svg?v=ea36d52)
 
 We tested Lean Code 1.5.2. The results and instruction lengths below describe the versions tested. Each setup got the same four tickets in a small Python repo: a date bug, a uniqueness rule, a safer import and password reset tokens. Each ran twice with the same model. We put three old bugs back, and the tests from every run caught them.
 

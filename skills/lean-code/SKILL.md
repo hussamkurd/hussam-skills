@@ -3,7 +3,7 @@ name: lean-code
 description: Implements features, fixes bugs and simplifies code with the smallest complete change and proof that it works. Use on coding tasks, to reduce nesting, duplication or overengineering, review code for readability and maintainability, explain code, or find and rank technical debt. Levels are light, full (default) and ultra. Use Senior Review for a full PR or release assessment.
 argument-hint: "[light|full|ultra|off] [task]"
 metadata:
-  version: "1.6.1"
+  version: "1.6.2"
 ---
 
 # Lean Code

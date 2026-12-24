@@ -8,7 +8,7 @@ In Claude Code, use `/senior-review`. For a local clarity or simplification ques
 
 [Engineering references for Lean Code and Senior Review](../../README.md#engineering-references)
 
-![Risk asks whether the change could break production, Design whether it follows the principles, Scope whether it is what was asked for, and Verify whether it works. Together they produce one report.](lanes.svg)
+![Risk asks whether the change could break production, Design whether it follows the principles, Scope whether it is what was asked for, and Verify whether it works. Together they produce one report.](lanes.svg?v=ea36d52)
 
 ## 1. Establish what changed
 
@@ -32,7 +32,7 @@ Imagine a PR that promises to save an inventory count of zero. The examples belo
 
 ### [Risk](lanes/risk.md) · Could it break production?
 
-![Senior Review checks the database, infrastructure, I/O, API contract, security and core logic a change touches. It then answers four safety questions: rollback, feature gate, what must not change and blast radius. Production is never touched by default.](infrastructure.svg)
+![Senior Review checks the database, infrastructure, I/O, API contract, security and core logic a change touches. It then answers four safety questions: rollback, feature gate, what must not change and blast radius. Production is never touched by default.](infrastructure.svg?v=ea36d52)
 
 Trace the input from the request through the database, cache and other consumers. Look for swallowed errors, partial writes, retries, unauthorized access, stale data and costs that grow with real traffic. A correct database value can still appear wrong if the cache treats zero as missing.
 
@@ -47,7 +47,7 @@ The report names the one fact that makes the change safe, says how far it was pr
 
 ### [Design](lanes/design.md) · Does it follow the principles?
 
-![Eight principles with an example of what each flags: SOLID, KISS, YAGNI, DRY, existing patterns, fail fast, low coupling and behaviour tests.](principles.svg)
+![Eight principles with an example of what each flags: SOLID, KISS, YAGNI, DRY, existing patterns, fail fast, low coupling and behaviour tests.](principles.svg?v=ea36d52)
 
 It first learns which principles your project uses. One the project does not use is never a finding.
 
@@ -69,7 +69,7 @@ The review never connects to production unless you name the check and the target
 
 ## 3. Decide what the evidence supports
 
-![A critical defect or unresolved release-critical check leads to Do not ship. Required fixes lead to Ship after changes. No required fixes leads to Ship.](verdict.svg)
+![A critical defect or unresolved release-critical check leads to Do not ship. Required fixes lead to Ship after changes. No required fixes leads to Ship.](verdict.svg?v=ea36d52)
 
 The lead reviewer checks proposed findings against the baseline, looks for evidence that disproves them and combines duplicates by cause. Confirmed findings are grouped as **critical**, **code** or **trivial**. Unproven risks go into verification with the missing check. Confidence is reported separately from the verdict.
 
@@ -84,7 +84,7 @@ The lead reviewer checks proposed findings against the baseline, looks for evide
 
 A report-only request stops after the Markdown and HTML reports. In a full review, you can take all recommendations, handle only the critical findings, or decide item by item. You can also amend a proposed fix.
 
-![Accepted findings become tasks with checks. Rejected findings are recorded with reasons. Deferred work goes to follow-ups.](decisions.svg)
+![Accepted findings become tasks with checks. Rejected findings are recorded with reasons. Deferred work goes to follow-ups.](decisions.svg?v=ea36d52)
 
 The reviewer records whether to ship after fixes or hold, and whether to request an additional Codex gate after implementation. The reports live under `~/.agents/reviews/<repo>/<pr-or-branch>/`.
 

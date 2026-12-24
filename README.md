@@ -2,7 +2,7 @@
 
 Choose a skill for the question you need answered. Each visual guide follows the same inventory example. A count of **zero** must be saved, while a missing count leaves stock unchanged.
 
-![Choose Lean Code for maintainability, Senior Review for release risk, Black Box Testing for user-visible behavior, Production Ready for repository cleanup or Explain Change to understand what changed.](assets/choose-a-skill.svg)
+![Choose Lean Code for maintainability, Senior Review for release risk, Black Box Testing for user-visible behavior, Production Ready for repository cleanup or Explain Change to understand what changed.](assets/choose-a-skill.svg?v=ea36d52)
 
 ## Skills
 
@@ -22,7 +22,7 @@ Each folder contains a `SKILL.md` for agents and a `README.md` for people. Use t
 
 Each skill works alone. For a larger change, this is a good order.
 
-![Build with Lean Code, understand the result with Explain Change, look for risk with Senior Review, test what users see with Black Box Testing, then tidy code and docs with Production Ready.](assets/workflow.svg)
+![Build with Lean Code, understand the result with Explain Change, look for risk with Senior Review, test what users see with Black Box Testing, then tidy code and docs with Production Ready.](assets/workflow.svg?v=ea36d52)
 
 | Step | Example in Codex |
 |---|---|
@@ -49,11 +49,11 @@ Senior Review includes the code quality checks. Run it once when you want both. 
 
 > `$senior-review review PR 412`
 
-![Risk asks whether the change could break production, Design whether it follows the principles, Scope whether it is what was asked for, and Verify whether it works. Together they produce one report.](skills/senior-review/lanes.svg)
+![Risk asks whether the change could break production, Design whether it follows the principles, Scope whether it is what was asked for, and Verify whether it works. Together they produce one report.](skills/senior-review/lanes.svg?v=ea36d52)
 
 It works out which parts of your system the change touches, and checks each one.
 
-![Senior Review checks the database, infrastructure, I/O, API contract, security and core logic a change touches. It then answers four safety questions: rollback, feature gate, what must not change and blast radius. Production is never touched by default.](skills/senior-review/infrastructure.svg)
+![Senior Review checks the database, infrastructure, I/O, API contract, security and core logic a change touches. It then answers four safety questions: rollback, feature gate, what must not change and blast radius. Production is never touched by default.](skills/senior-review/infrastructure.svg?v=ea36d52)
 
 It also checks the design against [eight principles](skills/senior-review/README.md#design--does-it-follow-the-principles).
 
@@ -61,7 +61,7 @@ It also checks the design against [eight principles](skills/senior-review/README
 
 > `$explain-change PR 412`
 
-![An example answer. The first line says a stock count of zero is now saved. A before and now picture, the changed lines, a check, the test result and one next step follow.](skills/explain-change/answer.svg)
+![An example answer. The first line says a stock count of zero is now saved. A before and now picture, the changed lines, a check, the test result and one next step follow.](skills/explain-change/answer.svg?v=ea36d52)
 
 It is shaped for readers with ADHD and helps anyone short on time. [See the guide](skills/explain-change/README.md).
 
@@ -71,7 +71,7 @@ It is shaped for readers with ADHD and helps anyone short on time. [See the guid
 
 The original handler buries the write inside two checks. Early returns put the write and the log together on the main path. The explicit null check matters because a count of **zero** is valid.
 
-![Before and after JavaScript example. Early returns reduce conditional nesting from three levels to one. Seven cases matched, including the order of saves and logs.](assets/lean-code.svg)
+![Before and after JavaScript example. Early returns reduce conditional nesting from three levels to one. Seven cases matched, including the order of saves and logs.](assets/lean-code.svg?v=ea36d52)
 
 | Input | What both versions do |
 |---|---|
@@ -148,7 +148,7 @@ console.log("Both versions passed all 7 cases")
 
 ### Lean Code next to other skills
 
-![Average lines added for the same four tickets, and how many of two runs hashed the reset tokens. Ponytail 56 lines, 1 of 2. pstack 57.5, 0 of 2. Lean Code 58.5, 2 of 2. Code Simplifier 65.5, 0 of 2. No skill 66, 2 of 2. Every run passed the same 12 hidden checks.](skills/lean-code/comparison.svg)
+![Average lines added for the same four tickets, and how many of two runs hashed the reset tokens. Ponytail 56 lines, 1 of 2. pstack 57.5, 0 of 2. Lean Code 58.5, 2 of 2. Code Simplifier 65.5, 0 of 2. No skill 66, 2 of 2. Every run passed the same 12 hidden checks.](skills/lean-code/comparison.svg?v=ea36d52)
 
 This comparison used Lean Code 1.5.2 and two runs per setup. [See the full comparison](skills/lean-code/README.md#how-it-compares), including where the other skills are stronger.
 

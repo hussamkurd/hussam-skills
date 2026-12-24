@@ -6,7 +6,7 @@ Use Explain Change to answer **“What changed, and what does it mean?”** It t
 
 In Claude Code, use `/explain-change`. [Install](https://github.com/hussamkurd/hussam-skills#install) · [Read the instructions](SKILL.md)
 
-![An example answer. The first line says a stock count of zero is now saved. A before and now picture, the changed lines, a check, the test result and one next step follow.](answer.svg)
+![An example answer. The first line says a stock count of zero is now saved. A before and now picture, the changed lines, a check, the test result and one next step follow.](answer.svg?v=ea36d52)
 
 ## Why it reads this way
 

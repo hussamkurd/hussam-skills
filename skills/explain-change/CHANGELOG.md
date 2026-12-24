@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Refresh diagram links so readers see the redesigned visuals.
+
 ## 1.0.1
 
 - Refresh the guide diagrams with a distinct skill icon, shaded panels and brighter colors.
