@@ -16,7 +16,7 @@ Open a visual guide to see how the skill works and try an example prompt.
 | [Production Ready](skills/production-ready/README.md) | Which comments stay, which decisions move and how the cleanup is checked | Edits source and documentation locally. Leaves the diff uncommitted. |
 | [Explain Change](skills/explain-change/README.md) | How a change becomes one line, one picture, the exact code and one next step | Reads the repository only. Saves a page outside the checkout for larger changes. |
 
-Each folder contains a `SKILL.md` for agents and a `README.md` for people. Use the skills independently in Claude Code, Codex or another compatible agent. [Jump to installation](#install) · [Engineering references](#engineering-references)
+Each folder contains a `SKILL.md` for agents and a `README.md` for people. Use the skills independently in Claude Code, Codex or another compatible agent. [Jump to installation](#install) · [Engineering references](#engineering-references) · [Contribute](CONTRIBUTING.md)
 
 ## How they work together
 
@@ -289,6 +289,10 @@ For example, *Clean Code* encourages small functions, while *A Philosophy of Sof
 | *Staff Engineer* | Will Larson | Can another engineer act on the decision and verify the outcome? |
 | *Extreme Ownership* | Jocko Willink and Leif Babin | Who will resolve the risk and confirm the fix? |
 | *Peopleware* | Tom DeMarco and Timothy Lister | Can the team review this change without unnecessary context switching? |
+
+## Contributing
+
+Bug reports, examples, fixes and new skills are welcome. [Open an issue](https://github.com/hussamkurd/hussam-skills/issues/new) with a prompt that shows the problem, or follow the [contribution guide](CONTRIBUTING.md) to test a change and submit a pull request.
 
 ## Acknowledgments
 

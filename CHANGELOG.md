@@ -2,6 +2,10 @@
 
 Repo version, as in `.claude-plugin/plugin.json`. Each skill also keeps its own `CHANGELOG.md`.
 
+## 2.12.1
+
+- Add a contribution guide and link it from the README so people can report issues, test changes and submit pull requests.
+
 ## 2.12.0
 
 - Add 20 book references and practical questions to the README, linked from both skill guides.
