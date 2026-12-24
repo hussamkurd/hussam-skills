@@ -52,9 +52,9 @@ The [runnable example](https://github.com/hussamkurd/hussam-skills#lean-code-in-
 
 ## How it avoids overengineering
 
-![Lean Code takes the first step that meets the goal: change nothing, delete or simplify, reuse, then write the shortest clear code. It adds only tests that catch a real break.](minimal.svg)
+![Lean Code takes the first step that meets the goal: change nothing, delete or simplify, reuse, then write clear code. It adds only tests that catch a real break.](minimal.svg)
 
-Before writing code, Lean Code takes the first option that meets the goal: change nothing, delete, reuse, then write the shortest clear code. It adds an option, layer, file or dependency only when the current request needs it.
+Before writing code, Lean Code takes the first option that meets the goal: change nothing, delete, reuse, then write clear code. It adds an option, layer, file or dependency only when the current request needs it.
 
 Tests follow the same rule. It adds the fewest that would catch a real break, usually one for a bug fix, and none for trivial code. Validation, security and error handling stay.
 

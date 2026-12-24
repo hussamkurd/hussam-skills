@@ -2,6 +2,10 @@
 
 Repo version, as in `.claude-plugin/plugin.json`. Each skill also keeps its own `CHANGELOG.md`.
 
+## 2.12.2
+
+- Refresh all 17 README diagrams with dimensional icons and consistent skill colors across lean-code 1.6.1, senior-review 2.6.1, black-box-testing 1.2.2, production-ready 1.0.2, explain-change 1.0.1.
+
 ## 2.12.1
 
 - Add a contribution guide and link it from the README so people can report issues, test changes and submit pull requests.

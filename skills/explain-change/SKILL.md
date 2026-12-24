@@ -3,7 +3,7 @@ name: explain-change
 description: Explains a code change in a short, visual way that is easy to follow with ADHD. Gives a one-line result, a before/after picture, the exact code from git, what to check and one next step. Use when the user asks what changed, or wants a feature, commit, branch or PR explained or summarized. Use Senior Review to find problems in a change, and Lean Code to explain code that did not change.
 argument-hint: "[commit, branch, PR or nothing for current work] [chat|page]"
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Explain Change

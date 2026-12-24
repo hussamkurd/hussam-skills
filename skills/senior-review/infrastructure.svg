@@ -1,59 +1,78 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="692" viewBox="0 0 960 692" font-family="Arial, Helvetica, sans-serif">
 <title>What does this change touch?</title>
-<rect x="0" y="0" width="960" height="692" fill="#101b2d" rx="18" stroke="none" stroke-width="2"/>
-<rect x="28" y="25" width="6" height="31" fill="#ff998e" rx="3" stroke="none" stroke-width="2"/>
+<defs>
+<linearGradient id="sky" x2=".8" y2="1"><stop offset="0.00" stop-color="#171d3c"/><stop offset="0.50" stop-color="#090e20"/><stop offset="1.00" stop-color="#111631"/></linearGradient>
+<radialGradient id="glow" cx="92%" cy="0%" r="70%"><stop stop-color="#268aff" stop-opacity=".32"/><stop offset="1" stop-color="#151535" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="36" height="20" patternUnits="userSpaceOnUse"><path d="M0 0L36 20M36 0L0 20" stroke="#c5eaff" stroke-opacity=".105" stroke-width=".8"/></pattern>
+<linearGradient id="gem1" x1="0.15" y1="-0.1" x2="0.65" y2="1.15"><stop offset="0.00" stop-color="#ffffff"/><stop offset="0.33" stop-color="#83ceff"/><stop offset="0.67" stop-color="#268aff"/><stop offset="1.00" stop-color="#183baf"/></linearGradient>
+<linearGradient id="side1" x2="1" y2="0"><stop offset="0.00" stop-color="#268aff"/><stop offset="0.33" stop-color="#183baf"/><stop offset="0.67" stop-color="#268aff"/><stop offset="1.00" stop-color="#183baf"/></linearGradient>
+<linearGradient id="title" x2="0" y2="1"><stop offset="0.00" stop-color="#83ceff"/><stop offset="0.50" stop-color="#268aff"/><stop offset="1.00" stop-color="#d4afff"/></linearGradient>
+<linearGradient id="panel4" x2="1" y2="0.65"><stop offset="0.00" stop-color="#4d243d"/><stop offset="0.50" stop-color="#1b233e"/><stop offset="1.00" stop-color="#11172d"/></linearGradient>
+<linearGradient id="rim4" x2="0.55" y2="1"><stop offset="0.00" stop-color="#ff9d9e"/><stop offset="0.50" stop-color="#566589"/><stop offset="1.00" stop-color="#2a3554"/></linearGradient>
+<linearGradient id="panel3" x2="1" y2="0.65"><stop offset="0.00" stop-color="#493328"/><stop offset="0.50" stop-color="#1b233e"/><stop offset="1.00" stop-color="#11172d"/></linearGradient>
+<linearGradient id="rim3" x2="0.55" y2="1"><stop offset="0.00" stop-color="#ffda78"/><stop offset="0.50" stop-color="#566589"/><stop offset="1.00" stop-color="#2a3554"/></linearGradient>
+<linearGradient id="panel2" x2="1" y2="0.65"><stop offset="0.00" stop-color="#37285b"/><stop offset="0.50" stop-color="#1b233e"/><stop offset="1.00" stop-color="#11172d"/></linearGradient>
+<linearGradient id="rim2" x2="0.55" y2="1"><stop offset="0.00" stop-color="#d4afff"/><stop offset="0.50" stop-color="#566589"/><stop offset="1.00" stop-color="#2a3554"/></linearGradient>
+<linearGradient id="panel1" x2="1" y2="0.65"><stop offset="0.00" stop-color="#183765"/><stop offset="0.50" stop-color="#1b233e"/><stop offset="1.00" stop-color="#11172d"/></linearGradient>
+<linearGradient id="rim1" x2="0.55" y2="1"><stop offset="0.00" stop-color="#83ceff"/><stop offset="0.50" stop-color="#566589"/><stop offset="1.00" stop-color="#2a3554"/></linearGradient>
+<linearGradient id="panel0" x2="1" y2="0.65"><stop offset="0.00" stop-color="#104247"/><stop offset="0.50" stop-color="#1b233e"/><stop offset="1.00" stop-color="#11172d"/></linearGradient>
+<linearGradient id="rim0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#62ffda"/><stop offset="0.50" stop-color="#566589"/><stop offset="1.00" stop-color="#2a3554"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="960" height="692" rx="21" fill="url(#sky)" /><rect x="0" y="0" width="960" height="692" rx="21" fill="url(#glow)" /><rect x="677" y="0" width="283" height="70" rx="20" fill="url(#grid)" />
+<g transform="translate(902 38) scale(0.93) rotate(-10) skewX(5)"><rect x="-24" y="-17" width="48" height="48" rx="13" fill="#030821" opacity=".6"/><rect x="-24" y="-20" width="48" height="48" rx="13" fill="url(#side1)" /><rect x="-24" y="-25" width="48" height="48" rx="13" fill="url(#gem1)" stroke="#83ceff" stroke-width="1.3"/><path d="M-21 -10Q-21 -22 -10 -22H11" fill="none" stroke="white" stroke-opacity=".65" stroke-width="1.6"/><path d="M0 -15L13 -10V0Q12 10 0 16Q-12 10 -13 0V-10Z M-6 0L-1 5 7 -4" fill="none" stroke="#101630" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<rect x="28" y="25" width="6" height="31" fill="url(#title)" rx="3" stroke="none" stroke-width="2"/>
 <text x="50" y="51" font-size="30" text-anchor="start" font-weight="700" fill="#f3f7ff">What does this change touch?</text>
-<text x="50" y="86" font-size="19" text-anchor="start" font-weight="400" fill="#c0cde1">Each changed file is matched to the parts it touches. Only those parts are checked.</text>
-<rect x="28" y="108" width="292" height="150" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
-<rect x="28" y="124" width="5" height="118" fill="#ff998e" rx="2" stroke="none" stroke-width="2"/>
-<text x="50" y="144" font-size="21" text-anchor="start" font-weight="700" fill="#ff998e">Database</text>
+<text x="50" y="86" font-size="19" text-anchor="start" font-weight="400" fill="#d7e1fa">Each changed file is matched to the parts it touches. Only those parts are checked.</text>
+<rect x="28" y="113" width="292" height="150" rx="14" fill="#03071b" opacity=".85"/><rect x="28" y="111" width="292" height="150" rx="14" fill="#a31651" opacity=".72"/><rect x="28" y="108" width="292" height="150" rx="14" fill="url(#panel4)" stroke="url(#rim4)" stroke-width="1.3"/>
+<rect x="28" y="124" width="5" height="118" fill="#ff9d9e" rx="2" stroke="none" stroke-width="2"/>
+<text x="50" y="144" font-size="21" text-anchor="start" font-weight="700" fill="#ff9d9e">Database</text>
 <text x="50" y="178" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">Migration locks</text>
 <text x="50" y="206" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">Indexes, slow queries</text>
 <text x="50" y="234" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">Transactions</text>
-<rect x="334" y="108" width="292" height="150" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
-<rect x="334" y="124" width="5" height="118" fill="#ffcf80" rx="2" stroke="none" stroke-width="2"/>
-<text x="356" y="144" font-size="21" text-anchor="start" font-weight="700" fill="#ffcf80">Infrastructure</text>
+<rect x="334" y="113" width="292" height="150" rx="14" fill="#03071b" opacity=".85"/><rect x="334" y="111" width="292" height="150" rx="14" fill="#ab4006" opacity=".72"/><rect x="334" y="108" width="292" height="150" rx="14" fill="url(#panel3)" stroke="url(#rim3)" stroke-width="1.3"/>
+<rect x="334" y="124" width="5" height="118" fill="#ffda78" rx="2" stroke="none" stroke-width="2"/>
+<text x="356" y="144" font-size="21" text-anchor="start" font-weight="700" fill="#ffda78">Infrastructure</text>
 <text x="356" y="178" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">Env vars and secrets</text>
 <text x="356" y="206" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">Limits, health checks</text>
 <text x="356" y="234" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">Deploy order</text>
-<rect x="640" y="108" width="292" height="150" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
-<rect x="640" y="124" width="5" height="118" fill="#c4adff" rx="2" stroke="none" stroke-width="2"/>
-<text x="662" y="144" font-size="21" text-anchor="start" font-weight="700" fill="#c4adff">I/O: HTTP, queue, cache</text>
+<rect x="640" y="113" width="292" height="150" rx="14" fill="#03071b" opacity=".85"/><rect x="640" y="111" width="292" height="150" rx="14" fill="#5321b8" opacity=".72"/><rect x="640" y="108" width="292" height="150" rx="14" fill="url(#panel2)" stroke="url(#rim2)" stroke-width="1.3"/>
+<rect x="640" y="124" width="5" height="118" fill="#d4afff" rx="2" stroke="none" stroke-width="2"/>
+<text x="662" y="144" font-size="21" text-anchor="start" font-weight="700" fill="#d4afff">I/O: HTTP, queue, cache</text>
 <text x="662" y="178" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">Timeouts</text>
 <text x="662" y="206" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">Safe retries</text>
 <text x="662" y="234" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">Connections closed</text>
-<rect x="28" y="270" width="292" height="150" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
-<rect x="28" y="286" width="5" height="118" fill="#8fc5ff" rx="2" stroke="none" stroke-width="2"/>
-<text x="50" y="306" font-size="21" text-anchor="start" font-weight="700" fill="#8fc5ff">API contract</text>
+<rect x="28" y="275" width="292" height="150" rx="14" fill="#03071b" opacity=".85"/><rect x="28" y="273" width="292" height="150" rx="14" fill="#183baf" opacity=".72"/><rect x="28" y="270" width="292" height="150" rx="14" fill="url(#panel1)" stroke="url(#rim1)" stroke-width="1.3"/>
+<rect x="28" y="286" width="5" height="118" fill="#83ceff" rx="2" stroke="none" stroke-width="2"/>
+<text x="50" y="306" font-size="21" text-anchor="start" font-weight="700" fill="#83ceff">API contract</text>
 <text x="50" y="340" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">Breaking changes</text>
 <text x="50" y="368" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">Error codes</text>
 <text x="50" y="396" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">Response shapes</text>
-<rect x="334" y="270" width="292" height="150" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
-<rect x="334" y="286" width="5" height="118" fill="#ff998e" rx="2" stroke="none" stroke-width="2"/>
-<text x="356" y="306" font-size="21" text-anchor="start" font-weight="700" fill="#ff998e">Security</text>
+<rect x="334" y="275" width="292" height="150" rx="14" fill="#03071b" opacity=".85"/><rect x="334" y="273" width="292" height="150" rx="14" fill="#a31651" opacity=".72"/><rect x="334" y="270" width="292" height="150" rx="14" fill="url(#panel4)" stroke="url(#rim4)" stroke-width="1.3"/>
+<rect x="334" y="286" width="5" height="118" fill="#ff9d9e" rx="2" stroke="none" stroke-width="2"/>
+<text x="356" y="306" font-size="21" text-anchor="start" font-weight="700" fill="#ff9d9e">Security</text>
 <text x="356" y="340" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">Access on every path</text>
 <text x="356" y="368" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">Input validation</text>
 <text x="356" y="396" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">Leaked secrets or data</text>
-<rect x="640" y="270" width="292" height="150" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
-<rect x="640" y="286" width="5" height="118" fill="#6de5c2" rx="2" stroke="none" stroke-width="2"/>
-<text x="662" y="306" font-size="21" text-anchor="start" font-weight="700" fill="#6de5c2">Core logic</text>
+<rect x="640" y="275" width="292" height="150" rx="14" fill="#03071b" opacity=".85"/><rect x="640" y="273" width="292" height="150" rx="14" fill="#006466" opacity=".72"/><rect x="640" y="270" width="292" height="150" rx="14" fill="url(#panel0)" stroke="url(#rim0)" stroke-width="1.3"/>
+<rect x="640" y="286" width="5" height="118" fill="#62ffda" rx="2" stroke="none" stroke-width="2"/>
+<text x="662" y="306" font-size="21" text-anchor="start" font-weight="700" fill="#62ffda">Core logic</text>
 <text x="662" y="340" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">Empty, zero, last item</text>
 <text x="662" y="368" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">Rounding, time zones</text>
 <text x="662" y="396" font-size="19" text-anchor="start" font-weight="400" fill="#f3f7ff">Hidden errors</text>
 <text x="50" y="468" font-size="22" text-anchor="start" font-weight="700" fill="#f3f7ff">Then it answers four safety questions</text>
-<rect x="28" y="486" width="217" height="82" fill="#101b2d" rx="12" stroke="#435d7f" stroke-width="2"/>
-<text x="136" y="519" font-size="20" text-anchor="middle" font-weight="700" fill="#8fc5ff">Rollback</text>
+<rect x="28" y="486" width="217" height="82" fill="#101b2d" rx="12" stroke="#839aca" stroke-width="2"/>
+<text x="136" y="519" font-size="20" text-anchor="middle" font-weight="700" fill="#83ceff">Rollback</text>
 <text x="136" y="549" font-size="18" text-anchor="middle" font-weight="400" fill="#f3f7ff">Can we undo it?</text>
-<rect x="257" y="486" width="217" height="82" fill="#101b2d" rx="12" stroke="#435d7f" stroke-width="2"/>
-<text x="365" y="519" font-size="20" text-anchor="middle" font-weight="700" fill="#8fc5ff">Feature gate</text>
+<rect x="257" y="486" width="217" height="82" fill="#101b2d" rx="12" stroke="#839aca" stroke-width="2"/>
+<text x="365" y="519" font-size="20" text-anchor="middle" font-weight="700" fill="#83ceff">Feature gate</text>
 <text x="365" y="549" font-size="18" text-anchor="middle" font-weight="400" fill="#f3f7ff">Can we turn it off?</text>
-<rect x="486" y="486" width="217" height="82" fill="#101b2d" rx="12" stroke="#435d7f" stroke-width="2"/>
-<text x="594" y="519" font-size="20" text-anchor="middle" font-weight="700" fill="#8fc5ff">Must not change</text>
+<rect x="486" y="486" width="217" height="82" fill="#101b2d" rx="12" stroke="#839aca" stroke-width="2"/>
+<text x="594" y="519" font-size="20" text-anchor="middle" font-weight="700" fill="#83ceff">Must not change</text>
 <text x="594" y="549" font-size="18" text-anchor="middle" font-weight="400" fill="#f3f7ff">What has to stay true?</text>
-<rect x="715" y="486" width="217" height="82" fill="#101b2d" rx="12" stroke="#435d7f" stroke-width="2"/>
-<text x="823" y="519" font-size="20" text-anchor="middle" font-weight="700" fill="#8fc5ff">Blast radius</text>
+<rect x="715" y="486" width="217" height="82" fill="#101b2d" rx="12" stroke="#839aca" stroke-width="2"/>
+<text x="823" y="519" font-size="20" text-anchor="middle" font-weight="700" fill="#83ceff">Blast radius</text>
 <text x="823" y="549" font-size="18" text-anchor="middle" font-weight="400" fill="#f3f7ff">How far can it spread?</text>
-<rect x="28" y="586" width="904" height="82" fill="#3a2530" rx="12" stroke="#ff998e" stroke-width="2"/>
-<text x="480" y="619" font-size="22" text-anchor="middle" font-weight="700" fill="#ff998e">Production is never touched by default</text>
+<rect x="28" y="586" width="904" height="82" fill="#3a2530" rx="12" stroke="#ff9d9e" stroke-width="2"/>
+<text x="480" y="619" font-size="22" text-anchor="middle" font-weight="700" fill="#ff9d9e">Production is never touched by default</text>
 <text x="480" y="649" font-size="19" text-anchor="middle" font-weight="400" fill="#f3f7ff">It lists migrations, live flags and secrets, and asks you before any production check.</text>
 </svg>

@@ -4,7 +4,7 @@ description: Clean a codebase for production. Strip status and noise comments, m
 disable-model-invocation: true
 license: MIT
 metadata:
-  version: 1.0.1
+  version: 1.0.2
 ---
 
 Make the repo production-ready. The **code is the source of truth**: a reader learns how the system works by reading the code. Docs are support: they hold what the code cannot say (the why, the decisions, the setup). Status, history, and progress notes go away.

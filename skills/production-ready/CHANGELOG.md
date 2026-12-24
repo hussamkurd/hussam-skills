@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Refresh the guide diagrams with a distinct skill icon, shaded panels and brighter colors.
+
 ## 1.0.1
 
 - Add a visual README. Show cleanup decisions, a sample diff and the verification loop.

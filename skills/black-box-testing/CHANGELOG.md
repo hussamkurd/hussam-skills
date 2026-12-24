@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2
+
+- Refresh the guide diagrams with a distinct skill icon, shaded panels and brighter colors.
+
 ## 1.2.1
 
 - Add a visual README. Illustrate a browser test, per-check results and an example report.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.6.1
+
+- Refresh the guide diagrams with a distinct skill icon, shaded panels and brighter colors.
+
 ## 2.6.0
 
 - Link the guide to the shared engineering references.

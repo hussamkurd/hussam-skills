@@ -1,19 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="366" viewBox="0 0 960 366" font-family="Arial, Helvetica, sans-serif">
 <title>Two questions for the same input</title>
-<rect x="0" y="0" width="960" height="366" fill="#101b2d" rx="18" stroke="none" stroke-width="2"/>
-<rect x="28" y="25" width="6" height="31" fill="#6de5c2" rx="3" stroke="none" stroke-width="2"/>
+<defs>
+<linearGradient id="sky" x2=".8" y2="1"><stop offset="0.00" stop-color="#171d3c"/><stop offset="0.50" stop-color="#090e20"/><stop offset="1.00" stop-color="#111631"/></linearGradient>
+<radialGradient id="glow" cx="92%" cy="0%" r="70%"><stop stop-color="#0acaa6" stop-opacity=".32"/><stop offset="1" stop-color="#151535" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="36" height="20" patternUnits="userSpaceOnUse"><path d="M0 0L36 20M36 0L0 20" stroke="#c5eaff" stroke-opacity=".105" stroke-width=".8"/></pattern>
+<linearGradient id="gem0" x1="0.15" y1="-0.1" x2="0.65" y2="1.15"><stop offset="0.00" stop-color="#ffffff"/><stop offset="0.33" stop-color="#62ffda"/><stop offset="0.67" stop-color="#0acaa6"/><stop offset="1.00" stop-color="#006466"/></linearGradient>
+<linearGradient id="side0" x2="1" y2="0"><stop offset="0.00" stop-color="#0acaa6"/><stop offset="0.33" stop-color="#006466"/><stop offset="0.67" stop-color="#0acaa6"/><stop offset="1.00" stop-color="#006466"/></linearGradient>
+<linearGradient id="title" x2="0" y2="1"><stop offset="0.00" stop-color="#62ffda"/><stop offset="0.50" stop-color="#0acaa6"/><stop offset="1.00" stop-color="#83ceff"/></linearGradient>
+<linearGradient id="panel1" x2="1" y2="0.65"><stop offset="0.00" stop-color="#183765"/><stop offset="0.50" stop-color="#1b233e"/><stop offset="1.00" stop-color="#11172d"/></linearGradient>
+<linearGradient id="rim1" x2="0.55" y2="1"><stop offset="0.00" stop-color="#83ceff"/><stop offset="0.50" stop-color="#566589"/><stop offset="1.00" stop-color="#2a3554"/></linearGradient>
+<linearGradient id="panel0" x2="1" y2="0.65"><stop offset="0.00" stop-color="#104247"/><stop offset="0.50" stop-color="#1b233e"/><stop offset="1.00" stop-color="#11172d"/></linearGradient>
+<linearGradient id="rim0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#62ffda"/><stop offset="0.50" stop-color="#566589"/><stop offset="1.00" stop-color="#2a3554"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="960" height="366" rx="21" fill="url(#sky)" /><rect x="0" y="0" width="960" height="366" rx="21" fill="url(#glow)" /><rect x="677" y="0" width="283" height="70" rx="20" fill="url(#grid)" />
+<g transform="translate(902 38) scale(0.93) rotate(-10) skewX(5)"><rect x="-24" y="-17" width="48" height="48" rx="13" fill="#030821" opacity=".6"/><rect x="-24" y="-20" width="48" height="48" rx="13" fill="url(#side0)" /><rect x="-24" y="-25" width="48" height="48" rx="13" fill="url(#gem0)" stroke="#62ffda" stroke-width="1.3"/><path d="M-21 -10Q-21 -22 -10 -22H11" fill="none" stroke="white" stroke-opacity=".65" stroke-width="1.6"/><path d="M-8 -7L-16 0 -8 7 M8 -7L16 0 8 7 M3 -12L-3 12" fill="none" stroke="#101630" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<rect x="28" y="25" width="6" height="31" fill="url(#title)" rx="3" stroke="none" stroke-width="2"/>
 <text x="50" y="51" font-size="30" text-anchor="start" font-weight="700" fill="#f3f7ff">Two questions for the same input</text>
-<rect x="28" y="81" width="440" height="196" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
-<text x="49" y="115" font-size="18" text-anchor="start" font-weight="700" fill="#8fc5ff">01   EQUIVALENCE</text>
+<rect x="28" y="86" width="440" height="196" rx="14" fill="#03071b" opacity=".85"/><rect x="28" y="84" width="440" height="196" rx="14" fill="#183baf" opacity=".72"/><rect x="28" y="81" width="440" height="196" rx="14" fill="url(#panel1)" stroke="url(#rim1)" stroke-width="1.3"/>
+<text x="49" y="115" font-size="18" text-anchor="start" font-weight="700" fill="#83ceff">01   EQUIVALENCE</text>
 <text x="49" y="154" font-size="26" text-anchor="start" font-weight="700" fill="#f3f7ff">Did behavior change?</text>
-<text x="49" y="187" font-size="21" text-anchor="start" font-weight="400" fill="#c0cde1">Compare the old and new calls.</text>
+<text x="49" y="187" font-size="21" text-anchor="start" font-weight="400" fill="#d7e1fa">Compare the old and new calls.</text>
 <rect x="48" y="211" width="400" height="45" fill="#101b2d" rx="8" stroke="none" stroke-width="2"/>
-<text x="248" y="241" font-size="21" text-anchor="middle" font-weight="700" fill="#8fc5ff">Before  =  After</text>
-<rect x="492" y="81" width="440" height="196" fill="#1c2d46" rx="12" stroke="none" stroke-width="2"/>
-<text x="513" y="115" font-size="18" text-anchor="start" font-weight="700" fill="#6de5c2">02   CORRECTNESS</text>
+<text x="248" y="241" font-size="21" text-anchor="middle" font-weight="700" fill="#83ceff">Before  =  After</text>
+<rect x="492" y="86" width="440" height="196" rx="14" fill="#03071b" opacity=".85"/><rect x="492" y="84" width="440" height="196" rx="14" fill="#006466" opacity=".72"/><rect x="492" y="81" width="440" height="196" rx="14" fill="url(#panel0)" stroke="url(#rim0)" stroke-width="1.3"/>
+<text x="513" y="115" font-size="18" text-anchor="start" font-weight="700" fill="#62ffda">02   CORRECTNESS</text>
 <text x="513" y="154" font-size="26" text-anchor="start" font-weight="700" fill="#f3f7ff">Did we save zero?</text>
-<text x="513" y="187" font-size="21" text-anchor="start" font-weight="400" fill="#c0cde1">Compare each result with the rule.</text>
+<text x="513" y="187" font-size="21" text-anchor="start" font-weight="400" fill="#d7e1fa">Compare each result with the rule.</text>
 <rect x="512" y="211" width="400" height="45" fill="#101b2d" rx="8" stroke="none" stroke-width="2"/>
-<text x="712" y="241" font-size="21" text-anchor="middle" font-weight="700" fill="#6de5c2">save(0)  →  log(&quot;saved&quot;)  →  return 0</text>
-<text x="480" y="325" font-size="23" text-anchor="middle" font-weight="700" fill="#ffcf80">If both versions skip zero, only the second check catches it.</text>
+<text x="712" y="241" font-size="21" text-anchor="middle" font-weight="700" fill="#62ffda">save(0)  →  log(&quot;saved&quot;)  →  return 0</text>
+<text x="480" y="325" font-size="23" text-anchor="middle" font-weight="700" fill="#ffda78">If both versions skip zero, only the second check catches it.</text>
 </svg>
